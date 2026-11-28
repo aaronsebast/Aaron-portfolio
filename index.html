@@ -390,6 +390,13 @@ a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
 .cert::before { content: ""; position: absolute; inset: 8px; border: 1px solid color-mix(in srgb, var(--brass) 40%, transparent); pointer-events: none; }
 .cert::after { content: ""; position: absolute; inset: 12px; border: 1px dashed color-mix(in srgb, var(--brass) 20%, transparent); pointer-events: none; }
 .cert:hover { border-color: var(--brass); transform: translateY(-6px); }
+.cert { justify-items: stretch; text-align: left; }
+.cert__frame { position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 14px; border: 1px solid color-mix(in srgb, var(--brass) 45%, transparent); background: var(--bg); margin-bottom: 8px; overflow: hidden; }
+.cert__frame::after { content: ""; position: absolute; inset: 6px; border: 1px solid color-mix(in srgb, var(--brass) 25%, transparent); pointer-events: none; }
+.cert__frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; box-shadow: 0 16px 40px -18px rgba(0,0,0,.6); transition: transform .9s var(--ease); }
+.cert:hover .cert__frame img { transform: scale(1.04) rotate(-.6deg); }
+.cert { display: flex; flex-direction: column; gap: 10px; }
+.cert-doc img { max-height: 560px; width: auto; margin-inline: auto; box-shadow: 0 24px 60px -24px rgba(0,0,0,.6); }
 .cert__seal { width: 92px; height: 92px; position: relative; display: grid; place-items: center; }
 .cert__seal canvas { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 30s linear infinite; }
 .cert__seal span { font-family: var(--font-display); font-style: italic; font-size: 1.4rem; color: var(--brass-2); position: relative; }
@@ -545,7 +552,7 @@ a.ccard__val:hover { color: var(--brass-2); }
         <ol class="toc">
           <li class="rv"><a href="#about"><span class="toc__no">I.</span><span class="toc__title">About</span><span class="toc__desc">Story, skills, languages and the road so far</span></a></li>
           <li class="rv"><a href="#projects"><span class="toc__no">II.</span><span class="toc__title">Projects</span><span class="toc__desc">Research, AI agents, bots and security tools</span></a></li>
-          <li class="rv"><a href="#certificates"><span class="toc__no">III.</span><span class="toc__title">Certificates</span><span class="toc__desc">Certificates and credentials, added as they're earned</span></a></li>
+          <li class="rv"><a href="#certificates"><span class="toc__no">III.</span><span class="toc__title">Certificates</span><span class="toc__desc">11 IBM SkillsBuild credentials in AI</span></a></li>
           <li class="rv"><a href="#contact"><span class="toc__no">IV.</span><span class="toc__title">Contact</span><span class="toc__desc">Email, phone and a message form</span></a></li>
         </ol>
       </div>
@@ -629,7 +636,8 @@ a.ccard__val:hover { color: var(--brass-2); }
         <div class="head rv">
           <p class="eyebrow">Chapter III · Certificates</p>
           <h1 class="h2">Earned, <em>on paper</em>.</h1>
-          <p class="lede">Certificates and credentials, each with its own page and a link to the original.</p>
+          <p class="lede">Credentials from IBM SkillsBuild in AI, generative AI and emerging technology. Open any one to see the badge, what I learned and the course slides.</p>
+          <p class="mono" id="certCount" style="color:var(--brass);margin:0"></p>
         </div>
         <div class="grid" id="certGrid"></div>
       </div>
@@ -954,20 +962,107 @@ const DATA = {
 
   /* ---------------- CERTIFICATES ---------------- */
   certificates: [
-    /* Add certificates here, one per { ... }. Example:
+    /* Each certificate: url = the course / credential link, image = badge image in the "certificates" folder,
+       slides = link to your "what I learned" slides (a PDF in this repository or a Google Slides link). */
     {
-      id: "google-cybersecurity",
-      title: "Google Cybersecurity Certificate",
-      issuer: "Google · Coursera",
-      date: "December 2026",
-      type: "Certificate",
-      credential: "ABC123",
-      skills: ["SIEM", "Linux", "Python"],
-      description: "One or two sentences about what it covered.",
-      url: "",
-      image: ""
+      id: "ai-fundamentals-foundations",
+      title: "AI Fundamentals: Foundations for Understanding AI",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Intermediate",
+      description: "The core ideas behind artificial intelligence: how machines learn compared with people, the main types of machine learning, and how neural networks and deep learning work.",
+      learned: ["Explaining what AI is and what it can and cannot do", "How human learning differs from machine learning", "The types of machine learning", "How neural networks and deep learning work", "The different forms of AI and the ethics of using them", "Using AI tools responsibly to create and refine solutions"],
+      skills: ["Artificial Intelligence", "Machine Learning", "Neural Networks", "Deep Learning", "Computer Vision", "Generative AI", "AI Ethics", "Bias Detection"],
+      url: "https://ibm.biz/BdbBS4", image: "certificates/ibm-ai-fundamentals-foundations.jpg", slides: ""
     },
-    */
+    {
+      id: "ai-fundamentals-language-vision",
+      title: "AI Fundamentals: Language and Vision in AI",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Intermediate",
+      description: "How AI understands language and images in the real world, the difference between simple automation and intelligent agents, and where AI is used across industries.",
+      learned: ["How AI processes language and images", "The difference between automation and intelligent agents", "Where AI is used across different industries", "Judging the ethical side of AI, including bias and privacy", "Using AI tools well and planning my own AI learning path"],
+      skills: ["Natural Language Processing", "Computer Vision", "Large Language Models", "Agentic AI", "Conversational AI", "Image Classification", "AI Ethics"],
+      url: "https://ibm.biz/Bdb8w6", image: "certificates/ibm-ai-fundamentals-language-vision.jpg", slides: ""
+    },
+    {
+      id: "ai-literacy",
+      title: "AI Literacy",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Foundational",
+      description: "A solid base in how AI works, its benefits and risks, the principles of responsible AI, and how AI already shows up in daily life, work and industry.",
+      learned: ["How AI works and the technologies behind it", "The benefits, risks and limits of AI", "Principles of AI ethics and responsible AI", "Spotting AI in everyday life and at work", "Using AI to help solve data problems", "Working with AI assistants to build simple business solutions"],
+      skills: ["AI Literacy", "Responsible AI", "AI Ethics", "Prompt Writing", "Data Literacy", "Critical Thinking", "Problem Solving"],
+      url: "https://ibm.biz/BdeReN", image: "certificates/ibm-ai-literacy.jpg", slides: ""
+    },
+    {
+      id: "ai-customer-service",
+      title: "AI-Enabled Applications for Customer Service",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Advanced", duration: "8 hours",
+      description: "How AI is changing customer service, and how to design AI-driven support: chatbots, smart ticket routing, sentiment analysis and better knowledge management.",
+      learned: ["Designing conversation flows for an IBM watsonx Assistant chatbot", "Routing support tickets with IBM Watson Natural Language Understanding", "Analysing customer sentiment with IBM watsonx Prompt Lab", "Improving knowledge management with generative AI", "Finding insights in customer conversations to improve the experience"],
+      skills: ["Chatbot Design", "IBM watsonx Assistant", "Watson NLU", "Sentiment Analysis", "watsonx Prompt Lab", "Customer Experience"],
+      url: "http://ibm.biz/Bde3Xp", image: "certificates/ibm-ai-customer-service.jpg", slides: ""
+    },
+    {
+      id: "artificial-intelligence-fundamentals",
+      title: "Artificial Intelligence Fundamentals",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Intermediate",
+      description: "The basics of AI from concepts to careers: natural language processing, computer vision, machine learning, chatbots and neural networks, plus how an AI model runs in IBM Watson Studio.",
+      learned: ["Key AI concepts: NLP, computer vision, machine learning, deep learning, chatbots and neural networks", "AI ethics and real-world applications", "How to run an AI model in IBM Watson Studio", "The AI job market and the skills different roles need"],
+      skills: ["Machine Learning", "Deep Learning", "Natural Language Processing", "Computer Vision", "Chatbots", "Neural Networks", "Watson Studio", "AI Ethics"],
+      url: "https://skills.yourlearning.ibm.com/activity/PLAN-7913EE1DB030", image: "certificates/ibm-artificial-intelligence-fundamentals.jpg", slides: ""
+    },
+    {
+      id: "craft-precise-prompts",
+      title: "Craft Precise Prompts for AI Models",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Intermediate",
+      description: "Writing prompts that get useful results from generative AI and large language models, and building reusable prompt templates with variables.",
+      learned: ["Writing prompts that produce useful output", "Choosing the right prompting technique for a goal", "Prompt engineering best practices", "Building prompt templates with variables", "Where prompt engineering is useful in real work"],
+      skills: ["Prompt Engineering", "Prompt Templates", "Prompt Variables", "Generative AI", "Analytical Thinking"],
+      url: "https://ibm.biz/BdbkLm", image: "certificates/ibm-craft-precise-prompts.jpg", slides: ""
+    },
+    {
+      id: "explore-emerging-tech",
+      title: "Explore Emerging Tech",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Foundational",
+      description: "Six technologies shaping today's jobs: AI, blockchain, cloud computing, cybersecurity, data and analytics, and the Internet of Things, and how businesses use each one.",
+      learned: ["The basics and key terms of AI, blockchain, cloud, cybersecurity, data analytics and IoT", "How organisations use these technologies to solve problems", "How to explore careers in technology"],
+      skills: ["Artificial Intelligence", "Blockchain", "Cloud Computing", "Cybersecurity", "Data Analytics", "Internet of Things"],
+      url: "https://ibm.biz/BdGkad", image: "certificates/ibm-explore-emerging-tech.jpg", slides: ""
+    },
+    {
+      id: "genai-essentials-llms-data",
+      title: "Generative AI Essentials: Using LLMs to Work with Data",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Foundational",
+      description: "Using large language models on real data tasks with IBM tools, such as classifying customer reviews and summarising meetings.",
+      learned: ["The basics of data classification with IBM tools", "Using LLMs to classify customer reviews by sentiment", "Using LLMs to summarise meetings", "Prompting IBM Granite models in IBM watsonx"],
+      skills: ["Large Language Models", "Data Classification", "Sentiment Analysis", "IBM watsonx", "IBM Granite", "Prompting"],
+      url: "https://ibm.biz/BdbsTG", image: "certificates/ibm-genai-essentials-llms-data.jpg", slides: ""
+    },
+    {
+      id: "getting-started-genai",
+      title: "Getting Started with Generative AI",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Foundational",
+      description: "A first look at generative AI: how it works, its ethical risks and how to manage them with the IBM AI Risk Atlas, and using large language models for customer service and content.",
+      learned: ["The foundations of generative AI", "AI ethics as it applies to generative AI", "Finding risks and remedies in the IBM AI Risk Atlas", "Using LLMs for customer service and content creation", "Guiding IBM Granite models with good prompts"],
+      skills: ["Generative AI", "Large Language Models", "IBM Granite", "IBM AI Risk Atlas", "AI Ethics", "Prompting"],
+      url: "https://ibm.biz/Bde7Me", image: "certificates/ibm-getting-started-genai.jpg", slides: ""
+    },
+    {
+      id: "agentic-ai",
+      title: "Make Agentic AI Work for You",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Foundational",
+      description: "The core ideas of agentic AI, including AI agents, retrieval-augmented generation and multi-agent systems, applied to business cases like an HR assistant and procurement automation.",
+      learned: ["What AI agents are and how they act on goals", "How retrieval-augmented generation (RAG) improves answers", "How multi-agent systems work together", "Improving an HR virtual assistant with RAG", "Automating a procurement process with agents"],
+      skills: ["AI Agents", "Multi-Agent Systems", "RAG", "IBM watsonx", "IBM Granite", "Generative AI"],
+      url: "https://ibm.biz/BdbsTC", image: "certificates/ibm-agentic-ai.jpg", slides: ""
+    },
+    {
+      id: "rag",
+      title: "Retrieval-Augmented Generation for Enhanced AI Outputs",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Intermediate", duration: "4 hours",
+      description: "How retrieval-augmented generation (RAG) makes AI answers more accurate by pulling in real documents, with hands-on practice in Google Colab.",
+      learned: ["When RAG is useful and where to apply it", "How a RAG system retrieves information and generates answers", "Naive, advanced and modular RAG approaches", "Best practices for better RAG output", "Solving common RAG problems, hands-on in Google Colab"],
+      skills: ["Retrieval-Augmented Generation", "Large Language Models", "Knowledge Sources", "Google Colab", "Generative AI"],
+      url: "https://ibm.biz/Bdb8TG", image: "certificates/ibm-rag.jpg", slides: ""
+    }
   ]
 };
 </script>
@@ -1407,30 +1502,43 @@ const DATA = {
   /* ---------- Certificates ---------- */
   const C = D.certificates;
   const roman = (n) => ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"][n] || n + 1;
-  $("#certGrid").innerHTML = C.map((c, i) => `<a class="cert rv" href="#cert-${esc(c.id)}" style="--d:${(i % 3) * .08}s"><div class="cert__seal"><canvas class="sealc" data-i="${i}" aria-hidden="true"></canvas><span>${roman(i)}</span></div><span class="cert__date mono">${esc(c.type)} · ${esc(c.date)}</span><h3 class="cert__title">${esc(c.title)}</h3><span class="cert__org">${esc(c.issuer)}</span><p class="cert__text">${esc(c.description)}</p><span class="pcard__more" style="margin-top:6px">View details <span class="arrow">→</span></span><span class="cert__shine"></span></a>`).join("")
-    + (C.length ? `<div class="empty-slot rv"><span class="mono" style="color:var(--brass)">${roman(C.length)}</span><strong>Next certificate</strong><span>New certificates are added here as they're earned.</span></div>`
-      : `<div class="empty-slot rv" style="grid-column:1/-1;min-height:340px"><div class="cert__seal" style="width:110px;height:110px"><canvas class="sealc" data-i="0" aria-hidden="true"></canvas><span>I</span></div><strong>Certificates coming soon</strong><span>Certificates and credentials will be added here one by one.</span></div>`);
+  $("#certGrid").innerHTML = C.length ? C.map((c, i) => `<a class="cert rv" href="#cert-${esc(c.id)}" style="--d:${(i % 3) * .08}s">
+      <div class="cert__frame">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.title)} badge" loading="lazy">` : `<div class="cert__seal"><canvas class="sealc" data-i="${i}" aria-hidden="true"></canvas><span>${roman(i)}</span></div>`}</div>
+      <span class="cert__date mono">${esc(c.issuer)} · ${esc(c.level || c.type)}</span>
+      <h3 class="cert__title">${esc(c.title)}</h3>
+      <p class="cert__text">${esc(c.description)}</p>
+      <span class="pcard__more" style="margin-top:auto">View certificate <span class="arrow">→</span></span><span class="cert__shine"></span></a>`).join("")
+    : `<div class="empty-slot rv" style="grid-column:1/-1;min-height:340px"><div class="cert__seal" style="width:110px;height:110px"><canvas class="sealc" data-i="0" aria-hidden="true"></canvas><span>I</span></div><strong>Certificates coming soon</strong><span>Certificates and credentials will be added here one by one.</span></div>`;
+  $("#certCount").textContent = C.length ? `${C.length} credentials` : "";
   $$(".sealc").forEach((c) => new Rosette(c, { alpha: .8, speed: 0, rings: [[.9, .08, 14 + (+c.dataset.i) * 2, 10], [.62, .1, 8 + (+c.dataset.i), 8]] }));
   function renderCert(id) {
     const i = C.findIndex((c) => c.id === id); if (i < 0) return false;
-    const c = C[i];
-    const actions = c.url ? `<a class="btn btn--solid" href="${esc(c.url)}" target="_blank" rel="noopener">View certificate <span class="arrow">↗</span></a>` : `<a class="btn btn--solid soon" href="#" data-soon="The certificate link will be added soon.">View certificate: click here <span class="arrow">↗</span></a>`;
+    const c = C[i], prev = C[(i - 1 + C.length) % C.length], next = C[(i + 1) % C.length];
+    const viewBtn = c.url ? `<a class="btn btn--solid" href="${esc(c.url)}" target="_blank" rel="noopener">View certificate: click here <span class="arrow">↗</span></a>` : `<a class="btn btn--solid soon" href="#" data-soon="The certificate link will be added soon.">View certificate: click here <span class="arrow">↗</span></a>`;
+    const slideBtn = c.slides ? `<a class="btn" href="${esc(c.slides)}" target="_blank" rel="noopener">What I learned (slides): click here <span class="arrow">↗</span></a>` : `<a class="btn soon" href="#" data-soon="The slides for this course will be added soon.">What I learned (slides): click here <span class="arrow">↗</span></a>`;
+    let n = 0; const sec = (title, body) => `<section class="block rv"><h2><span class="mono">${String(++n).padStart(2, "0")}</span>${title}</h2>${body}</section>`;
     $("#certDetail").innerHTML = `
-      <nav class="crumbs mono rv"><a href="#certificates">← All certificates</a><span>/</span><span>${esc(c.type)}</span></nav>
-      <header class="detail__head"><span class="eyebrow rv">${esc(c.type)} · ${esc(c.date)}</span><h1 class="detail__title rv">${esc(c.title)}</h1><p class="detail__sum rv">${esc(c.description)}</p></header>
+      <nav class="crumbs mono rv"><a href="#certificates">← All certificates</a><span>/</span><span>${esc(c.issuer)}</span></nav>
+      <header class="detail__head"><span class="eyebrow rv">${esc(c.issuer)} · ${esc(c.type)}</span><h1 class="detail__title rv" style="font-size:clamp(2.2rem,1.4rem + 3.6vw,4.6rem)">${esc(c.title)}</h1><p class="detail__sum rv">${esc(c.description)}</p>
+        <div class="detail__actions rv">${viewBtn}${slideBtn}</div></header>
       <div class="detail__grid" style="margin-top:clamp(36px,5vw,60px)">
         <div class="detail__main">
-          <div class="cert-doc rv">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.title)} certificate">` : `<div class="cert__seal" style="width:120px;height:120px"><canvas id="certBig" aria-hidden="true"></canvas><span>${roman(i)}</span></div><span class="mono" style="color:var(--brass)">This certifies that</span><b style="font-family:var(--font-display);font-size:clamp(1.8rem,4vw,3rem);font-weight:500">${esc(D.name)}</b><span style="color:var(--muted)">${esc(c.type === "Degree" ? "was awarded the" : "completed")}</span><b style="font-family:var(--font-display);font-style:italic;font-size:1.5rem;font-weight:400;color:var(--brass-2)">${esc(c.title)}</b><span class="mono" style="color:var(--muted)">${esc(c.issuer)} · ${esc(c.date)}</span>`}</div>
-          ${c.skills && c.skills.length ? `<section class="block rv"><h2><span class="mono">01</span>Skills covered</h2><div class="tags">${c.skills.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div></section>` : ""}
+          <div class="cert-doc rv">${c.image ? `<a href="${esc(c.image)}" target="_blank" rel="noopener" title="Open full size"><img src="${esc(c.image)}" alt="${esc(c.title)} badge, issued by ${esc(c.issuer)} to ${esc(D.name)}"></a><span class="mono" style="color:var(--muted)">Awarded to ${esc(D.name)}</span>` : `<div class="cert__seal" style="width:120px;height:120px"><canvas id="certBig" aria-hidden="true"></canvas><span>${roman(i)}</span></div><b style="font-family:var(--font-display);font-size:clamp(1.8rem,4vw,3rem);font-weight:500">${esc(D.name)}</b>`}</div>
+          ${c.learned && c.learned.length ? sec("What I learned", `<ul class="bullets">${c.learned.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`) : ""}
+          ${c.skills && c.skills.length ? sec("Skills", `<div class="tags">${c.skills.map((x) => `<span class="tag">${esc(x)}</span>`).join("")}</div>`) : ""}
+          ${sec("Course slides", c.slides ? `<p>My summary of the course, in slides.</p><p><a class="btn" href="${esc(c.slides)}" target="_blank" rel="noopener">Open the slides <span class="arrow">↗</span></a></p>` : `<p>A short slide deck with my notes from this course is coming soon.</p>`)}
         </div>
         <dl class="aside rv">
           <div><dt>Issued by</dt><dd>${esc(c.issuer)}</dd></div>
-          <div><dt>Date</dt><dd>${esc(c.date)}</dd></div>
           <div><dt>Type</dt><dd>${esc(c.type)}</dd></div>
+          ${c.level ? `<div><dt>Level</dt><dd>${esc(c.level)}</dd></div>` : ""}
+          ${c.duration ? `<div><dt>Length</dt><dd>${esc(c.duration)}</dd></div>` : ""}
+          ${c.date ? `<div><dt>Date</dt><dd>${esc(c.date)}</dd></div>` : ""}
           ${c.credential ? `<div><dt>Credential ID</dt><dd class="mono">${esc(c.credential)}</dd></div>` : ""}
-          <div class="actions">${actions}</div>
+          <div class="actions">${viewBtn}${slideBtn}</div>
         </dl>
-      </div>`;
+      </div>
+      ${C.length > 1 ? `<nav class="pager" aria-label="More certificates"><a href="#cert-${esc(prev.id)}"><span class="mono">← Previous</span><b>${esc(prev.title)}</b></a><a href="#cert-${esc(next.id)}"><span class="mono">Next →</span><b>${esc(next.title)}</b></a></nav>` : ""}`;
     const big = $("#certBig"); if (big) new Rosette(big, { alpha: .85, speed: .0001, rings: [[.92, .07, 18, 12], [.66, .1, 11, 10]] });
     return true;
   }
