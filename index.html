@@ -8,19 +8,19 @@
 <meta name="description" content="Aaron Sebastian: cybersecurity graduate in Riga. Zero-Trust research, AI agents and Telegram bots.">
 <meta property="og:title" content="Aaron Sebastian">
 <meta property="og:description" content="Cybersecurity graduate in Riga. Zero-Trust research, AI agents and Telegram bots.">
-<meta name="theme-color" content="#0d1714">
+<meta name="theme-color" content="#13201b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230d1714' stroke='%23c6a463' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='Georgia' font-size='24' text-anchor='middle' fill='%23c6a463'%3EAS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Hanken+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout concept: an engraved security dossier. Each page is a chapter: banknote guilloché
    rosettes, ruled ledger rows, numbered case files and certificate seals, in bottle-green ink and brass. */
 :root {
-  --bg: #0d1714; --bg-2: #12201c; --bg-3: #172a24; --line: #24382f;
-  --fg: #ece5d3; --muted: #9aab9f; --brass: #c6a463; --brass-2: #e3c88d;
+  --bg: #13201b; --bg-2: #1a2a24; --bg-3: #20322b; --line: #33483e;
+  --fg: #f3eee2; --muted: #c3ccc4; --brass: #d3b273; --brass-2: #e8cf98;
   --alert: #d0705a; --ok: #7fb58f; --shadow: rgba(0,0,0,.45);
-  --font-display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --font-body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --step-0: clamp(1rem, .96rem + .2vw, 1.12rem);
@@ -33,33 +33,33 @@
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) { --bg:#f1ece0; --bg-2:#e8e1d0; --bg-3:#dfd6c1; --line:#cfc6b0; --fg:#10261f; --muted:#52645a; --brass:#8a6727; --brass-2:#6d5019; --alert:#b0442d; --ok:#2f7a4a; --shadow:rgba(40,30,10,.15); color-scheme: light; }
+  :root:not([data-theme="dark"]) { --bg:#f6f2e8; --bg-2:#ede7d9; --bg-3:#e4dccb; --line:#d3c9b4; --fg:#15261f; --muted:#45554c; --brass:#7f5d1f; --brass-2:#6a4c16; --alert:#b0442d; --ok:#2f7a4a; --shadow:rgba(40,30,10,.15); color-scheme: light; }
 }
-:root[data-theme="light"] { --bg:#f1ece0; --bg-2:#e8e1d0; --bg-3:#dfd6c1; --line:#cfc6b0; --fg:#10261f; --muted:#52645a; --brass:#8a6727; --brass-2:#6d5019; --alert:#b0442d; --ok:#2f7a4a; --shadow:rgba(40,30,10,.15); color-scheme: light; }
+:root[data-theme="light"] { --bg:#f6f2e8; --bg-2:#ede7d9; --bg-3:#e4dccb; --line:#d3c9b4; --fg:#15261f; --muted:#45554c; --brass:#7f5d1f; --brass-2:#6a4c16; --alert:#b0442d; --ok:#2f7a4a; --shadow:rgba(40,30,10,.15); color-scheme: light; }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: var(--step-0); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: var(--step-0); line-height: 1.7; letter-spacing: .005em; text-rendering: optimizeLegibility; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
-body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: .05;
+body::after { content: none; position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 ::selection { background: var(--brass); color: var(--bg); }
 :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 2px; }
-.mono { font-family: var(--font-mono); font-size: .78em; letter-spacing: .06em; }
+.mono { font-family: var(--font-mono); font-size: .82em; letter-spacing: .04em; }
 em { font-style: italic; }
 kbd { font-family: var(--font-mono); border: 1px solid var(--line); border-radius: 4px; padding: 0 .35em; font-size: .85em; }
 
 .wrap { max-width: var(--maxw); margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px), 4vw); padding-right: max(16px, env(safe-area-inset-right, 0px), 4vw); }
 .section { padding-block: clamp(70px, 10vw, 140px); position: relative; }
-.eyebrow { margin: 0; font-family: var(--font-mono); font-size: .76rem; letter-spacing: .22em; text-transform: uppercase; color: var(--brass); display: inline-flex; align-items: center; gap: 12px; }
+.eyebrow { margin: 0; font-family: var(--font-mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); display: inline-flex; align-items: center; gap: 12px; }
 .eyebrow::before { content: ""; width: 32px; height: 1px; background: currentColor; }
-.h2 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--step-3); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+.h2 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--step-3); line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; }
 .h2 em { color: var(--brass-2); font-weight: 400; }
 .h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--step-2); line-height: 1.1; text-wrap: balance; }
-.lede { margin: 0; max-width: 60ch; color: var(--muted); font-size: var(--step-1); line-height: 1.5; font-weight: 300; }
+.lede { margin: 0; max-width: 60ch; color: var(--muted); font-size: var(--step-1); line-height: 1.5; font-weight: 400; }
 .head { display: grid; gap: 18px; margin-bottom: clamp(36px, 5vw, 70px); max-width: 900px; }
 
 /* Reveal: only hidden when JS is running */
@@ -88,7 +88,7 @@ kbd { font-family: var(--font-mono); border: 1px solid var(--line); border-radiu
 .nav__name { font-family: var(--font-display); font-size: 1.1rem; line-height: 1.1; }
 .nav__name small { display: block; font-family: var(--font-mono); font-size: .6rem; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; }
 .nav__links { display: flex; gap: clamp(14px, 2vw, 32px); }
-.nav__links a { text-decoration: none; font-size: .9rem; color: var(--muted); position: relative; padding-block: 6px; transition: color .3s; }
+.nav__links a { text-decoration: none; font-size: .95rem; color: var(--muted); position: relative; padding-block: 6px; transition: color .3s; }
 .nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--brass); transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease); }
 .nav__links a:hover, .nav__links a.is-active { color: var(--fg); }
 .nav__links a:hover::after, .nav__links a.is-active::after { transform: scaleX(1); transform-origin: left; }
@@ -134,13 +134,13 @@ a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; min-height: min(100svh, 980px); display: flex; align-items: center; padding-block: 120px 80px; overflow: hidden; }
-.hero__rosette { position: absolute; right: -14vw; top: 50%; width: min(1100px, 95vw); aspect-ratio: 1; height: auto; transform: translateY(-50%); opacity: .85; pointer-events: none; }
+.hero__rosette { position: absolute; right: -18vw; top: 50%; width: min(1000px, 90vw); aspect-ratio: 1; height: auto; transform: translateY(-50%); opacity: .38; pointer-events: none; -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 72%); mask-image: radial-gradient(circle, #000 35%, transparent 72%); }
 .hero__inner { position: relative; width: 100%; display: grid; gap: clamp(20px, 3vw, 34px); }
 .hero__eyebrow { color: var(--muted); letter-spacing: .14em; }
 .hero__eyebrow::before { display: none; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: ping 2.4s infinite; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 70%, transparent); } 70%,100% { box-shadow: 0 0 0 12px transparent; } }
-.hero__name { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--step-4); line-height: .88; letter-spacing: -.035em; }
+.hero__name { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--step-4); line-height: .95; letter-spacing: -.02em; }
 .hero__name .line { display: block; overflow: hidden; padding-bottom: .06em; }
 .hero__name .line--indent { padding-left: clamp(0px, 12vw, 220px); }
 .hero__name .it { font-style: italic; color: var(--brass-2); font-weight: 400; }
@@ -151,7 +151,7 @@ a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
 .hero__role .mono { display: block; color: var(--muted); font-size: .8rem; margin-bottom: 8px; font-family: var(--font-mono); }
 .role-swap { display: inline-block; font-style: italic; transition: opacity .35s, transform .35s var(--ease); }
 .role-swap.out { opacity: 0; transform: translateY(-40%); }
-.hero__intro { margin: 0; color: var(--muted); max-width: 52ch; font-weight: 300; font-size: var(--step-1); line-height: 1.5; }
+.hero__intro { margin: 0; color: var(--muted); max-width: 52ch; font-weight: 400; font-size: var(--step-1); line-height: 1.5; }
 .hero__cta { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero__ledger { margin: 6px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 230px)); border-top: 1px solid var(--line); }
 .hero__ledger div { padding: 14px 18px 0 0; }
@@ -162,11 +162,11 @@ a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
   .hero__row { grid-template-columns: 1fr; }
   .hero__ledger { grid-template-columns: 1fr; }
   .hero__ledger div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
-  .hero__rosette { right: -40vw; top: 30%; width: 130vw; opacity: .45; }
+  .hero__rosette { right: -55vw; top: 22%; width: 120vw; opacity: .18; }
 }
 
 .marquee { border-block: 1px solid var(--line); overflow: hidden; padding-block: 16px; background: var(--bg-2); }
-.marquee__track { display: flex; width: max-content; gap: 44px; font-family: var(--font-display); font-size: clamp(1.3rem, 2.8vw, 2.2rem); font-style: italic; white-space: nowrap; animation: marquee 50s linear infinite; }
+.marquee__track { display: flex; width: max-content; gap: 44px; font-family: var(--font-display); font-size: clamp(1.3rem, 2.8vw, 2.2rem); font-style: italic; white-space: nowrap; animation: marquee 90s linear infinite; }
 .marquee__track span { display: inline-flex; align-items: center; gap: 44px; }
 .marquee__track span::after { content: "✦"; color: var(--brass); font-style: normal; font-size: .55em; }
 @keyframes marquee { to { transform: translateX(-50%); } }
@@ -202,18 +202,31 @@ a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
 .pcard:hover::after { inset: 5px; }
 .pcard__art { position: relative; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--line); background: radial-gradient(circle at 50% 50%, var(--bg-3), var(--bg-2) 70%); overflow: hidden; }
 .pcard__art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pcard__no { position: absolute; left: 20px; top: 14px; font-family: var(--font-display); font-style: italic; font-size: 2.2rem; color: transparent; -webkit-text-stroke: 1px var(--brass); line-height: 1; }
+.pcard__no { position: absolute; left: 20px; top: 14px; z-index: 1; background: var(--bg-2); padding: 0 6px 2px; border-radius: 2px; font-family: var(--font-display); font-style: italic; font-size: 2.2rem; color: transparent; -webkit-text-stroke: 1px var(--brass); line-height: 1; }
 .pcard__body { padding: 24px 26px 28px; display: flex; flex-direction: column; gap: 12px; }
 .pcard__kicker { color: var(--brass); text-transform: uppercase; }
 .pcard__title { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.8rem; line-height: 1.05; }
-.pcard__sum { margin: 0; color: var(--muted); font-size: .97rem; }
-.pcard__foot { margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); }
-.pcard__more { font-size: .88rem; color: var(--fg); }
-.status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; color: var(--muted); }
+.pcard__sum { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.65; }
+.pcard__foot { flex-wrap: wrap; margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); }
+.pcard__more { font-size: .88rem; color: var(--fg); white-space: nowrap; }
+.pcard__link { text-decoration: none; }
+.pcard__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.pcard__quick { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.qlink { position: relative; z-index: 2; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; text-decoration: none; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); transition: border-color .3s, color .3s; }
+.qlink:hover { border-color: var(--brass); color: var(--brass-2); }
+.preview { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .8s var(--ease); pointer-events: none; background: #fff; }
+.preview.is-loaded { opacity: 1; }
+.preview iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; pointer-events: none; }
+.pcard__art .preview::after, .detail__art .preview::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px var(--line); background: linear-gradient(180deg, transparent 60%, color-mix(in srgb, var(--bg-2) 55%, transparent)); }
+.pcard:hover .preview { transform: scale(1.02); transition: transform 1.2s var(--ease), opacity .8s; }
+.detail__art.has-preview { aspect-ratio: 16 / 10; max-width: 1000px; }
+.preview__open { position: absolute; right: 16px; bottom: 16px; z-index: 3; background: var(--bg); color: var(--fg); border: 1px solid var(--brass); border-radius: 999px; padding: 10px 16px; font-size: .85rem; text-decoration: none; }
+.preview__open:hover { background: var(--brass); color: var(--bg); }
+.status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: .74rem; letter-spacing: .06em; color: var(--muted); }
 .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex: none; }
 .status.is-wip::before { background: var(--brass); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .04em; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.tag { font-family: var(--font-mono); font-size: .74rem; letter-spacing: .02em; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
 .empty-slot { display: grid; place-items: center; text-align: center; gap: 10px; padding: 40px 24px; border: 1px dashed var(--line); border-radius: 4px; color: var(--muted); min-height: 260px; }
 .empty-slot strong { font-family: var(--font-display); font-weight: 500; font-size: 1.4rem; color: var(--fg); }
 
@@ -222,8 +235,8 @@ a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
 .crumbs a { text-decoration: none; color: var(--muted); }
 .crumbs a:hover { color: var(--brass-2); }
 .detail__head { display: grid; gap: 18px; max-width: 980px; }
-.detail__title { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.6rem, 1.6rem + 5vw, 6.4rem); line-height: .95; letter-spacing: -.03em; text-wrap: balance; }
-.detail__sum { margin: 0; font-size: var(--step-1); font-weight: 300; color: var(--muted); max-width: 62ch; }
+.detail__title { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.6rem, 1.6rem + 5vw, 6rem); line-height: 1; letter-spacing: -.015em; text-wrap: balance; }
+.detail__sum { margin: 0; font-size: var(--step-1); font-weight: 400; color: var(--muted); max-width: 62ch; }
 .detail__actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .detail__art { width: 100%; max-width: 100%; margin-block: clamp(36px, 5vw, 60px); position: relative; aspect-ratio: 21 / 8; min-height: 240px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: radial-gradient(circle at 50% 50%, var(--bg-3), var(--bg-2) 75%); }
 .detail__art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -232,7 +245,7 @@ a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
 .block { display: grid; gap: 14px; }
 .block h2 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 2.6vw, 2.2rem); display: flex; gap: 14px; align-items: baseline; }
 .block h2 .mono { color: var(--brass); font-size: .72rem; letter-spacing: .14em; }
-.block p { margin: 0; max-width: 66ch; font-weight: 300; font-size: 1.06rem; }
+.block p { margin: 0; max-width: 66ch; font-weight: 400; font-size: 1.06rem; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; border-top: 1px solid var(--line); }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--font-display); font-style: italic; font-size: 1.5rem; color: var(--brass-2); line-height: 1.1; }
@@ -310,7 +323,7 @@ a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
 .portrait__ring text { font-family: var(--font-mono); font-size: 13px; letter-spacing: 4px; fill: var(--brass); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .about__text { display: grid; gap: 22px; }
-.about__text p { margin: 0; font-size: var(--step-1); line-height: 1.55; font-weight: 300; max-width: 62ch; }
+.about__text p { margin: 0; font-size: var(--step-1); line-height: 1.55; font-weight: 400; max-width: 62ch; }
 .about__text p:first-child::first-letter { font-family: var(--font-display); float: left; font-size: 4.4em; line-height: .8; padding: .06em .1em 0 0; color: var(--brass-2); }
 .facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .facts div { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
@@ -391,7 +404,7 @@ a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
 .cert-doc img { max-height: 520px; width: auto; border: 1px solid var(--line); }
 
 /* ---------- Contact ---------- */
-.contact__title { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(4rem, 14vw, 12rem); line-height: .85; letter-spacing: -.04em; }
+.contact__title { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(4rem, 13vw, 11rem); line-height: .92; letter-spacing: -.02em; }
 .contact__title em { color: var(--brass-2); font-weight: 400; }
 .contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(30px, 5vw, 80px); margin-top: clamp(40px, 6vw, 70px); align-items: start; }
 .ccards { display: grid; border-top: 1px solid var(--line); }
@@ -754,17 +767,17 @@ const DATA = {
       ],
       stack: ["NIST SP 800-30", "NIST SP 800-207", "MITRE ATT&CK", "LaTeX", "TikZ", "Git"],
       lab: true,
-      repo: "https://github.com/aaronsebast/bsc-thesis-2026-Aaronsebastian",
-      live: ""
+      kind: "research",
+      pdf: ""   /* add the link to the final thesis PDF here later */
     },
     {
       id: "splitsmart",
       title: "SplitSmart AI Bot",
-      category: "AI & Bots",
+      category: "Telegram Bots",
       kicker: "AI agent · Telegram bot",
       year: "Oct 2026",
       role: "Designer and developer",
-      status: "Live on Telegram",
+      status: "Telegram bot",
       featured: true,
       motif: "receipt",
       summary: "Add it to a group chat and type \"I paid 90 for the hotel\". SplitSmart reads plain messages, keeps one ledger per chat and settles everyone up in the fewest payments.",
@@ -783,14 +796,13 @@ const DATA = {
         "27 automated tests, including real messages from testing that once confused it."
       ],
       stack: ["Python", "python-telegram-bot", "Gemini API", "Pillow", "Streamlit", "pytest"],
-      repo: "",
-      live: "https://t.me/Aaronsplitbot",
-      liveLabel: "Open @Aaronsplitbot"
+      kind: "bot",
+      bot: ""   /* add the Telegram link here, for example "https://t.me/YourBotName" */
     },
     {
       id: "ai-event-agency",
       title: "AI Event Production Agency",
-      category: "AI & Bots",
+      category: "AI Agents",
       kicker: "Autonomous AI agency",
       year: "2026",
       role: "Founder and developer",
@@ -811,52 +823,133 @@ const DATA = {
       repo: "",
       live: ""
     },
+    /* ---------- Web projects (from GitHub) ---------- */
     {
-      id: "fake-payment-detector",
-      title: "Fake Payment Detector",
-      category: "Security",
-      kicker: "Master's course project",
-      year: "2026",
-      role: "Developer",
-      status: "In development",
-      motif: "scan",
-      summary: "Scammers send edited payment screenshots. This tool reads a screenshot or PDF, checks it against a payment ledger and its own metadata, and returns Verified, Unverified or Suspicious.",
-      problem: "Small sellers often hand over goods after seeing a payment screenshot. Editing one takes seconds, and a quick look won't catch it. The only real proof is the bank side, but a tool can still raise a clear warning.",
-      built: "A beginner-friendly, completely free tool. Upload a screenshot, photo or PDF and it extracts the payment details, cross-checks them and explains its verdict.",
-      steps: [
-        ["Upload", "Accepts PNG, JPG and PDF payment proofs."],
-        ["Read", "OCR pulls the amount, transaction ID, date and payee. Text PDFs are read directly."],
-        ["Cross-check", "Matches against a mock bank ledger and flags reused transaction IDs or duplicate images."],
-        ["Inspect", "Looks for editing traces in image EXIF data and PDF metadata."],
-        ["Verdict", "Returns Verified, Unverified or Suspicious, with the reasons."]
-      ],
-      results: ["Planned for a free public demo on Streamlit Community Cloud.", "Uses only synthetic test data, never real payment details."],
-      stack: ["Python", "Tesseract OCR", "OpenCV", "pikepdf", "SQLite", "Streamlit"],
-      repo: "",
-      live: ""
+      id: "auce-latvia",
+      title: "Auce, Latvia",
+      category: "Web Projects",
+      kicker: "Tourism website",
+      year: "2024",
+      role: "Designer and developer",
+      status: "Live on GitHub Pages",
+      motif: "town",
+      summary: "A complete visitor guide to Auce, a small town in western Latvia: what to see, how to get there, when to go, and what the town is known for.",
+      problem: "Small Latvian towns like Auce have a lot to offer but very little in one place online. A visitor has to piece together transport, seasons, history and local tips from many different sources.",
+      built: "A single, photo-rich website that brings it all together. It covers tourist attractions, how to reach Auce, travel times, weather by season, culture, the town's history, food and music, geography, places to stay, an events calendar, local businesses and visitor information.",
+      results: ["More than 15 sections in one scrolling guide", "19 photos of the town, its trains, manor, parks and all four seasons", "Clear navigation so visitors can jump straight to what they need"],
+      resultsTitle: "Highlights",
+      stack: ["HTML", "CSS", "JavaScript"],
+      repo: "https://github.com/aaronsebast/Auce",
+      live: "https://aaronsebast.github.io/Auce/"
     },
     {
-      id: "security-lab",
-      title: "Offensive Security Lab",
-      category: "Security",
-      kicker: "Hands-on training",
-      year: "2026",
-      role: "Self-directed",
-      status: "Ongoing",
-      motif: "terminal",
-      summary: "A private hacking lab where I practise the CEH v13 syllabus on purpose-built vulnerable machines, from the first scan to full exploitation and the report.",
-      problem: "Reading about attacks is not the same as running them. I wanted a safe, isolated place to practise every stage of a penetration test without touching anyone else's systems.",
-      built: "Kali Linux 2026.1 as the attacker and Metasploitable2 as the target, connected over an isolated host-only network in VirtualBox, with a firewall on the host.",
-      steps: [
-        ["Recon", "Nmap scans, theHarvester, Sherlock and DNS brute-forcing."],
-        ["Exploit", "Used Metasploit against the vsftpd 2.3.4 backdoor on Metasploitable2."],
-        ["Practise", "Guided paths on TryHackMe and challenges on HackTheBox."]
-      ],
-      results: ["Worked through all 20 CEH v13 modules.", "Tools: Nmap, Metasploit, Wireshark, Hydra, John the Ripper, Hashcat, SQLmap, PEASS-ng, SecLists."],
-      stack: ["Kali Linux", "VirtualBox", "Nmap", "Metasploit", "Wireshark", "Hydra"],
-      repo: "",
-      live: ""
-    }
+      id: "kerala",
+      title: "Kerala: Spices and Backwaters",
+      category: "Web Projects",
+      kicker: "Travel and culture website",
+      year: "2024",
+      role: "Designer and developer",
+      status: "Live on GitHub Pages",
+      motif: "backwater",
+      summary: "An introduction to Kerala, the state on India's south-west coast known for its backwaters, spices and traditions.",
+      built: "A content website with a banner and sections on Kerala's overview, history, people, population, tourism and food, illustrated with photos of the backwaters of Kuttanad, coconut groves and travel scenes.",
+      results: ["Six themed sections with a clear reading order", "Photo banner and image-led layout", "Built with plain HTML and CSS"],
+      resultsTitle: "Highlights",
+      stack: ["HTML", "CSS"],
+      repo: "https://github.com/aaronsebast/Webpage",
+      live: "https://aaronsebast.github.io/Webpage/"
+    },
+    {
+      id: "edunotify",
+      title: "EduNotify",
+      category: "Web Projects",
+      kicker: "University announcements board",
+      year: "2025",
+      role: "Designer and developer",
+      status: "Live on GitHub Pages",
+      motif: "notices",
+      summary: "A clean announcements board for Riga Nordic University students, so news like orientation dates, maintenance windows and library hours is easy to spot.",
+      problem: "University news is easy to miss when it is buried in emails and long pages. Students need one place where new announcements stand out until they have read them.",
+      built: "A dark, elegant board with the university banner on top. Each announcement is a card with its title, category (Event, Alert or General) and message. Unread cards are outlined in gold, and a button marks each one as read or unread.",
+      steps: [["Load", "Announcements are stored as data and drawn on the page with JavaScript."], ["Highlight", "Unread items get a gold border so they stand out."], ["Mark as read", "One click toggles each card between read and unread."]],
+      stack: ["HTML", "CSS", "JavaScript"],
+      repo: "https://github.com/aaronsebast/Edunotify",
+      live: "https://aaronsebast.github.io/Edunotify/"
+    },
+    {
+      id: "exercises-hub",
+      title: "Web Exercises Hub",
+      category: "Web Projects",
+      kicker: "Coursework index",
+      year: "2024",
+      role: "Student, group 4220",
+      status: "Live on GitHub Pages",
+      motif: "ledger",
+      summary: "The table of contents for my first web development course: every exercise listed in one table, each with a button that opens it live.",
+      built: "A simple table with the exercise number, title and a Click here button for each one: Form, CSS Animation, Calculator, RGB, Webpage, Operators, Iframes, Min vs Max Validation, Arithmetic Calculator and String Calculator.",
+      stack: ["HTML", "CSS"],
+      repo: "https://github.com/aaronsebast/Exercises",
+      live: "https://aaronsebast.github.io/Exercises/"
+    },
+
+    /* ---------- Coursework: small JavaScript and CSS apps ---------- */
+    { id: "calculator", title: "Calculator", category: "Coursework", kicker: "JavaScript app", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "keypad",
+      summary: "A working keypad calculator in the browser for addition, subtraction, multiplication and division.",
+      built: "A calculator with a display and a full keypad: digits, decimal point, the four operators, equals and clear.",
+      results: ["Clickable keypad laid out like a real calculator", "Handles decimals and chained operations", "Clear button resets the display"], resultsTitle: "Features",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/calculator", live: "https://aaronsebast.github.io/calculator/" },
+    { id: "arithmetic-calculator", title: "Arithmetic Calculator", category: "Coursework", kicker: "JavaScript app", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "ops4",
+      summary: "Four separate rows for addition, subtraction, multiplication and division, each with its own Calculate button.",
+      built: "Each operation has two number inputs and a Calculate button, so you can compare all four results side by side.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/Arithmetic-calculator", live: "https://aaronsebast.github.io/Arithmetic-calculator/" },
+    { id: "string-calculator", title: "String Operation App", category: "Coursework", kicker: "JavaScript app", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "strings",
+      summary: "Type three strings and press Calculate. Each click runs a different string operation on them.",
+      built: "Three text inputs, a Calculate button that steps through string operations one by one, and a Reset button to start again.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/string-calculator", live: "https://aaronsebast.github.io/string-calculator/" },
+    { id: "rgb-mixer", title: "RGB Color Mixer", category: "Coursework", kicker: "JavaScript app", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "rgb",
+      summary: "Move three sliders for red, green and blue and watch the colour and its rgb() value update live.",
+      built: "Three range sliders, a colour preview box and the current rgb() value, all updated instantly as you drag.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/RGB", live: "https://aaronsebast.github.io/RGB/" },
+    { id: "html-form", title: "Registration Form", category: "Coursework", kicker: "HTML form with JavaScript", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "form",
+      summary: "A registration form that collects name, email, date, city, gender, address and country, then confirms the details on submit.",
+      built: "Text, email and date fields, a dropdown of Latvian cities, gender options, an address box and a country list. Submitting shows a JavaScript summary of what was entered, and Reset clears the form.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/Form", live: "https://aaronsebast.github.io/Form/" },
+    { id: "min-max-validation", title: "Min vs Max Validation", category: "Coursework", kicker: "JavaScript app", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "minmax",
+      summary: "Enter a minimum and a maximum and the page checks that the minimum really is smaller.",
+      built: "Two number inputs and a Validate button that shows whether the values are in the right order.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/Min-and-Max-Validation", live: "https://aaronsebast.github.io/Min-and-Max-Validation/" },
+    { id: "ten-digits", title: "10 Digits Only", category: "Coursework", kicker: "Input validation", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "digits",
+      summary: "An input that accepts up to 10 digits and warns you with a popup if you try to enter more.",
+      built: "A number field with JavaScript validation that stops at ten digits, useful for things like phone numbers.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/10-digits-only", live: "https://aaronsebast.github.io/10-digits-only/" },
+    { id: "longest-word", title: "Find the Longest Word", category: "Coursework", kicker: "JavaScript app", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "words",
+      summary: "Type a sentence and the page finds its longest word.",
+      built: "A text input and a button that splits the sentence into words and returns the longest one.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/Find-longest-word", live: "https://aaronsebast.github.io/Find-longest-word/" },
+    { id: "last-element", title: "Find the Last Element", category: "Coursework", kicker: "JavaScript app", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "array",
+      summary: "Enter a list of values and get back the last element of the array.",
+      built: "An input for array values, a button that returns the last element and a Reset button.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/Last-element", live: "https://aaronsebast.github.io/Last-element/" },
+    { id: "toggle-case", title: "Toggle Case", category: "Coursework", kicker: "JavaScript app", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "case",
+      summary: "Flips every letter in your text: uppercase becomes lowercase and lowercase becomes uppercase.",
+      built: "A text input with a Toggle Case button that swaps the case of each letter, plus a Reset button.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/Up-to-Low-words", live: "https://aaronsebast.github.io/Up-to-Low-words/" },
+    { id: "operators", title: "JavaScript Operators", category: "Coursework", kicker: "JavaScript basics", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "symbols",
+      summary: "A small page that uses JavaScript to write results to the page and practise basic operators and DOM changes.",
+      built: "An HTML file with embedded JavaScript that demonstrates simple scripting and changing the page from code.",
+      stack: ["HTML", "JavaScript"], repo: "https://github.com/aaronsebast/Operators", live: "https://aaronsebast.github.io/Operators/" },
+    { id: "iframes", title: "Latvian Universities in Iframes", category: "Coursework", kicker: "HTML iframes", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "frames",
+      summary: "Three Latvian university websites shown side by side on one page using iframes.",
+      built: "One page that embeds the Transport and Telecommunication Institute, ISMA University and the Baltic International Academy.",
+      stack: ["HTML"], repo: "https://github.com/aaronsebast/Iframe", live: "https://aaronsebast.github.io/Iframe/" },
+    { id: "css-animation", title: "CSS Animation", category: "Coursework", kicker: "Pure CSS animation", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "animword",
+      summary: "An animated heading that moves across the screen while changing colour, rotating and scaling, made with CSS only.",
+      built: "A heading animated with CSS keyframes. No JavaScript is used.",
+      stack: ["HTML", "CSS"], repo: "https://github.com/aaronsebast/CSS-Animation", live: "https://aaronsebast.github.io/CSS-Animation/" },
+    { id: "blinking-colors", title: "Blinking Colors", category: "Coursework", kicker: "HTML and CSS", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "blink",
+      summary: "A full-screen page whose background blinks through a set of colours, changing every second.",
+      built: "A full-screen page with a looping colour animation that switches the background every second.",
+      stack: ["HTML", "CSS"], repo: "https://github.com/aaronsebast/-HTML-Blinker", live: "https://aaronsebast.github.io/-HTML-Blinker/" }
   ],
 
   /* ---------------- CERTIFICATES ---------------- */
@@ -985,19 +1078,193 @@ const DATA = {
         const cw = Math.min(160, w * .5), ch = Math.min(h - 30, 230), x = (w - cw) / 2, y = (h - ch) / 2;
         ctx.strokeStyle = b; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, cw, ch);
         ctx.fillStyle = rgba(pal.fg, .85); ctx.font = "600 11px 'Hanken Grotesk', sans-serif"; ctx.fillText("Payment successful", w / 2, y + 32);
-        ctx.font = "600 24px 'Bodoni Moda', serif"; ctx.fillText("€250.00", w / 2, y + 68);
+        ctx.font = "600 24px 'Fraunces', Georgia, serif"; ctx.fillText("€250.00", w / 2, y + 68);
         ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillStyle = m; ["TXN 8842 0193 7741", "12 Oct 2026 14:32"].forEach((s, i) => ctx.fillText(s, w / 2, y + 96 + i * 16));
         const sy = y + ((t * 55) % ch); ctx.fillStyle = rgba(pal.alert, .25); ctx.fillRect(x, Math.max(y, sy - 26), cw, Math.min(26, sy - y)); ctx.fillStyle = pal.alert; ctx.fillRect(x - 6, sy, cw + 12, 1.5);
         const v = Math.floor(t / 2.2) % 2 ? "SUSPICIOUS" : "CHECKING"; ctx.font = "600 11px 'IBM Plex Mono', monospace"; ctx.fillStyle = v === "SUSPICIOUS" ? pal.alert : b2; ctx.fillText(v, w / 2, y + ch - 16);
       } else if (motif === "terminal") {
         ctx.font = "11px 'IBM Plex Mono', monospace"; ctx.textAlign = "left";
-        const n = Math.floor((t * 1.6) % (lines.length + 4)), max = Math.floor((h - 30) / 18);
+        const n = Math.floor((t * 1.6) % (lines.length + 4)), max = Math.floor((h - 70) / 18);
         const shown = lines.slice(0, Math.min(n, lines.length)).slice(-max);
-        shown.forEach((l, i) => { ctx.fillStyle = l.startsWith("[*]") || l === "root" ? pal.ok : /^(\$|msf)/.test(l) ? b2 : m; ctx.fillText(l.length > w / 7 ? l.slice(0, Math.floor(w / 7) - 1) + "…" : l, 18, 28 + i * 18); });
-        if (Math.floor(t * 3) % 2) { ctx.fillStyle = b2; ctx.fillRect(18, 18 + shown.length * 18, 7, 13); }
+        shown.forEach((l, i) => { ctx.fillStyle = l.startsWith("[*]") || l === "root" ? pal.ok : /^(\$|msf)/.test(l) ? b2 : m; ctx.fillText(l.length > w / 7.5 ? l.slice(0, Math.floor(w / 7.5) - 1) + "…" : l, 28, 64 + i * 18); });
+        if (Math.floor(t * 3) % 2) { ctx.fillStyle = b2; ctx.fillRect(28, 54 + shown.length * 18, 7, 13); }
+      } else if (motif === "browser") {
+        const bw = Math.min(w - 40, 520), bh = Math.min(h - 36, 300), x = (w - bw) / 2, y = (h - bh) / 2;
+        ctx.fillStyle = pal.bg; ctx.strokeStyle = b; ctx.lineWidth = 1; ctx.fillRect(x, y, bw, bh); ctx.strokeRect(x, y, bw, bh);
+        ctx.beginPath(); ctx.moveTo(x, y + 22); ctx.lineTo(x + bw, y + 22); ctx.stroke();
+        [0, 1, 2].forEach((k) => { ctx.fillStyle = rgba(b, .7); ctx.beginPath(); ctx.arc(x + 12 + k * 12, y + 11, 3.2, 0, 7); ctx.fill(); });
+        ctx.fillStyle = rgba(pal.fg, .9); ctx.font = `500 ${Math.max(14, Math.min(26, bw / 16))}px 'Fraunces', Georgia, serif`;
+        ctx.fillText(canvas.dataset.label || "", w / 2, y + 22 + bh * .3, bw - 30);
+        const rows = 4, sc = (t * 18) % 30;
+        for (let k = 0; k < rows; k++) { const ly = y + 22 + bh * .45 + k * 16 - sc * .2; if (ly < y + 30 || ly > y + bh - 10) continue; ctx.fillStyle = rgba(m, .35); ctx.fillRect(x + bw * .2, ly, bw * (.6 - (k % 2) * .18), 5); }
+        ctx.strokeStyle = rgba(b2, .6); const px = x + bw * .5 + Math.sin(t) * bw * .25, py = y + bh * .78; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + 8, py + 12); ctx.lineTo(px + 3, py + 11); ctx.lineTo(px, py + 16); ctx.closePath(); ctx.fillStyle = b2; ctx.fill();
+      } else if (motif === "town") {
+        // Auce: engraved skyline, rolling hills, a passing train and the four seasons
+        const base = h * .72, season = Math.floor(t / 4) % 4;
+        ctx.strokeStyle = rgba(b, .5); ctx.lineWidth = 1;
+        for (let k = 0; k < 2; k++) { ctx.beginPath(); for (let x = 0; x <= w; x += 6) { const y = base - 18 + k * 14 + Math.sin(x / (60 + k * 30) + k) * 10; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+        const sun = { x: w * .8, y: h * .26 }; ctx.strokeStyle = rgba(b2, .7); ctx.beginPath(); ctx.arc(sun.x, sun.y, S * .07, 0, 7); ctx.stroke();
+        for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283 + t * .2; ctx.beginPath(); ctx.moveTo(sun.x + Math.cos(a) * S * .09, sun.y + Math.sin(a) * S * .09); ctx.lineTo(sun.x + Math.cos(a) * S * .12, sun.y + Math.sin(a) * S * .12); ctx.stroke(); }
+        const cx = w / 2, u = S / 22; ctx.strokeStyle = b2; ctx.lineWidth = 1.2;
+        // manor with columns
+        ctx.strokeRect(cx - 4 * u, base - 5 * u, 8 * u, 5 * u); ctx.beginPath(); ctx.moveTo(cx - 4.6 * u, base - 5 * u); ctx.lineTo(cx, base - 7.5 * u); ctx.lineTo(cx + 4.6 * u, base - 5 * u); ctx.stroke();
+        for (let k = -3; k <= 3; k += 1.5) { ctx.beginPath(); ctx.moveTo(cx + k * u, base - 4.4 * u); ctx.lineTo(cx + k * u, base); ctx.stroke(); }
+        // church spire and houses
+        const sx = cx - 8 * u; ctx.strokeRect(sx - u, base - 6 * u, 2 * u, 6 * u); ctx.beginPath(); ctx.moveTo(sx - u, base - 6 * u); ctx.lineTo(sx, base - 10 * u); ctx.lineTo(sx + u, base - 6 * u); ctx.stroke();
+        [[cx + 6.5 * u, 3], [cx + 9.5 * u, 2.4], [cx - 11.5 * u, 2.6]].forEach(([x, s2]) => { ctx.strokeRect(x - s2 * u * .6, base - s2 * u, s2 * u * 1.2, s2 * u); ctx.beginPath(); ctx.moveTo(x - s2 * u * .75, base - s2 * u); ctx.lineTo(x, base - s2 * u * 1.7); ctx.lineTo(x + s2 * u * .75, base - s2 * u); ctx.stroke(); });
+        // railway and train
+        ctx.strokeStyle = rgba(b, .7); ctx.beginPath(); ctx.moveTo(0, base + 10); ctx.lineTo(w, base + 10); ctx.stroke();
+        for (let x = (t * 20) % 14; x < w; x += 14) { ctx.beginPath(); ctx.moveTo(x, base + 8); ctx.lineTo(x, base + 12); ctx.stroke(); }
+        const tx = ((t * 40) % (w + 160)) - 140; ctx.fillStyle = b2;
+        [0, 34, 68].forEach((o, k) => { ctx.fillRect(tx + o, base - 2, 30, 10); if (!k) { ctx.fillRect(tx + 20, base - 8, 6, 6); } });
+        // season particles
+        const cols = [rgba(pal.fg, .7), rgba(pal.ok, .7), b2, rgba(pal.alert, .7)];
+        for (let k = 0; k < 26; k++) { const px = (k * 97 + t * (season === 0 ? 8 : 14)) % w, py = (k * 53 + t * 26) % (base - 10); ctx.fillStyle = cols[season]; if (season === 0) { ctx.beginPath(); ctx.arc(px, py, 1.4, 0, 7); ctx.fill(); } else { ctx.save(); ctx.translate(px, py); ctx.rotate(t + k); ctx.fillRect(-2.5, -1, 5, 2); ctx.restore(); } }
+        ctx.fillStyle = rgba(b2, .9); ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText(["WINTER", "SPRING", "SUMMER", "AUTUMN"][season] + " · AUCE, LATVIA", w / 2, h - 22);
+      } else if (motif === "backwater") {
+        // Kerala: palms, a houseboat drifting, water ripples
+        const wl = h * .62;
+        ctx.strokeStyle = rgba(b2, .6); ctx.beginPath(); ctx.arc(w * .5, wl, S * .12, Math.PI, 0); ctx.stroke();
+        for (let k = 0; k < 7; k++) { ctx.strokeStyle = rgba(b, .5 - k * .05); ctx.beginPath(); for (let x = 0; x <= w; x += 6) { const y = wl + 8 + k * 9 + Math.sin(x / 26 + t * 1.4 + k) * 2; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+        const palm = (x, sc, lean) => { ctx.strokeStyle = b2; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(x, wl); ctx.quadraticCurveTo(x + lean * .5, wl - 50 * sc, x + lean, wl - 95 * sc); ctx.stroke(); const tx2 = x + lean, ty = wl - 95 * sc;
+          for (let k = 0; k < 7; k++) { const a = -2.9 + k * .48 + Math.sin(t + k) * .05; ctx.beginPath(); ctx.moveTo(tx2, ty); ctx.quadraticCurveTo(tx2 + Math.cos(a) * 26 * sc, ty + Math.sin(a) * 26 * sc - 8, tx2 + Math.cos(a) * 44 * sc, ty + Math.sin(a) * 44 * sc + 12 * sc); ctx.stroke(); } };
+        const k2 = S / 220; palm(w * .12, k2, 14); palm(w * .2, k2 * .8, -10); palm(w * .86, k2 * .95, -16);
+        const bx = w * .35 + Math.sin(t * .25) * w * .12, by = wl + 4, L = S * .42;
+        ctx.strokeStyle = b2; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(bx - L / 2, by - 6); ctx.quadraticCurveTo(bx, by + 10, bx + L / 2, by - 8); ctx.lineTo(bx + L / 2 - 6, by - 4); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(bx - L * .32, by - 4); ctx.quadraticCurveTo(bx, by - L * .32, bx + L * .32, by - 5); ctx.stroke();
+        for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.moveTo(bx + k * L * .12, by - 2); ctx.lineTo(bx + k * L * .12, by - L * .18 + Math.abs(k) * 4); ctx.stroke(); }
+        ctx.fillStyle = rgba(b2, .9); ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText("KERALA · LAND OF BACKWATERS", w / 2, h - 22);
+      } else if (motif === "notices") {
+        // EduNotify: stacked announcement cards, unread one glowing gold, bell ringing
+        const cw = Math.min(w * .62, 300), ch = Math.min(46, (h - 90) / 3.4), x0 = (w - cw) / 2, y0 = (h - 46) / 2 - ch * 1.5 - 4;
+        const labels = ["EVENT · Welcome Week", "ALERT · Maintenance", "GENERAL · Library hours"];
+        labels.forEach((l, k) => { const y = y0 + k * (ch + 10), unread = k === Math.floor(t / 1.6) % 3;
+          ctx.fillStyle = pal.bg2; ctx.fillRect(x0, y, cw, ch); ctx.strokeStyle = unread ? b2 : rgba(b, .35); ctx.lineWidth = unread ? 1.6 : 1; ctx.strokeRect(x0, y, cw, ch);
+          ctx.textAlign = "left"; ctx.fillStyle = unread ? b2 : m; ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText(l, x0 + 14, y + ch * .42);
+          ctx.fillStyle = rgba(m, .35); ctx.fillRect(x0 + 14, y + ch * .64, cw * .55, 4);
+          if (unread) { ctx.fillStyle = b2; ctx.beginPath(); ctx.arc(x0 + cw - 16, y + 16, 4, 0, 7); ctx.fill(); } });
+        ctx.textAlign = "center";
+        const bx = x0 + cw + 30 > w - 20 ? w - 40 : x0 + cw + 30, byy = y0 + 10; ctx.save(); ctx.translate(bx, byy); ctx.rotate(Math.sin(t * 6) * .25 * Math.max(0, Math.sin(t * 1.2)));
+        ctx.strokeStyle = b2; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(-10, 12); ctx.quadraticCurveTo(-10, -10, 0, -10); ctx.quadraticCurveTo(10, -10, 10, 12); ctx.closePath(); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 15, 3, 0, 7); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = rgba(b2, .9); ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText("EDUNOTIFY · RIGA NORDIC UNIVERSITY", w / 2, h - 22);
+      } else if (motif === "ledger") {
+        // Exercises hub: a ruled ledger, rows lighting up one by one
+        const rows = ["Form", "CSS Animation", "Calculator", "RGB", "Webpage", "Operators", "Iframes", "Min vs Max"], rh = Math.min(17, (h - 70) / rows.length), tw = Math.min(w * .7, 340), x0 = (w - tw) / 2, y0 = (h - rh * rows.length) / 2 - 6, on = Math.floor(t * 1.5) % rows.length;
+        ctx.font = "10px 'IBM Plex Mono', monospace";
+        rows.forEach((r, k) => { const y = y0 + k * rh; if (k === on) { ctx.fillStyle = rgba(b, .18); ctx.fillRect(x0, y, tw, rh); }
+          ctx.strokeStyle = rgba(b, .35); ctx.beginPath(); ctx.moveTo(x0, y + rh); ctx.lineTo(x0 + tw, y + rh); ctx.stroke();
+          ctx.textAlign = "left"; ctx.fillStyle = k === on ? b2 : m; ctx.fillText(String(k + 1).padStart(2, "0") + "   " + r, x0 + 8, y + rh * .7);
+          ctx.textAlign = "right"; ctx.fillText(k === on ? "CLICK HERE ↗" : "click here", x0 + tw - 8, y + rh * .7); });
+        ctx.strokeStyle = rgba(b, .6); ctx.strokeRect(x0, y0, tw, rh * rows.length); ctx.textAlign = "center";
+        ctx.fillStyle = rgba(b2, .9); ctx.fillText("EXERCISE TABLE · GROUP 4220", w / 2, h - 22);
+      } else if (motif === "keypad") {
+        // Calculator: brass keypad, keys pressing, display updating
+        const cw = Math.min(S * .62, 190), chh = cw * 1.25, x0 = (w - cw) / 2, y0 = (h - chh) / 2;
+        ctx.strokeStyle = b2; ctx.lineWidth = 1.3; ctx.strokeRect(x0, y0, cw, chh);
+        const sums = [["12 + 7", "19"], ["48 ÷ 6", "8"], ["9 × 9", "81"], ["100 − 58", "42"]], q = sums[Math.floor(t / 2) % 4], showRes = (t % 2) > 1;
+        ctx.fillStyle = pal.bg2; ctx.fillRect(x0 + 10, y0 + 10, cw - 20, cw * .26); ctx.textAlign = "right"; ctx.fillStyle = pal.fg; ctx.font = `500 ${cw * .13}px 'Fraunces', Georgia, serif`; ctx.fillText(showRes ? q[1] : q[0], x0 + cw - 18, y0 + 10 + cw * .19); ctx.textAlign = "center";
+        const keys = ["7", "8", "9", "÷", "4", "5", "6", "×", "1", "2", "3", "−", "0", ".", "=", "+"], kw = (cw - 20 - 12) / 4, ky0 = y0 + cw * .4, hot = Math.floor(t * 3) % 16;
+        ctx.font = `${kw * .4}px 'IBM Plex Mono', monospace`;
+        keys.forEach((k, i) => { const x = x0 + 10 + (i % 4) * (kw + 4), y = ky0 + Math.floor(i / 4) * (kw * .8 + 4); ctx.fillStyle = i === hot ? b2 : "transparent"; ctx.fillRect(x, y, kw, kw * .8); ctx.strokeStyle = rgba(b, .6); ctx.strokeRect(x, y, kw, kw * .8); ctx.fillStyle = i === hot ? pal.bg : (i % 4 === 3 ? b2 : pal.fg); ctx.fillText(k, x + kw / 2, y + kw * .53); });
+      } else if (motif === "ops4") {
+        // Arithmetic calculator: four engraved rows, results appearing in turn
+        const ops = [["24", "+", "18", "42"], ["90", "−", "35", "55"], ["7", "×", "8", "56"], ["81", "÷", "9", "9"]], rw = Math.min(w * .6, 300), x0 = (w - rw) / 2, rh = Math.min(34, (h - 70) / 4), y0 = (h - rh * 4) / 2 - 8, act = Math.floor(t) % 4;
+        ops.forEach(([a, o, c, r], k) => { const y = y0 + k * rh; ctx.strokeStyle = rgba(b, k === act ? .9 : .35); ctx.strokeRect(x0, y + 3, rw, rh - 6);
+          ctx.font = `500 ${rh * .45}px 'Fraunces', Georgia, serif`; ctx.fillStyle = pal.fg; ctx.fillText(`${a}  ${o}  ${c}  =`, x0 + rw * .4, y + rh * .62); ctx.fillStyle = k <= act ? b2 : rgba(m, .4); ctx.fillText(k <= act ? r : "?", x0 + rw * .82, y + rh * .62); });
+      } else if (motif === "strings") {
+        // String calculator: three ribbons merging into one result
+        const words = ["Riga", "Nordic", "Uni"], ops = [["concat", "RigaNordicUni"], ["upper", "RIGA NORDIC UNI"], ["length", "4 · 6 · 3"], ["reverse", "inU cidroN agiR"]], op = ops[Math.floor(t / 2) % ops.length];
+        const y0 = h * .3; words.forEach((wd, k) => { const x = w * (.25 + k * .25); ctx.strokeStyle = rgba(b, .7); ctx.strokeRect(x - 38, y0 - 14, 76, 26); ctx.fillStyle = pal.fg; ctx.font = "13px 'Hanken Grotesk', sans-serif"; ctx.fillText(wd, x, y0 + 4);
+          ctx.strokeStyle = rgba(b2, .4); ctx.beginPath(); ctx.moveTo(x, y0 + 12); ctx.quadraticCurveTo(x, h * .5, w / 2, h * .58); ctx.stroke(); });
+        const pr = (t % 2) / 2; ctx.fillStyle = b2; words.forEach((_, k) => { const x = w * (.25 + k * .25); const qx = x + (w / 2 - x) * pr, qy = y0 + 12 + (h * .58 - y0 - 12) * pr; ctx.beginPath(); ctx.arc(qx, qy, 2.5, 0, 7); ctx.fill(); });
+        ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillStyle = m; ctx.fillText(op[0].toUpperCase(), w / 2, h * .66);
+        ctx.font = `500 ${Math.min(24, w / 16)}px 'Fraunces', Georgia, serif`; ctx.fillStyle = b2; ctx.fillText(op[1], w / 2, h * .78);
+      } else if (motif === "rgb") {
+        // RGB mixer: three overlapping light circles and sliders
+        const cx = w * .4, cy = h / 2, r = S * .2, vals = [.5 + .5 * Math.sin(t * .9), .5 + .5 * Math.sin(t * .7 + 2), .5 + .5 * Math.sin(t * .8 + 4)];
+        ctx.save(); ctx.globalCompositeOperation = "lighter";
+        [[255, 70, 60], [70, 200, 110], [70, 120, 255]].forEach((c, k) => { const a = k / 3 * 6.283 - 1.57; ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${.25 + vals[k] * .45})`; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r * .55, cy + Math.sin(a) * r * .55, r, 0, 7); ctx.fill(); });
+        ctx.restore();
+        const sx = w * .66, sw = w * .24; ["R", "G", "B"].forEach((l, k) => { const y = cy - 30 + k * 30; ctx.strokeStyle = rgba(b, .6); ctx.beginPath(); ctx.moveTo(sx, y); ctx.lineTo(sx + sw, y); ctx.stroke(); ctx.fillStyle = b2; ctx.beginPath(); ctx.arc(sx + sw * vals[k], y, 5, 0, 7); ctx.fill(); ctx.fillStyle = m; ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.textAlign = "left"; ctx.fillText(l + " " + Math.round(vals[k] * 255), sx, y - 8); });
+        ctx.textAlign = "center"; ctx.fillStyle = rgba(b2, .9); ctx.fillText(`rgb(${vals.map((v) => Math.round(v * 255)).join(", ")})`, w / 2, h - 22);
+      } else if (motif === "form") {
+        // Registration form being filled in
+        const fw = Math.min(w * .5, 260), x0 = (w - fw) / 2, fields = [["First name", "Aaron"], ["Email", "aaron@mail.lv"], ["City", "Riga"], ["Country", "Latvia"]].slice(0, h < 300 ? 3 : 4), fh = Math.max(34, Math.min(44, (h - 100) / (fields.length + 1))), y0 = (h - fh * (fields.length + 1)) / 2 + 4;
+        const prog = (t * 6) % 60; let used = 0;
+        ctx.textAlign = "left";
+        fields.forEach(([l, v], k) => { const y = y0 + k * fh; ctx.fillStyle = b; ctx.font = "9px 'IBM Plex Mono', monospace"; ctx.fillText(l.toUpperCase(), x0, y + 8); ctx.strokeStyle = rgba(b, .5); ctx.strokeRect(x0, y + 12, fw, fh - 16);
+          const n = Math.max(0, Math.min(v.length, Math.floor(prog - used))); used += v.length + 2; ctx.fillStyle = pal.fg; ctx.font = "12px 'Hanken Grotesk', sans-serif"; ctx.fillText(v.slice(0, n), x0 + 8, y + 12 + (fh - 16) * .7); });
+        const done = prog > used; const by = y0 + fh * fields.length + 6; ctx.fillStyle = done ? b2 : "transparent"; ctx.strokeStyle = b2; ctx.fillRect(x0, by, 90, 22); ctx.strokeRect(x0, by, 90, 22); ctx.fillStyle = done ? pal.bg : b2; ctx.textAlign = "center"; ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText(done ? "SUBMITTED ✓" : "SUBMIT", x0 + 45, by + 15);
+      } else if (motif === "minmax") {
+        // Min vs max: two values, a scale, a verdict
+        const ok = Math.floor(t / 2.4) % 2 === 0, a = ok ? 12 : 64, c = ok ? 48 : 20, cx = w / 2, cy = h * .46, tilt = (ok ? 1 : -1) * .12 * Math.min(1, (t % 2.4) * 2);
+        ctx.strokeStyle = b2; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(cx, cy - 40); ctx.lineTo(cx, cy + 40); ctx.moveTo(cx - 30, cy + 40); ctx.lineTo(cx + 30, cy + 40); ctx.stroke();
+        ctx.save(); ctx.translate(cx, cy - 34); ctx.rotate(tilt); ctx.beginPath(); ctx.moveTo(-S * .3, 0); ctx.lineTo(S * .3, 0); ctx.stroke();
+        [[-S * .3, "MIN", a], [S * .3, "MAX", c]].forEach(([x, l, v]) => { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - 18, 30); ctx.moveTo(x, 0); ctx.lineTo(x + 18, 30); ctx.moveTo(x - 22, 30); ctx.lineTo(x + 22, 30); ctx.stroke(); ctx.fillStyle = m; ctx.font = "9px 'IBM Plex Mono', monospace"; ctx.fillText(l, x, 46); ctx.fillStyle = pal.fg; ctx.font = "500 18px 'Fraunces', Georgia, serif"; ctx.fillText(v, x, 24); });
+        ctx.restore(); ctx.font = "11px 'IBM Plex Mono', monospace"; ctx.fillStyle = ok ? pal.ok : pal.alert; ctx.fillText(ok ? `${a} < ${c}  ✓ VALID` : `${a} > ${c}  ✗ CHECK AGAIN`, cx, h - 26);
+      } else if (motif === "digits") {
+        // 10 digits only: slots fill, the 11th is refused
+        const n = Math.floor((t * 3) % 15), bw = Math.min(26, (w - 60) / 11), x0 = (w - bw * 11 - 30) / 2, y = h / 2 - 16, ds = "2544994137";
+        for (let k = 0; k < 10; k++) { ctx.strokeStyle = rgba(b, k < n ? .9 : .35); ctx.strokeRect(x0 + k * (bw + 3), y, bw, 32); if (k < n) { ctx.fillStyle = pal.fg; ctx.font = `500 ${bw * .7}px 'Fraunces', Georgia, serif`; ctx.fillText(ds[k], x0 + k * (bw + 3) + bw / 2, y + 23); } }
+        if (n >= 11) { const sh = Math.sin(t * 40) * 3; ctx.strokeStyle = pal.alert; ctx.strokeRect(x0 + 10 * (bw + 3) + 8 + sh, y, bw, 32); ctx.fillStyle = pal.alert; ctx.fillText("7", x0 + 10 * (bw + 3) + 8 + bw / 2 + sh, y + 23); ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText("ENTER 10 DIGITS ONLY", w / 2, y + 60); }
+        else { ctx.fillStyle = m; ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText(`${Math.min(n, 10)} / 10`, w / 2, y + 60); }
+      } else if (motif === "words") {
+        // Longest word: a scanner sweeps the sentence and crowns the winner
+        const words = ["Riga", "is", "a", "beautiful", "historical", "city"], fs = Math.min(20, w / 22); ctx.font = `500 ${fs}px 'Fraunces', Georgia, serif`;
+        const widths = words.map((x) => ctx.measureText(x).width), gap = fs * .5, total = widths.reduce((a, c) => a + c, 0) + gap * (words.length - 1); let x = (w - total) / 2; const y = h / 2;
+        const scan = Math.floor(t * 1.5) % (words.length + 3);
+        words.forEach((wd, k) => { const best = k === 4 && scan >= words.length; ctx.fillStyle = best ? b2 : (k === scan ? pal.fg : m); ctx.textAlign = "left"; ctx.fillText(wd, x, y);
+          if (k === scan || best) { ctx.strokeStyle = best ? b2 : rgba(b, .6); ctx.lineWidth = best ? 2 : 1; ctx.beginPath(); ctx.moveTo(x, y + 8); ctx.lineTo(x + widths[k], y + 8); ctx.stroke(); }
+          if (best) { ctx.fillStyle = b2; ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("♛ LONGEST · " + wd.length + " LETTERS", x + widths[k] / 2, y - fs - 6); ctx.font = `500 ${fs}px 'Fraunces', Georgia, serif`; }
+          x += widths[k] + gap; });
+        ctx.textAlign = "center"; ctx.lineWidth = 1;
+      } else if (motif === "array") {
+        // Last element: a pointer walks the array and lands on the end
+        const arr = ["3", "8", "15", "4", "42"], bw = Math.min(54, (w - 80) / 5), x0 = (w - bw * 5) / 2, y = h / 2 - bw / 2, pos = Math.min(4, Math.floor(t * 1.4) % 7);
+        arr.forEach((v, k) => { const last = k === 4 && pos === 4; ctx.strokeStyle = last ? b2 : rgba(b, .6); ctx.lineWidth = last ? 2 : 1; ctx.strokeRect(x0 + k * bw, y, bw, bw); ctx.fillStyle = last ? b2 : pal.fg; ctx.font = `500 ${bw * .38}px 'Fraunces', Georgia, serif`; ctx.fillText(v, x0 + k * bw + bw / 2, y + bw * .62); ctx.fillStyle = m; ctx.font = "9px 'IBM Plex Mono', monospace"; ctx.fillText(String(k), x0 + k * bw + bw / 2, y + bw + 14); });
+        const px = x0 + pos * bw + bw / 2; ctx.fillStyle = b2; ctx.beginPath(); ctx.moveTo(px, y - 8); ctx.lineTo(px - 7, y - 20); ctx.lineTo(px + 7, y - 20); ctx.closePath(); ctx.fill(); ctx.lineWidth = 1;
+        ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillStyle = pos === 4 ? b2 : m; ctx.fillText(pos === 4 ? "array[array.length − 1] = 42" : "searching…", w / 2, y + bw + 40);
+      } else if (motif === "case") {
+        // Toggle case: letters flip like tiles
+        const word = "Aaron Sebastian", fs = Math.min(34, w / 13); ctx.font = `500 ${fs}px 'Fraunces', Georgia, serif`;
+        const cw2 = fs * .62, x0 = w / 2 - (word.length * cw2) / 2, y = h / 2 + fs * .3;
+        [...word].forEach((ch, k) => { const ph = (t * 1.2 - k * .12) % 4, flipped = ph > 2, sc = Math.abs(Math.cos(Math.min(1, Math.max(0, (ph % 2) - .7)) * Math.PI)); const c = flipped ? (ch === ch.toUpperCase() ? ch.toLowerCase() : ch.toUpperCase()) : ch;
+          ctx.save(); ctx.translate(x0 + k * cw2 + cw2 / 2, y - fs * .35); ctx.scale(1, Math.max(.08, sc)); ctx.fillStyle = flipped ? b2 : pal.fg; ctx.fillText(c, 0, fs * .35); ctx.restore(); });
+        ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillStyle = m; ctx.fillText("UPPER ⇄ lower", w / 2, h - 26);
+      } else if (motif === "symbols") {
+        // JavaScript operators orbiting
+        const cx = w / 2, cy = h / 2, ops = ["+", "−", "*", "/", "%", "===", "&&", "||", "!", "++"];
+        ctx.strokeStyle = rgba(b, .35); ctx.beginPath(); ctx.ellipse(cx, cy, S * .4, S * .22, 0, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.ellipse(cx, cy, S * .26, S * .14, 0, 0, 7); ctx.stroke();
+        ops.forEach((o, k) => { const r = k % 2 ? .26 : .4, a = t * (k % 2 ? -.5 : .35) + k / ops.length * 6.283, x = cx + Math.cos(a) * S * r, y = cy + Math.sin(a) * S * r * .55; ctx.fillStyle = Math.sin(a) > 0 ? b2 : m; ctx.font = `500 ${Math.sin(a) > 0 ? 16 : 12}px 'IBM Plex Mono', monospace`; ctx.fillText(o, x, y + 5); });
+        ctx.font = `italic 500 ${S * .16}px 'Fraunces', Georgia, serif`; ctx.fillStyle = pal.fg; ctx.fillText("JS", cx, cy + S * .055);
+      } else if (motif === "frames") {
+        // Three universities in framed windows
+        const names = ["TSI", "ISMA", "BSA"], fw = Math.min((w - 70) / 3, 150), fh = fw * 1.2, x0 = (w - fw * 3 - 24) / 2, y0 = (h - fh) / 2 - 6;
+        names.forEach((n, k) => { const x = x0 + k * (fw + 12), lift = Math.sin(t * 1.3 + k) * 3; ctx.fillStyle = pal.bg2; ctx.fillRect(x, y0 + lift, fw, fh); ctx.strokeStyle = b2; ctx.strokeRect(x, y0 + lift, fw, fh); ctx.strokeStyle = rgba(b, .4); ctx.strokeRect(x + 5, y0 + lift + 5, fw - 10, fh - 10);
+          ctx.beginPath(); ctx.moveTo(x, y0 + lift + 16); ctx.lineTo(x + fw, y0 + lift + 16); ctx.stroke();
+          ctx.strokeStyle = b2; ctx.beginPath(); ctx.arc(x + fw / 2, y0 + lift + fh * .45, fw * .2, 0, 7); ctx.stroke(); ctx.fillStyle = pal.fg; ctx.font = `500 ${fw * .14}px 'Fraunces', Georgia, serif`; ctx.fillText(n, x + fw / 2, y0 + lift + fh * .45 + fw * .05);
+          ctx.fillStyle = rgba(m, .35); ctx.fillRect(x + fw * .2, y0 + lift + fh * .72, fw * .6, 3); ctx.fillRect(x + fw * .28, y0 + lift + fh * .8, fw * .44, 3); });
+        ctx.fillStyle = m; ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText("<iframe> × 3", w / 2, h - 22);
+      } else if (motif === "animword") {
+        // CSS animation: the word glides, spins and changes colour
+        const word = "ANIMATION", fs = Math.min(28, w / 14), cols = [b2, pal.ok, pal.alert, pal.fg]; ctx.font = `600 ${fs}px 'Fraunces', Georgia, serif`;
+        [...word].forEach((ch, k) => { const x = w * .5 + (k - 4) * fs * .82 + Math.sin(t + k * .3) * w * .08, y = h / 2 + Math.sin(t * 2 + k * .6) * h * .14; ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 1.5 + k) * .5); ctx.scale(1 + .2 * Math.sin(t * 2 + k), 1 + .2 * Math.sin(t * 2 + k)); ctx.fillStyle = cols[(k + Math.floor(t * 1.5)) % cols.length]; ctx.fillText(ch, 0, fs * .35); ctx.restore(); });
+        ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillStyle = m; ctx.fillText("@keyframes · pure CSS", w / 2, h - 22);
+      } else if (motif === "blink") {
+        // Blinking colours: a framed panel cycling through rich tones every second
+        const tones = ["#7a2e2e", "#1f4d3a", "#2b3d6b", "#8a6a2a", "#5a2d5e", "#24585a"], k = Math.floor(t) % tones.length, nx = (k + 1) % tones.length, f = Math.min(1, (t % 1) * 4);
+        const px = w * .22, py = h * .2, pw = w * .56, ph2 = h * .6; ctx.fillStyle = tones[k]; ctx.fillRect(px, py, pw, ph2); ctx.globalAlpha = f > .9 ? 0 : 0; ctx.globalAlpha = 1;
+        ctx.strokeStyle = b2; ctx.lineWidth = 1.5; ctx.strokeRect(px, py, pw, ph2); ctx.strokeStyle = rgba(b2, .4); ctx.strokeRect(px + 6, py + 6, pw - 12, ph2 - 12);
+        tones.forEach((c, j) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(w / 2 + (j - 2.5) * 18, py + ph2 + 18, j === k ? 6 : 4, 0, 7); ctx.fill(); if (j === k) { ctx.strokeStyle = b2; ctx.stroke(); } });
+        ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = `italic 500 ${Math.min(26, pw / 9)}px 'Fraunces', Georgia, serif`; ctx.fillText("Blinking Colors", w / 2, py + ph2 / 2 + 8); ctx.lineWidth = 1;
       } else if (motif === "seal") {
-        ctx.fillStyle = b2; ctx.font = "italic 28px 'Bodoni Moda', serif"; ctx.fillText("✦", w / 2, h / 2 + 10);
+        ctx.fillStyle = b2; ctx.font = "italic 28px 'Fraunces', Georgia, serif"; ctx.fillText("✦", w / 2, h / 2 + 10);
       }
+      // engraved double frame with corner diamonds on every thumbnail
+      ctx.textAlign = "center"; ctx.lineWidth = 1;
+      ctx.strokeStyle = rgba(b, .4); ctx.strokeRect(10.5, 10.5, w - 21, h - 21);
+      ctx.strokeStyle = rgba(b, .18); ctx.strokeRect(15.5, 15.5, w - 31, h - 31);
+      ctx.fillStyle = b2; [[10.5, 10.5], [w - 10.5, 10.5], [10.5, h - 10.5], [w - 10.5, h - 10.5]].forEach(([x, y]) => { ctx.beginPath(); ctx.moveTo(x, y - 4); ctx.lineTo(x + 4, y); ctx.lineTo(x, y + 4); ctx.lineTo(x - 4, y); ctx.closePath(); ctx.fill(); });
     }
     function loop() { if (running || reduce) return; running = true; let last = performance.now(); const tick = (now) => { if (!visible || document.hidden) { running = false; return; } t += (now - last) / 1000; last = now; draw(); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
     if ("IntersectionObserver" in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; if (visible) { size(); loop(); } }).observe(canvas);
@@ -1046,37 +1313,54 @@ const DATA = {
     $("#formNote").textContent = "Your email app should open now. If it doesn't, email " + D.email + " directly.";
   });
 
+  /* Live previews: each project's real GitHub Pages site, scaled down */
+  const pio = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { loadPreview(e.target); pio.unobserve(e.target); } }), { rootMargin: "300px" }) : null;
+  function loadPreview(box) {
+    if (box.firstChild) return;
+    const f = document.createElement("iframe"); f.src = box.dataset.src; f.loading = "lazy"; f.tabIndex = -1; f.title = ""; f.setAttribute("scrolling", "no");
+    f.addEventListener("load", () => box.classList.add("is-loaded"));
+    box.appendChild(f); fitPreview(box);
+  }
+  function fitPreview(box) { const f = box.firstChild; if (!f) return; const k = box.clientWidth / 1280; f.style.transform = `scale(${k})`; }
+  function mountPreviews(scope) { $$(".preview", scope).forEach((b) => pio ? pio.observe(b) : loadPreview(b)); }
+  addEventListener("resize", () => $$(".preview").forEach(fitPreview));
+
   /* ---------- Project cards ---------- */
   const P = D.projects;
   const isWip = (s) => /progress|development|ongoing|soon/i.test(s);
-  const card = (p, i) => `<a class="pcard rv" href="#project-${esc(p.id)}" style="--d:${(i % 3) * .08}s">
-      <div class="pcard__art"><canvas data-motif="${esc(p.motif || "seal")}" aria-hidden="true"></canvas><span class="pcard__no">${String(i + 1).padStart(2, "0")}</span></div>
+  const quick = (p) => p.kind === "bot" ? (p.bot ? `<a class="qlink" href="${esc(p.bot)}" target="_blank" rel="noopener">Bot ↗</a>` : "") : p.kind === "research" ? (p.pdf ? `<a class="qlink" href="${esc(p.pdf)}" target="_blank" rel="noopener">PDF ↗</a>` : "") : [p.live ? `<a class="qlink" href="${esc(p.live)}" target="_blank" rel="noopener">Live ↗</a>` : "", p.repo ? `<a class="qlink" href="${esc(p.repo)}" target="_blank" rel="noopener">Code ↗</a>` : ""].join("");
+  const card = (p, i) => `<article class="pcard rv" style="--d:${(i % 3) * .08}s">
+      <div class="pcard__art"><canvas data-motif="${esc(p.motif || "seal")}" data-label="${esc(p.title)}" aria-hidden="true"></canvas><span class="pcard__no">${String(i + 1).padStart(2, "0")}</span></div>
       <div class="pcard__body">
         <span class="pcard__kicker mono">${esc(p.kicker)} · ${esc(p.year)}</span>
-        <h3 class="pcard__title">${esc(p.title)}</h3>
+        <h3 class="pcard__title"><a class="pcard__link" href="#project-${esc(p.id)}">${esc(p.title)}</a></h3>
         <p class="pcard__sum">${esc(p.summary)}</p>
         <div class="tags">${p.stack.slice(0, 4).map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
-        <div class="pcard__foot"><span class="status${isWip(p.status) ? " is-wip" : ""}">${esc(p.status)}</span><span class="pcard__more">Read more <span class="arrow">→</span></span></div>
-      </div></a>`;
+        <div class="pcard__foot"><span class="status${isWip(p.status) ? " is-wip" : ""}">${esc(p.status)}</span><span class="pcard__quick">${quick(p)}<span class="pcard__more">Details <span class="arrow">→</span></span></span></div>
+      </div></article>`;
   $("#featured").innerHTML = P.filter((p) => p.featured).map((p) => card(p, P.indexOf(p))).join("");
+  mountPreviews($("#featured"));
   const cats = ["All", ...new Set(P.map((p) => p.category))];
   $("#filters").innerHTML = cats.map((c, i) => `<button type="button" class="chip-btn" aria-pressed="${i === 0}" data-cat="${esc(c)}">${esc(c)}<span class="mono">${c === "All" ? P.length : P.filter((p) => p.category === c).length}</span></button>`).join("");
   function renderProjects(cat) {
     const list = P.filter((p) => cat === "All" || p.category === cat);
-    $("#projectGrid").innerHTML = list.map((p) => card(p, P.indexOf(p))).join("") + (cat === "All" ? `<div class="empty-slot rv"><span class="mono" style="color:var(--brass)">${String(P.length + 1).padStart(2, "0")}</span><strong>Next project</strong><span>More work is being added here.</span></div>` : "");
-    mountCanvases($("#projectGrid")); observeReveals($("#projectGrid"));
+    $("#projectGrid").innerHTML = list.map((p) => card(p, P.indexOf(p))).join("");
+    mountCanvases($("#projectGrid")); observeReveals($("#projectGrid")); mountPreviews($("#projectGrid"));
   }
   $$("#filters .chip-btn").forEach((b) => b.addEventListener("click", () => { $$("#filters .chip-btn").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); renderProjects(b.dataset.cat); }));
   renderProjects("All");
+
 
   function mountCanvases(scope) { $$("canvas[data-motif]", scope).forEach((c) => { if (!c._art) c._art = Art(c, c.dataset.motif); }); }
 
   /* ---------- Project detail ---------- */
   function repoButtons(p, full) {
     const out = [];
-    if (p.repo) out.push(`<a class="btn btn--solid" href="${esc(p.repo)}" target="_blank" rel="noopener">View repository <span class="arrow">↗</span></a>`);
+    if (p.kind === "research") { if (p.pdf) out.push(`<a class="btn btn--solid" href="${esc(p.pdf)}" target="_blank" rel="noopener">Read the thesis (PDF) <span class="arrow">↗</span></a>`); return out.join(""); }
+    if (p.kind === "bot") { out.push(p.bot ? `<a class="btn btn--solid" href="${esc(p.bot)}" target="_blank" rel="noopener">Open the bot: click here <span class="arrow">↗</span></a>` : `<a class="btn btn--solid soon" href="#" data-soon="The Telegram bot link will be added soon.">Open the bot: click here <span class="arrow">↗</span></a>`); return out.join(""); }
+    if (p.repo) out.push(`<a class="btn btn--solid" href="${esc(p.repo)}" target="_blank" rel="noopener">Repository: click here <span class="arrow">↗</span></a>`);
     else out.push(`<a class="btn btn--solid soon" href="#" data-soon="The repository link will be added soon.">Repository: click here <span class="arrow">↗</span></a>`);
-    if (p.live) out.push(`<a class="btn" href="${esc(p.live)}" target="_blank" rel="noopener">${esc(p.liveLabel || "Open live")} <span class="arrow">↗</span></a>`);
+    if (p.live) out.push(`<a class="btn" href="${esc(p.live)}" target="_blank" rel="noopener">${esc(p.liveLabel || "Live site: click here")} <span class="arrow">↗</span></a>`);
     else out.push(`<a class="btn soon" href="#" data-soon="The live demo link will be added soon.">Live demo: click here <span class="arrow">↗</span></a>`);
     return out.join("");
   }
@@ -1092,15 +1376,15 @@ const DATA = {
         <p class="detail__sum rv">${esc(p.summary)}</p>
         <div class="detail__actions rv">${repoButtons(p)}</div>
       </header>
-      <div class="detail__art rv"><canvas data-motif="${esc(p.motif || "seal")}" aria-hidden="true"></canvas></div>
+      <div class="detail__art rv"><canvas data-motif="${esc(p.motif || "seal")}" data-label="${esc(p.title)}" aria-hidden="true"></canvas>${p.live ? `<a class="preview__open" href="${esc(p.live)}" target="_blank" rel="noopener">Open the live site ↗</a>` : ""}</div>
       <div class="detail__grid">
         <div class="detail__main">
-          ${sec("The problem", `<p>${esc(p.problem)}</p>`)}
-          ${sec("What I built", `<p>${esc(p.built)}</p>`)}
+          ${p.problem ? sec("The problem", `<p>${esc(p.problem)}</p>`) : ""}
+          ${p.built ? sec(p.problem ? "What I built" : "What it does", `<p>${esc(p.built)}</p>`) : ""}
           ${p.team ? sec("The team", `<div class="team">${p.team.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>`) : ""}
           ${p.steps ? sec("How it works", `<ol class="steps">${p.steps.map(([a, b]) => `<li><div><b>${esc(a)}</b><span>${esc(b)}</span></div></li>`).join("")}</ol>`) : ""}
           ${p.lab ? sec("Try it: one stolen password, two networks", `<p>Pick an architecture and run the attack. This is a simplified version of the scenario from the thesis.</p>${labMarkup()}`) : ""}
-          ${p.results ? sec(p.lab ? "Findings" : "Results", `<ul class="bullets">${p.results.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`) : ""}
+          ${p.results ? sec(p.resultsTitle || (p.lab ? "Findings" : "Results"), `<ul class="bullets">${p.results.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`) : ""}
           ${sec("Built with", `<div class="tags">${p.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>`)}
         </div>
         <dl class="aside rv">
@@ -1108,14 +1392,14 @@ const DATA = {
           <div><dt>Year</dt><dd>${esc(p.year)}</dd></div>
           <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
           <div><dt>Status</dt><dd><span class="status${isWip(p.status) ? " is-wip" : ""}">${esc(p.status)}</span></dd></div>
-          <div class="actions">${repoButtons(p)}</div>
+          ${repoButtons(p) ? `<div class="actions">${repoButtons(p)}</div>` : ""}
         </dl>
       </div>
       <nav class="pager" aria-label="More projects">
         <a href="#project-${esc(prev.id)}"><span class="mono">← Previous</span><b>${esc(prev.title)}</b></a>
         <a href="#project-${esc(next.id)}"><span class="mono">Next →</span><b>${esc(next.title)}</b></a>
       </nav>`;
-    mountCanvases($("#projectDetail"));
+    mountCanvases($("#projectDetail")); mountPreviews($("#projectDetail"));
     if (p.lab) initLab();
     return true;
   }
@@ -1302,7 +1586,7 @@ const DATA = {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeTerm(); closeMenu(); } const typing = /input|textarea/i.test(document.activeElement.tagName); if (!typing && (e.key === "`" || e.key === "~")) { e.preventDefault(); term.hidden ? openTerm() : closeTerm(); } });
 
   /* ---------- Start ---------- */
-  new Rosette($("#heroRosette"), { alpha: .5 });
+  new Rosette($("#heroRosette"), { alpha: .5, speed: .00005, rings: [[.92, .06, 16, 9], [.68, .08, 11, 9], [.44, .08, 8, 7]] });
   new Rosette($("#portraitRosette"), { alpha: .45, rings: [[.9, .06, 16, 12], [.62, .08, 11, 12]] });
   route();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => arts.forEach((a) => a.size()));
