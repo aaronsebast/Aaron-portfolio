@@ -1516,7 +1516,7 @@ const DATA = {
   function renderCert(id) {
     const i = C.findIndex((c) => c.id === id); if (i < 0) return false;
     const c = C[i], prev = C[(i - 1 + C.length) % C.length], next = C[(i + 1) % C.length];
-    const viewBtn = c.url ? `<a class="btn btn--solid" href="${esc(c.url)}" target="_blank" rel="noopener">View certificate: click here <span class="arrow">↗</span></a>` : `<a class="btn btn--solid soon" href="#" data-soon="The certificate link will be added soon.">View certificate: click here <span class="arrow">↗</span></a>`;
+    const viewBtn = c.url ? `<a class="btn btn--solid" href="${esc(c.url)}" target="_blank" rel="noopener">View the course on IBM: click here <span class="arrow">↗</span></a>` : `<a class="btn btn--solid soon" href="#" data-soon="The course link will be added soon.">View the course on IBM: click here <span class="arrow">↗</span></a>`;
     const slideBtn = c.slides ? `<a class="btn" href="${esc(c.slides)}" target="_blank" rel="noopener">What I learned (slides): click here <span class="arrow">↗</span></a>` : `<a class="btn soon" href="#" data-soon="The slides for this course will be added soon.">What I learned (slides): click here <span class="arrow">↗</span></a>`;
     let n = 0; const sec = (title, body) => `<section class="block rv"><h2><span class="mono">${String(++n).padStart(2, "0")}</span>${title}</h2>${body}</section>`;
     $("#certDetail").innerHTML = `
