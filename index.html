@@ -118,6 +118,8 @@ kbd { font-family: var(--font-mono); border: 1px solid var(--line); border-radiu
 .btn--solid { background: var(--brass); color: var(--bg); }
 .btn--solid::before { background: var(--fg); }
 .btn--sm { padding: 10px 18px; font-size: .84rem; }
+.btn--ghost { border-color: var(--line); color: var(--muted); }
+.btnrow { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn[aria-disabled="true"] { border-style: dashed; border-color: var(--line); color: var(--muted); cursor: not-allowed; }
 .btn[aria-disabled="true"]::before { display: none; }
 .btn[aria-disabled="true"]:hover { color: var(--muted); }
@@ -971,7 +973,7 @@ const DATA = {
       description: "The core ideas behind artificial intelligence: how machines learn compared with people, the main types of machine learning, and how neural networks and deep learning work.",
       learned: ["Explaining what AI is and what it can and cannot do", "How human learning differs from machine learning", "The types of machine learning", "How neural networks and deep learning work", "The different forms of AI and the ethics of using them", "Using AI tools responsibly to create and refine solutions"],
       skills: ["Artificial Intelligence", "Machine Learning", "Neural Networks", "Deep Learning", "Computer Vision", "Generative AI", "AI Ethics", "Bias Detection"],
-      url: "https://ibm.biz/BdbBS4", image: "certificates/ibm-ai-fundamentals-foundations.jpg", slides: ""
+      url: "https://ibm.biz/BdbBS4", image: "certificates/ibm-ai-fundamentals-foundations.jpg", slides: "certificates/slides/ai-fundamentals-foundations.pdf"
     },
     {
       id: "ai-fundamentals-language-vision",
@@ -980,7 +982,7 @@ const DATA = {
       description: "How AI understands language and images in the real world, the difference between simple automation and intelligent agents, and where AI is used across industries.",
       learned: ["How AI processes language and images", "The difference between automation and intelligent agents", "Where AI is used across different industries", "Judging the ethical side of AI, including bias and privacy", "Using AI tools well and planning my own AI learning path"],
       skills: ["Natural Language Processing", "Computer Vision", "Large Language Models", "Agentic AI", "Conversational AI", "Image Classification", "AI Ethics"],
-      url: "https://ibm.biz/Bdb8w6", image: "certificates/ibm-ai-fundamentals-language-vision.jpg", slides: ""
+      url: "https://ibm.biz/Bdb8w6", image: "certificates/ibm-ai-fundamentals-language-vision.jpg", slides: "certificates/slides/ai-fundamentals-language-vision.pdf"
     },
     {
       id: "ai-literacy",
@@ -989,7 +991,7 @@ const DATA = {
       description: "A solid base in how AI works, its benefits and risks, the principles of responsible AI, and how AI already shows up in daily life, work and industry.",
       learned: ["How AI works and the technologies behind it", "The benefits, risks and limits of AI", "Principles of AI ethics and responsible AI", "Spotting AI in everyday life and at work", "Using AI to help solve data problems", "Working with AI assistants to build simple business solutions"],
       skills: ["AI Literacy", "Responsible AI", "AI Ethics", "Prompt Writing", "Data Literacy", "Critical Thinking", "Problem Solving"],
-      url: "https://ibm.biz/BdeReN", image: "certificates/ibm-ai-literacy.jpg", slides: ""
+      url: "https://ibm.biz/BdeReN", image: "certificates/ibm-ai-literacy.jpg", slides: "certificates/slides/ai-literacy.pdf"
     },
     {
       id: "ai-customer-service",
@@ -998,7 +1000,7 @@ const DATA = {
       description: "How AI is changing customer service, and how to design AI-driven support: chatbots, smart ticket routing, sentiment analysis and better knowledge management.",
       learned: ["Designing conversation flows for an IBM watsonx Assistant chatbot", "Routing support tickets with IBM Watson Natural Language Understanding", "Analysing customer sentiment with IBM watsonx Prompt Lab", "Improving knowledge management with generative AI", "Finding insights in customer conversations to improve the experience"],
       skills: ["Chatbot Design", "IBM watsonx Assistant", "Watson NLU", "Sentiment Analysis", "watsonx Prompt Lab", "Customer Experience"],
-      url: "http://ibm.biz/Bde3Xp", image: "certificates/ibm-ai-customer-service.jpg", slides: ""
+      url: "http://ibm.biz/Bde3Xp", image: "certificates/ibm-ai-customer-service.jpg", slides: "certificates/slides/ai-customer-service.pdf"
     },
     {
       id: "artificial-intelligence-fundamentals",
@@ -1007,7 +1009,7 @@ const DATA = {
       description: "The basics of AI from concepts to careers: natural language processing, computer vision, machine learning, chatbots and neural networks, plus how an AI model runs in IBM Watson Studio.",
       learned: ["Key AI concepts: NLP, computer vision, machine learning, deep learning, chatbots and neural networks", "AI ethics and real-world applications", "How to run an AI model in IBM Watson Studio", "The AI job market and the skills different roles need"],
       skills: ["Machine Learning", "Deep Learning", "Natural Language Processing", "Computer Vision", "Chatbots", "Neural Networks", "Watson Studio", "AI Ethics"],
-      url: "https://skills.yourlearning.ibm.com/activity/PLAN-7913EE1DB030", image: "certificates/ibm-artificial-intelligence-fundamentals.jpg", slides: ""
+      url: "https://skills.yourlearning.ibm.com/activity/PLAN-7913EE1DB030", image: "certificates/ibm-artificial-intelligence-fundamentals.jpg", slides: "certificates/slides/artificial-intelligence-fundamentals.pdf"
     },
     {
       id: "craft-precise-prompts",
@@ -1016,7 +1018,7 @@ const DATA = {
       description: "Writing prompts that get useful results from generative AI and large language models, and building reusable prompt templates with variables.",
       learned: ["Writing prompts that produce useful output", "Choosing the right prompting technique for a goal", "Prompt engineering best practices", "Building prompt templates with variables", "Where prompt engineering is useful in real work"],
       skills: ["Prompt Engineering", "Prompt Templates", "Prompt Variables", "Generative AI", "Analytical Thinking"],
-      url: "https://ibm.biz/BdbkLm", image: "certificates/ibm-craft-precise-prompts.jpg", slides: ""
+      url: "https://ibm.biz/BdbkLm", image: "certificates/ibm-craft-precise-prompts.jpg", slides: "certificates/slides/craft-precise-prompts.pdf"
     },
     {
       id: "explore-emerging-tech",
@@ -1025,7 +1027,7 @@ const DATA = {
       description: "Six technologies shaping today's jobs: AI, blockchain, cloud computing, cybersecurity, data and analytics, and the Internet of Things, and how businesses use each one.",
       learned: ["The basics and key terms of AI, blockchain, cloud, cybersecurity, data analytics and IoT", "How organisations use these technologies to solve problems", "How to explore careers in technology"],
       skills: ["Artificial Intelligence", "Blockchain", "Cloud Computing", "Cybersecurity", "Data Analytics", "Internet of Things"],
-      url: "https://ibm.biz/BdGkad", image: "certificates/ibm-explore-emerging-tech.jpg", slides: ""
+      url: "https://ibm.biz/BdGkad", image: "certificates/ibm-explore-emerging-tech.jpg", slides: "certificates/slides/explore-emerging-tech.pdf"
     },
     {
       id: "genai-essentials-llms-data",
@@ -1034,7 +1036,7 @@ const DATA = {
       description: "Using large language models on real data tasks with IBM tools, such as classifying customer reviews and summarising meetings.",
       learned: ["The basics of data classification with IBM tools", "Using LLMs to classify customer reviews by sentiment", "Using LLMs to summarise meetings", "Prompting IBM Granite models in IBM watsonx"],
       skills: ["Large Language Models", "Data Classification", "Sentiment Analysis", "IBM watsonx", "IBM Granite", "Prompting"],
-      url: "https://ibm.biz/BdbsTG", image: "certificates/ibm-genai-essentials-llms-data.jpg", slides: ""
+      url: "https://ibm.biz/BdbsTG", image: "certificates/ibm-genai-essentials-llms-data.jpg", slides: "certificates/slides/genai-essentials-llms-data.pdf"
     },
     {
       id: "getting-started-genai",
@@ -1043,7 +1045,7 @@ const DATA = {
       description: "A first look at generative AI: how it works, its ethical risks and how to manage them with the IBM AI Risk Atlas, and using large language models for customer service and content.",
       learned: ["The foundations of generative AI", "AI ethics as it applies to generative AI", "Finding risks and remedies in the IBM AI Risk Atlas", "Using LLMs for customer service and content creation", "Guiding IBM Granite models with good prompts"],
       skills: ["Generative AI", "Large Language Models", "IBM Granite", "IBM AI Risk Atlas", "AI Ethics", "Prompting"],
-      url: "https://ibm.biz/Bde7Me", image: "certificates/ibm-getting-started-genai.jpg", slides: ""
+      url: "https://ibm.biz/Bde7Me", image: "certificates/ibm-getting-started-genai.jpg", slides: "certificates/slides/getting-started-genai.pdf"
     },
     {
       id: "agentic-ai",
@@ -1052,7 +1054,7 @@ const DATA = {
       description: "The core ideas of agentic AI, including AI agents, retrieval-augmented generation and multi-agent systems, applied to business cases like an HR assistant and procurement automation.",
       learned: ["What AI agents are and how they act on goals", "How retrieval-augmented generation (RAG) improves answers", "How multi-agent systems work together", "Improving an HR virtual assistant with RAG", "Automating a procurement process with agents"],
       skills: ["AI Agents", "Multi-Agent Systems", "RAG", "IBM watsonx", "IBM Granite", "Generative AI"],
-      url: "https://ibm.biz/BdbsTC", image: "certificates/ibm-agentic-ai.jpg", slides: ""
+      url: "https://ibm.biz/BdbsTC", image: "certificates/ibm-agentic-ai.jpg", slides: "certificates/slides/agentic-ai.pdf"
     },
     {
       id: "rag",
@@ -1061,7 +1063,7 @@ const DATA = {
       description: "How retrieval-augmented generation (RAG) makes AI answers more accurate by pulling in real documents, with hands-on practice in Google Colab.",
       learned: ["When RAG is useful and where to apply it", "How a RAG system retrieves information and generates answers", "Naive, advanced and modular RAG approaches", "Best practices for better RAG output", "Solving common RAG problems, hands-on in Google Colab"],
       skills: ["Retrieval-Augmented Generation", "Large Language Models", "Knowledge Sources", "Google Colab", "Generative AI"],
-      url: "https://ibm.biz/Bdb8TG", image: "certificates/ibm-rag.jpg", slides: ""
+      url: "https://ibm.biz/Bdb8TG", image: "certificates/ibm-rag.jpg", slides: "certificates/slides/rag.pdf"
     }
   ]
 };
@@ -1526,7 +1528,7 @@ const DATA = {
           <div class="cert-doc rv">${c.image ? `<a href="${esc(c.image)}" target="_blank" rel="noopener" title="Open full size"><img src="${esc(c.image)}" alt="${esc(c.title)} badge, issued by ${esc(c.issuer)} to ${esc(D.name)}"></a><span class="mono" style="color:var(--muted)">Awarded to ${esc(D.name)}</span>` : `<div class="cert__seal" style="width:120px;height:120px"><canvas id="certBig" aria-hidden="true"></canvas><span>${roman(i)}</span></div><b style="font-family:var(--font-display);font-size:clamp(1.8rem,4vw,3rem);font-weight:500">${esc(D.name)}</b>`}</div>
           ${c.learned && c.learned.length ? sec("What I learned", `<ul class="bullets">${c.learned.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`) : ""}
           ${c.skills && c.skills.length ? sec("Skills", `<div class="tags">${c.skills.map((x) => `<span class="tag">${esc(x)}</span>`).join("")}</div>`) : ""}
-          ${sec("Course slides", c.slides ? `<p>My summary of the course, in slides.</p><p><a class="btn" href="${esc(c.slides)}" target="_blank" rel="noopener">Open the slides <span class="arrow">↗</span></a></p>` : `<p>A short slide deck with my notes from this course is coming soon.</p>`)}
+          ${sec("Course slides", c.slides ? `<p>My summary of the course, in slides.</p><p class="btnrow"><a class="btn btn--solid" href="${esc(c.slides)}" target="_blank" rel="noopener">Open the slides <span class="arrow">↗</span></a> <a class="btn btn--ghost" href="${esc(c.slides.replace(/\.pdf$/, ".pptx"))}" download>Download PowerPoint <span class="arrow">↓</span></a></p>` : `<p>A short slide deck with my notes from this course is coming soon.</p>`)}
         </div>
         <dl class="aside rv">
           <div><dt>Issued by</dt><dd>${esc(c.issuer)}</dd></div>
