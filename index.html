@@ -815,6 +815,26 @@ window.PROFILE = {
       motif: "orbit"
     },
     {
+      id: "goa",
+      title: "Goan Plan",
+      kicker: "Web app · Group trip planner · 2026",
+      status: "Built Jan – Mar 2026",
+      summary:
+        "One website for a group trip to Goa. Friends see the day-by-day plan, routes, live weather and their share of the budget, while an admin dashboard tracks every ticket, deposit and shared expense.",
+      points: [
+        "Day-by-day itinerary with route maps, place guides, a packing checklist and an emergency help page",
+        "Live Goa weather from Open-Meteo, a trip countdown and an India-time clock with a background that follows the time of day",
+        "Budget pages show the trip total, a daily allowance and what each member owes",
+        "Admin dashboard behind Supabase sign-in for members, train tickets, deposits, borrowed money and sponsor expenses",
+        "Built-in expense split calculator and an audit log that records every admin change",
+        "Scaffolded with Lovable, then shaped into 15 pages and 45 custom components"
+      ],
+      stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui", "Supabase", "Vitest"],
+      repo: "https://github.com/aaronsebast/goan-plan",
+      repoHints: ["goan"],
+      motif: "route"
+    },
+    {
       id: "fpd",
       title: "Fake Payment Detector",
       kicker: "Master's course project · 2026",
@@ -890,9 +910,44 @@ window.PROFILE = {
     { title: "TryHackMe & HackTheBox", org: "Practice platforms", date: "Ongoing", text: "Penetration testing, network analysis and privilege escalation paths." }
   ],
 
+  /* Featured repos appear first in the GitHub section, in this order. Everything else follows by last update. */
+  featuredRepos: ["goan-plan", "Aaron-portfolio", "Edunotify", "Auce", "Webpage", "calculator", "RGB", "string-calculator"],
+
+  /* Short write-ups shown on GitHub cards when the repo has no description on GitHub. Keys are repo names. */
+  repoNotes: {
+    "goan-plan": "Group trip planner for Goa: itinerary, route maps, live weather, budgets and a Supabase admin dashboard. React, TypeScript, Tailwind.",
+    "Aaron-portfolio": "This website. One HTML file with GSAP scroll animation, a Zero-Trust attack simulator and a live GitHub feed.",
+    "Edunotify": "EduNotify: a university announcements board for Riga Nordic University students, built in HTML and CSS.",
+    "Auce": "Tourism site for Auce, Latvia: old town, seasons, food, culture and how to get there, with a photo gallery.",
+    "Webpage": "Kerala travel page covering history, people, population, tourism and food, with a banner and photo sections.",
+    "calculator": "Grid-based calculator in HTML, CSS and JavaScript with a live display and a clear button.",
+    "Arithmetic-calculator": "Simple calculator for addition, subtraction, multiplication and division of two numbers.",
+    "RGB": "RGB colour mixer: three sliders update a live preview and the rgb() value in real time.",
+    "string-calculator": "Runs length, slice, split, substring and replace on three strings, one operation per click.",
+    "CSS-Animation": "A heading that moves, rotates, scales and changes colour using only CSS keyframes.",
+    "-HTML-Blinker": "Full-screen page that cycles through 11 background colours every second with JavaScript.",
+    "Form": "Registration form with required-field validation and a confirmation alert on submit.",
+    "Min-and-Max-Validation": "Checks that a minimum value is below a maximum and reports Valid or Invalid.",
+    "Exercises": "Index table of my web development exercises, with a button that opens each one.",
+    "Iframe": "Embeds the websites of three Latvian universities side by side with iframes.",
+    "Operators": "JavaScript basics: document.write, alerts, console output and updating the DOM.",
+    "Find-longest-word": "Type a sentence and get back its longest word.",
+    "Last-element": "Returns the last element of an array entered by the user.",
+    "Up-to-Low-words": "Swaps the case of every letter in a piece of text.",
+    "10-digits-only": "Input that only accepts exactly ten digits and warns with a popup otherwise.",
+    "trial": "Early draft of the EduNotify announcements page."
+  },
+
   /* Shown if the GitHub API can't be reached */
   fallbackRepos: [
-    { name: "bsc-thesis-2026-Aaronsebastian", description: "Bachelor's thesis: Perimeter vs Zero-Trust attack-path and risk analysis (LaTeX)", language: "TeX", html_url: "https://github.com/aaronsebast/bsc-thesis-2026-Aaronsebastian", stargazers_count: 0, pushed_at: "2026-06-04T00:00:00Z" }
+    { name: "goan-plan", description: "", language: "TypeScript", html_url: "https://github.com/aaronsebast/goan-plan", stargazers_count: 0, pushed_at: "2026-03-07T20:37:26Z" },
+    { name: "Aaron-portfolio", description: "", language: "HTML", html_url: "https://github.com/aaronsebast/Aaron-portfolio", stargazers_count: 0, pushed_at: "2026-11-11T17:35:00Z" },
+    { name: "Edunotify", description: "", language: "HTML", html_url: "https://github.com/aaronsebast/Edunotify", stargazers_count: 0, pushed_at: "2025-12-02T11:15:50Z" },
+    { name: "Auce", description: "", language: "HTML", html_url: "https://github.com/aaronsebast/Auce", stargazers_count: 0, pushed_at: "2024-12-18T11:37:09Z" },
+    { name: "Webpage", description: "", language: "HTML", html_url: "https://github.com/aaronsebast/Webpage", stargazers_count: 0, pushed_at: "2024-11-26T17:05:51Z" },
+    { name: "calculator", description: "", language: "HTML", html_url: "https://github.com/aaronsebast/calculator", stargazers_count: 0, pushed_at: "2024-11-20T20:51:05Z" },
+    { name: "RGB", description: "", language: "HTML", html_url: "https://github.com/aaronsebast/RGB", stargazers_count: 0, pushed_at: "2024-11-20T20:46:43Z" },
+    { name: "string-calculator", description: "", language: "HTML", html_url: "https://github.com/aaronsebast/string-calculator", stargazers_count: 0, pushed_at: "2024-12-07T22:18:21Z" }
   ]
 };
 
@@ -1140,6 +1195,20 @@ window.PROFILE = {
         ctx.fillStyle = g; ctx.fillRect(x, Math.max(y, sy - 30), cw, Math.min(30, sy - y)); ctx.fillStyle = palette.alert; ctx.fillRect(x - 6, sy, cw + 12, 1.5);
         const verdict = Math.floor(t / 2.2) % 2 ? "SUSPICIOUS" : "CHECKING";
         ctx.font = "600 11px 'IBM Plex Mono', monospace"; ctx.fillStyle = verdict === "SUSPICIOUS" ? palette.alert : b2; ctx.fillText(verdict, w / 2, y + ch - 20);
+      } else if (motif === "route") {
+        const stops = [[.14, .78, "Station"], [.34, .52, "Calangute"], [.52, .7, "Baga"], [.66, .38, "Fort Aguada"], [.86, .22, "Ashwem"]];
+        const pts = stops.map(([sx, sy, n]) => ({ x: 24 + sx * (w - 48), y: 24 + sy * (h - 48), n }));
+        ctx.strokeStyle = rgba(b, .45); ctx.lineWidth = 1.5; ctx.setLineDash([5, 6]); ctx.lineDashOffset = -t * 18;
+        ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], c = pts[i]; ctx.quadraticCurveTo((a.x + c.x) / 2 + (i % 2 ? 30 : -30), (a.y + c.y) / 2, c.x, c.y); }
+        ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0;
+        const seg = (t * .4) % (pts.length - 1), k = Math.floor(seg), f = seg - k, a = pts[k], c = pts[k + 1];
+        const qx = (a.x + c.x) / 2 + ((k + 1) % 2 ? 30 : -30), qy = (a.y + c.y) / 2;
+        const tx = (1 - f) * (1 - f) * a.x + 2 * (1 - f) * f * qx + f * f * c.x, ty = (1 - f) * (1 - f) * a.y + 2 * (1 - f) * f * qy + f * f * c.y;
+        ctx.textAlign = "center"; ctx.font = "10px 'IBM Plex Mono', monospace";
+        pts.forEach((p, i) => { ctx.fillStyle = i <= k ? b2 : palette.bg2; ctx.strokeStyle = b; ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = m; ctx.fillText(p.n, p.x, p.y + 20); });
+        ctx.fillStyle = palette.alert; ctx.beginPath(); ctx.arc(tx, ty, 4.5, 0, 7); ctx.fill();
+        ctx.fillStyle = rgba(palette.fg, .85); ctx.font = "600 11px 'IBM Plex Mono', monospace"; ctx.textAlign = "left"; ctx.fillText(`DAY ${k + 1} · GOA`, 18, 26);
       } else if (motif === "terminal") {
         ctx.font = "11px 'IBM Plex Mono', monospace"; ctx.textAlign = "left";
         const n = Math.floor((t * 1.6) % (lines.length + 4));
@@ -1272,7 +1341,7 @@ window.PROFILE = {
       grid.innerHTML = repos.map((r) => `<a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener">
         <div class="repo__top mono"><span>${r.fork ? "fork" : "repository"}</span><span class="repo__arrow">↗</span></div>
         <span class="repo__name">${esc(r.name)}</span>
-        <p class="repo__desc">${esc(r.description || "No description yet.")}</p>
+        <p class="repo__desc">${esc(r.description || (P.repoNotes || {})[r.name] || "No description yet.")}</p>
         <div class="repo__meta mono">${r.language ? `<span class="repo__lang">${esc(r.language)}</span>` : ""}<span>★ ${r.stargazers_count || 0}</span><span>${new Date(r.pushed_at || r.updated_at).toLocaleDateString("en-GB", { month: "short", year: "numeric" })}</span></div>
       </a>`).join("");
       status.textContent = live ? `${repos.length} public ${repos.length === 1 ? "repository" : "repositories"}, updated live from GitHub` : "Showing saved repositories. Open the GitHub profile for the full list.";
@@ -1290,7 +1359,11 @@ window.PROFILE = {
       const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
       const res = await fetch(`https://api.github.com/users/${P.github}/repos?per_page=100&sort=pushed`, { signal: ctl.signal, headers: { Accept: "application/vnd.github+json" } });
       if (!res.ok) throw new Error(res.status);
-      const data = (await res.json()).filter((r) => !r.fork && r.name.toLowerCase() !== `${P.github}.github.io`);
+      const feat = (P.featuredRepos || []).map((n) => n.toLowerCase());
+      const rank = (r) => { const i = feat.indexOf(r.name.toLowerCase()); return i < 0 ? feat.length : i; };
+      const data = (await res.json())
+        .filter((r) => !r.fork && r.size > 0 && r.name.toLowerCase() !== `${P.github}.github.io`)
+        .sort((a, b) => rank(a) - rank(b) || new Date(b.pushed_at) - new Date(a.pushed_at));
       if (!data.length) throw new Error("empty");
       render(data, true);
     } catch (e) { render(P.fallbackRepos, false); }
