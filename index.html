@@ -326,7 +326,7 @@ a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .about__text { display: grid; gap: 22px; }
 .about__text p { margin: 0; font-size: var(--step-1); line-height: 1.55; font-weight: 400; max-width: 62ch; }
-.about__text p:first-child::first-letter { font-family: var(--font-display); float: left; font-size: 4.4em; line-height: .8; padding: .06em .1em 0 0; color: var(--brass-2); }
+.about__text p:first-child { font-family: var(--font-display); font-size: clamp(1.4rem, 1rem + 1.2vw, 2rem); line-height: 1.3; color: var(--fg); }
 .facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .facts div { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
 .facts div:nth-child(odd) { padding-right: 16px; }
@@ -934,13 +934,10 @@ const DATA = {
   phone: "+371 25449941",
   location: "Riga, Latvia",
   github: "https://github.com/aaronsebast",
-  roles: ["Game Presenter at Lucky Streak", "Cybersecurity graduate", "Zero-Trust researcher", "Builder of AI agents", "Building an AI event production agency", "Telegram bot maker", "MSc Computer Systems student"],
-  intro: "I study how attackers move through networks and how to stop them. I also build AI tools people actually use, like SplitSmart, a Telegram bot that splits trip costs, and I'm now building an AI event production agency.",
+  roles: ["Game Presenter at Lucky Streak", "Master's student in Computer Systems, Riga Nordic University", "Cybersecurity graduate", "Zero-Trust researcher", "Builder of AI agents", "Building an AI event production agency", "Telegram bot maker"],
+  intro: "I'm doing my Master's in Computer Systems at Riga Nordic University and working as a game presenter at Lucky Streak. On the side I build small AI tools, like SplitSmart, a Telegram bot that splits trip costs, and AARON, an AI agency that helps run events in Riga.",
   about: [
-    "I live and study in Riga. I finished my Bachelor's in Information Systems and Software Engineering at Riga Nordic University in June 2026 and went straight into the Master's programme in Computer Systems.",
-    "My thesis compared two ways of protecting a small company: the classic perimeter, where everything inside the firewall is trusted, and Zero-Trust, where nothing is. I modelled a 30-person consultancy, walked attackers through both designs and scored the risk with NIST SP 800-30.",
-    "Lately I build AI agents. SplitSmart lives in Telegram group chats and settles shared bills, and AARON is an AI event production agency where eight agents sell tickets, book venues and run events in Riga.",
-    "Outside the lab I have spent more than four years teaching people on the job, first as an instructor at Apollo Fresh Food and now presenting live games at Lucky Streak. Explaining things clearly under pressure is a skill I use every day."
+    "I'm Aaron, a Master's student in Computer Systems at Riga Nordic University. I work on network security, build small AI tools like SplitSmart and AARON, and work as a game presenter at Lucky Streak."
   ],
   facts: [
     ["Based in", "Riga, Latvia"], ["Working as", "Game Presenter, Lucky Streak"], ["Studying", "MSc Computer Systems, RNU"],
