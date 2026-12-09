@@ -152,11 +152,14 @@ a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
 .role-swap.out { opacity: 0; transform: translateY(-40%); }
 .hero__intro { margin: 0; color: var(--muted); max-width: 52ch; font-weight: 400; font-size: var(--step-1); line-height: 1.5; }
 .hero__cta { display: flex; gap: 12px; flex-wrap: wrap; }
-.hero__ledger { margin: 6px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 230px)); border-top: 1px solid var(--line); }
+.hero__ledger { margin: 6px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 230px)); border-top: 1px solid var(--line); }
 .hero__ledger div { padding: 14px 18px 0 0; }
 .hero__ledger div + div { padding-left: 18px; border-left: 1px solid var(--line); }
 .hero__ledger dt { color: var(--brass); margin-bottom: 4px; text-transform: uppercase; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .12em; }
 .hero__ledger dd { margin: 0; font-size: .95rem; }
+.onair { display: inline-block; width: 7px; height: 7px; margin: 0 7px 1px 0; border-radius: 50%; background: var(--brass-2); vertical-align: middle; box-shadow: 0 0 0 0 color-mix(in srgb, var(--brass-2) 60%, transparent); animation: onair 1.8s ease-out infinite; }
+@keyframes onair { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .onair { animation: none; } }
 @media (max-width: 760px) {
   .hero__row { grid-template-columns: 1fr; }
   .hero__ledger { grid-template-columns: 1fr; }
@@ -702,7 +705,7 @@ body[data-view="contact"] .outro { display: none; }
           <span class="line line--indent" data-speed="0.06"><span class="it" data-split>Sebastian</span></span>
         </h1>
         <div class="hero__row">
-          <p class="hero__role"><span class="mono">currently</span><span class="role-swap" id="roleSwap">Cybersecurity graduate</span></p>
+          <p class="hero__role"><span class="mono">currently</span><span class="role-swap" id="roleSwap">Game Presenter at Lucky Streak</span></p>
           <p class="hero__intro" id="heroIntro"></p>
         </div>
         <div class="hero__cta">
@@ -710,6 +713,7 @@ body[data-view="contact"] .outro { display: none; }
           <a class="btn" href="#contact">Get in touch</a>
         </div>
         <dl class="hero__ledger">
+          <div><dt><span class="onair" aria-hidden="true"></span>Working as</dt><dd>Game Presenter, Lucky Streak</dd></div>
           <div><dt>Degree</dt><dd>BSc, defended Jun 2026</dd></div>
           <div><dt>Now</dt><dd>MSc Computer Systems, RNU</dd></div>
           <div><dt>Building</dt><dd>AI agents &amp; Telegram bots</dd></div>
@@ -930,7 +934,7 @@ const DATA = {
   phone: "+371 25449941",
   location: "Riga, Latvia",
   github: "https://github.com/aaronsebast",
-  roles: ["Cybersecurity graduate", "Zero-Trust researcher", "Builder of AI agents", "Building an AI event production agency", "Telegram bot maker", "MSc Computer Systems student"],
+  roles: ["Game Presenter at Lucky Streak", "Cybersecurity graduate", "Zero-Trust researcher", "Builder of AI agents", "Building an AI event production agency", "Telegram bot maker", "MSc Computer Systems student"],
   intro: "I study how attackers move through networks and how to stop them. I also build AI tools people actually use, like SplitSmart, a Telegram bot that splits trip costs, and I'm now building an AI event production agency.",
   about: [
     "I live and study in Riga. I finished my Bachelor's in Information Systems and Software Engineering at Riga Nordic University in June 2026 and went straight into the Master's programme in Computer Systems.",
@@ -939,9 +943,9 @@ const DATA = {
     "Outside the lab I have spent more than four years teaching people on the job, first as an instructor at Apollo Fresh Food and now presenting live games at Lucky Streak. Explaining things clearly under pressure is a skill I use every day."
   ],
   facts: [
-    ["Based in", "Riga, Latvia"], ["Studying", "MSc Computer Systems, RNU"],
+    ["Based in", "Riga, Latvia"], ["Working as", "Game Presenter, Lucky Streak"], ["Studying", "MSc Computer Systems, RNU"],
     ["Focus", "Network security, AI agents"], ["Builds", "Telegram bots, AI agencies"],
-    ["Languages", "Malayalam, English, Hindi, Italian"], ["Off-screen", "Cycling, films, Rubik's Cube, travel"]
+    ["Graduated", "BSc, RNU, June 2026"], ["Languages", "Malayalam, English, Hindi, Italian"], ["Off-screen", "Cycling, films, Rubik's Cube, travel"]
   ],
   stats: [
     [103, "", "pages in my defended Bachelor's thesis"], [20, "", "CEH v13 modules completed"],
@@ -1000,7 +1004,7 @@ const DATA = {
       stack: ["NIST SP 800-30", "NIST SP 800-207", "MITRE ATT&CK", "LaTeX", "TikZ", "Git"],
       lab: true,
       kind: "research",
-      pdf: ""   /* add the link to the final thesis PDF here later */
+      pdf: "Aaron-Sebastian-Bachelor-Thesis-2026.pdf"
     },
     {
       id: "splitsmart",
@@ -1029,7 +1033,7 @@ const DATA = {
       ],
       stack: ["Python", "python-telegram-bot", "Gemini API", "Pillow", "Streamlit", "pytest"],
       kind: "bot",
-      bot: ""   /* add the Telegram link here, for example "https://t.me/YourBotName" */
+      bot: "https://t.me/Aaronsplitbot"
     },
     {
       id: "ai-event-agency",
@@ -1653,7 +1657,7 @@ const DATA = {
   /* ---------- Project cards ---------- */
   const P = D.projects;
   const isWip = (s) => /progress|development|ongoing|soon/i.test(s);
-  const quick = (p) => p.kind === "bot" ? (p.bot ? `<a class="qlink" href="${esc(p.bot)}" target="_blank" rel="noopener">Bot ↗</a>` : "") : p.kind === "research" ? (p.pdf ? `<a class="qlink" href="${esc(p.pdf)}" target="_blank" rel="noopener">PDF ↗</a>` : "") : [p.live ? `<a class="qlink" href="${esc(p.live)}" target="_blank" rel="noopener">Live ↗</a>` : "", p.repo ? `<a class="qlink" href="${esc(p.repo)}" target="_blank" rel="noopener">Code ↗</a>` : ""].join("");
+  const quick = (p) => p.kind === "bot" ? (p.bot ? `<a class="qlink" href="${esc(p.bot)}" target="_blank" rel="noopener">Bot ↗</a>` : "") : p.kind === "research" ? (p.pdf ? `<a class="qlink" href="${esc(p.pdf)}" target="_blank" rel="noopener">PDF ↗</a>` : "") : (p.live ? `<a class="qlink" href="${esc(p.live)}" target="_blank" rel="noopener">Live ↗</a>` : "");
   const card = (p, i) => `<article class="pcard rv" style="--d:${(i % 3) * .08}s">
       <div class="pcard__art"><canvas data-motif="${esc(p.motif || "seal")}" data-label="${esc(p.title)}" aria-hidden="true"></canvas><span class="pcard__no">${String(i + 1).padStart(2, "0")}</span></div>
       <div class="pcard__body">
@@ -1682,12 +1686,10 @@ const DATA = {
   /* ---------- Project detail ---------- */
   function repoButtons(p, full) {
     const out = [];
-    if (p.kind === "research") { if (p.pdf) out.push(`<a class="btn btn--solid" href="${esc(p.pdf)}" target="_blank" rel="noopener">Read the thesis (PDF) <span class="arrow">↗</span></a>`); return out.join(""); }
+    if (p.kind === "research") { if (p.pdf) out.push(`<a class="btn btn--solid" href="${esc(p.pdf)}" target="_blank" rel="noopener">Final thesis (PDF): click here <span class="arrow">↗</span></a>`); return out.join(""); }
     if (p.kind === "bot") { out.push(p.bot ? `<a class="btn btn--solid" href="${esc(p.bot)}" target="_blank" rel="noopener">Open the bot: click here <span class="arrow">↗</span></a>` : `<a class="btn btn--solid soon" href="#" data-soon="The Telegram bot link will be added soon.">Open the bot: click here <span class="arrow">↗</span></a>`); return out.join(""); }
-    if (p.repo) out.push(`<a class="btn btn--solid" href="${esc(p.repo)}" target="_blank" rel="noopener">Repository: click here <span class="arrow">↗</span></a>`);
-    else out.push(`<a class="btn btn--solid soon" href="#" data-soon="The repository link will be added soon.">Repository: click here <span class="arrow">↗</span></a>`);
-    if (p.live) out.push(`<a class="btn" href="${esc(p.live)}" target="_blank" rel="noopener">${esc(p.liveLabel || "Live site: click here")} <span class="arrow">↗</span></a>`);
-    else out.push(`<a class="btn soon" href="#" data-soon="The live demo link will be added soon.">Live demo: click here <span class="arrow">↗</span></a>`);
+    if (p.live) out.push(`<a class="btn btn--solid" href="${esc(p.live)}" target="_blank" rel="noopener">${esc(p.liveLabel || "Live site: click here")} <span class="arrow">↗</span></a>`);
+    else out.push(`<a class="btn btn--solid soon" href="#" data-soon="The live site link will be added soon.">Live site: click here <span class="arrow">↗</span></a>`);
     return out.join("");
   }
   function renderProject(id) {
