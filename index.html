@@ -628,7 +628,7 @@ body[data-view="contact"] .outro { display: none; }
 .stage__live { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; color: #ffc857; }
 .stage__live::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #ff3d9a; box-shadow: 0 0 12px #ff3d9a; animation: onair 1.4s steps(2) infinite; }
 @keyframes onair { 50% { opacity: .25; } }
-.stage__side { display: grid; gap: 6px; justify-items: end; text-align: right; color: #c9c3e6; font-size: .9rem; max-width: 34ch; }
+.stage__side { display: grid; gap: 6px; justify-items: start; text-align: left; color: #c9c3e6; font-size: .95rem; max-width: 40ch; }
 @media (max-width: 700px) { .stage { aspect-ratio: 4 / 5; } .stage__side { justify-items: start; text-align: left; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -935,7 +935,7 @@ const DATA = {
   about: [
     "I live and study in Riga. I finished my Bachelor's in Information Systems and Software Engineering at Riga Nordic University in June 2026 and went straight into the Master's programme in Computer Systems.",
     "My thesis compared two ways of protecting a small company: the classic perimeter, where everything inside the firewall is trusted, and Zero-Trust, where nothing is. I modelled a 30-person consultancy, walked attackers through both designs and scored the risk with NIST SP 800-30.",
-    "Lately I build AI agents. SplitSmart lives in Telegram group chats and settles shared bills, and my next project is an AI agency for event production, releasing soon.",
+    "Lately I build AI agents. SplitSmart lives in Telegram group chats and settles shared bills, and AARON is an AI event production agency where eight agents sell tickets, book venues and run events in Riga.",
     "Outside the lab I have spent more than four years teaching people on the job, first as an instructor at Apollo Fresh Food and now presenting live games at Lucky Streak. Explaining things clearly under pressure is a skill I use every day."
   ],
   facts: [
@@ -966,7 +966,7 @@ const DATA = {
     ["Sep 2026", "MSc Computer Systems", "Riga Nordic University", "Began the professional Master's programme.", "Education"],
     ["Sep 2026", "Game Presenter", "Lucky Streak SIA, Riga", "Presenting live games to an international audience, following strict procedures every shift.", "Work"],
     ["Oct 2026", "Shipped SplitSmart AI Bot", "Telegram · @Aaronsplitbot", "Built and launched my first public AI agent, an expense splitter that lives in group chats.", "Build"],
-    ["Nov 2026", "AI Event Production Agency", "In progress", "Started building an autonomous AI agency for event production. Releasing soon.", "Build"]
+    ["Dec 2026", "AARON: AI Event Production Agency", "Working demo", "Published the open-source demo: eight AI agents, QR ticketing, Riga venue booking and a new animated site.", "Build"]
   ],
 
   /* ---------------- PROJECTS ---------------- */
@@ -1033,27 +1033,33 @@ const DATA = {
     },
     {
       id: "ai-event-agency",
-      title: "AI Event Production Agency",
+      title: "AARON: AI Event Production Agency",
       category: "AI Agents",
-      kicker: "Autonomous AI agency",
+      kicker: "Autonomous AI agency · Riga",
       year: "2026",
       role: "Founder and developer",
-      status: "Releasing soon…",
+      status: "Working demo on GitHub",
       featured: true,
       motif: "orbit",
-      summary: "An autonomous AI agency for event production: a team of AI employees that plan, promote and run events, coordinated by a Project Manager agent. Releasing soon.",
-      problem: "Putting on an event means juggling venues, schedules, promotion, suppliers and guests at the same time. Much of that work is repetitive planning and follow-up, which a well-organised team of AI employees can take on.",
-      built: "A team of AI employees, each with one clear job in event production, with a Project Manager agent that checks their work and reports progress every day. Full details, the demo and the code will be published here at release.",
+      summary: "Eight AI agents produce a live event in Riga: they sell tickets with a unique QR code per guest, book the venue, chase contracts, write the promo and report every morning. A free, open-source working demo.",
+      problem: "Putting on an event means juggling venues, artists, ticket sales, promotion, sponsors, crowd safety and the budget at the same time. Most of that is repetitive planning and follow-up that falls on one tired producer.",
+      built: "An event production agency run by eight AI agents and one human producer. Organisers buy a plan, pick a venue from a directory of Riga clubs, bars, pubs and open-air spaces, and get their own dashboard and ticket shop. The agents run every morning on GitHub Actions with the Gemini API, log to a Google Sheet and email a brief. The latest update adds an animated new design, a checkout with card, Apple Pay and Google Pay (simulated), signed QR tickets that phone cameras and Google Lens can verify, AI-written venue booking requests the venue approves with one click, a chat assistant, a site in seven languages, a private owner panel, daily emails in the same animated style and stronger security.",
       steps: [
-        ["Plan", "AI employees draft the event plan, timeline and budget."],
-        ["Promote", "They prepare announcements and promotion for each channel."],
-        ["Coordinate", "A Project Manager agent reviews every task and tracks progress."],
-        ["Report", "A daily brief shows what was done and what needs a human decision."]
+        ["Plan", "The organiser picks a plan and a Riga venue, then describes the event, audience, prices and line-up."],
+        ["Book", "The Venue agent writes the booking request, and the venue approves or declines with one click."],
+        ["Sell", "Each event gets a ticket shop in English, Latvian and Russian, with a unique, verifiable QR code for every guest."],
+        ["Run", "Agents chase contracts every 5 days, pitch sponsors, check crowd safety and the budget, and escalate what needs a human."],
+        ["Report", "A daily brief and an event-day final report show every sale, cost and the profit or loss."]
       ],
-      results: ["Releasing soon. Check back for the demo and the repository."],
-      stack: ["Python", "AI agents", "ai-employees", "Google Sheets", "GitHub Actions"],
-      repo: "",
-      live: ""
+      results: [
+        "Eight agents, three automation modes (manual, semi-automated, fully automated) and a personal dashboard per customer.",
+        "Signed QR tickets with door check-in, and a Riga venue directory with sourced facts and clearly labelled estimates.",
+        "Runs for free on GitHub Actions, the Gemini free tier, Google Sheets and Gmail.",
+        "Security hardening for a static site: salted PBKDF2 passwords, login throttling, a Content Security Policy and no secrets in the browser."
+      ],
+      stack: ["JavaScript", "Node.js", "Gemini API", "Google Apps Script", "GitHub Actions", "WebGL"],
+      repo: "https://github.com/aaronsebast/aaron-event-agency",
+      live: "https://aaronsebast.github.io/aaron-event-agency/"
     },
     /* ---------- Web projects (from GitHub) ---------- */
     {
@@ -2074,7 +2080,7 @@ const DATA = {
       const card = !text && t.closest(".pcard, .cert, .stage, .reel, .outro__big");
       const inner = t.closest("a.qlink, .btn, button, .copy");
       let lab = "";
-      if (card && !inner) lab = card.classList.contains("cert") ? "View" : card.classList.contains("stage") ? "Soon" : card.classList.contains("reel") ? "Scroll" : card.classList.contains("outro__big") ? "Say hi" : "Open";
+      if (card && !inner) lab = card.classList.contains("cert") ? "View" : card.classList.contains("stage") ? "Live" : card.classList.contains("reel") ? "Scroll" : card.classList.contains("outro__big") ? "Say hi" : "Open";
       const link = !lab && t.closest("a, button, [role='tab'], label, .scroll-badge");
       ring.classList.toggle("is-text", !!text);
       ring.classList.toggle("is-label", !!lab);
@@ -2138,7 +2144,7 @@ const DATA = {
   function mountStage() {
     const art = $("#projectDetail .detail__art"); if (!art || $("#projectDetail .stage")) return;
     const s = document.createElement("div"); s.className = "stage rv in";
-    s.innerHTML = `<canvas aria-hidden="true"></canvas><div class="stage__copy"><div><span class="stage__live">On air soon</span><p class="stage__title">The show is <em>almost ready</em></p></div><div class="stage__side"><span>AI employees for planning, promotion and guest care.</span><span class="mono" style="color:#ffc857">Releasing soon</span></div></div>`;
+    s.innerHTML = `<canvas aria-hidden="true"></canvas><div class="stage__copy"><div><span class="stage__live">On air · Riga</span><p class="stage__title">Eight agents. <em>One show.</em></p></div><div class="stage__side"><span>Tickets, venues, promotion and the morning brief, run by AI agents with one human producer.</span><a class="mono" href="https://aaronsebast.github.io/aaron-event-agency/" target="_blank" rel="noopener" style="color:#ffc857;text-decoration:none">Open the live demo ↗</a></div></div>`;
     art.replaceWith(s);
     const c = $("canvas", s), ctx = c.getContext("2d");
     const cols = ["#7b5cff", "#ff3d9a", "#ffc857", "#7b5cff", "#ff3d9a"];
