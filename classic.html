@@ -1,0 +1,1706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aaron Sebastian (classic)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Aaron Sebastian: cybersecurity graduate in Riga. Zero-Trust research, AI agents and Telegram bots.">
+<meta property="og:title" content="Aaron Sebastian">
+<meta property="og:description" content="Cybersecurity graduate in Riga. Zero-Trust research, AI agents and Telegram bots.">
+<meta name="theme-color" content="#13201b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230d1714' stroke='%23c6a463' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='Georgia' font-size='24' text-anchor='middle' fill='%23c6a463'%3EAS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: an engraved security dossier. Each page is a chapter: banknote guilloché
+   rosettes, ruled ledger rows, numbered case files and certificate seals, in bottle-green ink and brass. */
+:root {
+  --bg: #13201b; --bg-2: #1a2a24; --bg-3: #20322b; --line: #33483e;
+  --fg: #f3eee2; --muted: #c3ccc4; --brass: #d3b273; --brass-2: #e8cf98;
+  --alert: #d0705a; --ok: #7fb58f; --shadow: rgba(0,0,0,.45);
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --step-0: clamp(1rem, .96rem + .2vw, 1.12rem);
+  --step-1: clamp(1.15rem, 1.06rem + .45vw, 1.42rem);
+  --step-2: clamp(1.5rem, 1.25rem + 1.2vw, 2.2rem);
+  --step-3: clamp(2.2rem, 1.6rem + 3vw, 4.4rem);
+  --step-4: clamp(3.2rem, 1.8rem + 8.6vw, 10.5rem);
+  --ease: cubic-bezier(.2,.7,.1,1);
+  --maxw: 1240px;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --bg:#f6f2e8; --bg-2:#ede7d9; --bg-3:#e4dccb; --line:#d3c9b4; --fg:#15261f; --muted:#45554c; --brass:#7f5d1f; --brass-2:#6a4c16; --alert:#b0442d; --ok:#2f7a4a; --shadow:rgba(40,30,10,.15); color-scheme: light; }
+}
+:root[data-theme="light"] { --bg:#f6f2e8; --bg-2:#ede7d9; --bg-3:#e4dccb; --line:#d3c9b4; --fg:#15261f; --muted:#45554c; --brass:#7f5d1f; --brass-2:#6a4c16; --alert:#b0442d; --ok:#2f7a4a; --shadow:rgba(40,30,10,.15); color-scheme: light; }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: var(--step-0); line-height: 1.7; letter-spacing: .005em; text-rendering: optimizeLegibility; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+body::after { content: none; position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+::selection { background: var(--brass); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 2px; }
+.mono { font-family: var(--font-mono); font-size: .82em; letter-spacing: .04em; }
+em { font-style: italic; }
+kbd { font-family: var(--font-mono); border: 1px solid var(--line); border-radius: 4px; padding: 0 .35em; font-size: .85em; }
+
+.wrap { max-width: var(--maxw); margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px), 4vw); padding-right: max(16px, env(safe-area-inset-right, 0px), 4vw); }
+.section { padding-block: clamp(70px, 10vw, 140px); position: relative; }
+.eyebrow { margin: 0; font-family: var(--font-mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); display: inline-flex; align-items: center; gap: 12px; }
+.eyebrow::before { content: ""; width: 32px; height: 1px; background: currentColor; }
+.h2 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--step-3); line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; }
+.h2 em { color: var(--brass-2); font-weight: 400; }
+.h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--step-2); line-height: 1.1; text-wrap: balance; }
+.lede { margin: 0; max-width: 60ch; color: var(--muted); font-size: var(--step-1); line-height: 1.5; font-weight: 400; }
+.head { display: grid; gap: 18px; margin-bottom: clamp(36px, 5vw, 70px); max-width: 900px; }
+
+/* Reveal: only hidden when JS is running */
+.js .rv { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+.js .rv.in { opacity: 1; transform: none; }
+
+/* ---------- Loader / page curtain ---------- */
+.curtain { animation: curtainSafety 0s 5s forwards; position: fixed; inset: 0; z-index: 200; background: var(--bg-2); display: grid; place-items: center; transform: translateY(0); pointer-events: none; }
+@keyframes curtainSafety { to { visibility: hidden; } }
+.curtain.is-down, .curtain.is-reset { animation: none; }
+.curtain canvas { width: min(240px, 50vw); aspect-ratio: 1; height: auto; }
+.curtain__label { position: absolute; bottom: calc(40px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; text-align: center; color: var(--brass); font-family: var(--font-mono); font-size: .76rem; letter-spacing: .3em; text-transform: uppercase; }
+.curtain.is-up { transform: translateY(-101%); transition: transform .9s var(--ease); }
+.curtain.is-down { transform: translateY(0); transition: transform .55s var(--ease); }
+.curtain.is-reset { transform: translateY(101%); transition: none; }
+
+.progress { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; height: 2px; width: 100%; background: var(--brass); transform-origin: 0 50%; transform: scaleX(0); z-index: 70; }
+
+/* ---------- Nav ---------- */
+.nav { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 50; transition: background .4s, border-color .4s; border-bottom: 1px solid transparent; }
+.nav.is-scrolled, .nav.is-solid { background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
+.nav__inner { max-width: var(--maxw); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 12px; padding-left: max(16px, env(safe-area-inset-left, 0px), 4vw); padding-right: max(16px, env(safe-area-inset-right, 0px), 4vw); }
+.nav__mark { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.seal-sm { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--brass); display: grid; place-items: center; font-family: var(--font-display); font-size: .85rem; color: var(--brass); position: relative; overflow: hidden; flex: none; }
+.seal-sm img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.nav__name { font-family: var(--font-display); font-size: 1.1rem; line-height: 1.1; }
+.nav__name small { display: block; font-family: var(--font-mono); font-size: .6rem; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; }
+.nav__links { display: flex; gap: clamp(14px, 2vw, 32px); }
+.nav__links a { text-decoration: none; font-size: .95rem; color: var(--muted); position: relative; padding-block: 6px; transition: color .3s; }
+.nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--brass); transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease); }
+.nav__links a:hover, .nav__links a.is-active { color: var(--fg); }
+.nav__links a:hover::after, .nav__links a.is-active::after { transform: scaleX(1); transform-origin: left; }
+.nav__links a.is-active { font-style: italic; font-family: var(--font-display); font-size: 1rem; }
+.nav__tools { display: flex; gap: 8px; }
+.icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--fg); display: grid; place-items: center; cursor: pointer; transition: border-color .3s, color .3s; }
+.icon-btn:hover { border-color: var(--brass); color: var(--brass); }
+.icon-btn .mono { font-size: .72rem; }
+.theme-ico { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.nav__burger { display: none; flex-direction: column; gap: 5px; }
+.nav__burger span { display: block; width: 16px; height: 1.5px; background: currentColor; transition: transform .4s var(--ease); }
+.nav__burger[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
+.nav__burger[aria-expanded="true"] span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+.menu { position: fixed; inset: 0; z-index: 45; background: var(--bg); display: grid; place-items: center; padding: 90px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.menu nav { display: grid; gap: 4px; text-align: center; counter-reset: m; }
+.menu a { font-family: var(--font-display); font-size: clamp(2.2rem, 10vw, 3.4rem); text-decoration: none; line-height: 1.25; }
+.menu a::before { counter-increment: m; content: counter(m, upper-roman) "."; font-family: var(--font-mono); font-size: .8rem; color: var(--brass); margin-right: 14px; vertical-align: middle; letter-spacing: .1em; }
+.menu a:hover, .menu a.is-active { color: var(--brass-2); font-style: italic; }
+@media (max-width: 900px) { .nav__links { display: none; } .nav__burger { display: flex; } }
+@media (max-width: 420px) { .nav__name small { display: none; } .nav__name { font-size: 1rem; } }
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 26px; border-radius: 999px; border: 1px solid var(--brass); background: transparent; color: var(--fg); font: 500 .9rem/1 var(--font-body); letter-spacing: .02em; text-decoration: none; position: relative; overflow: hidden; isolation: isolate; cursor: pointer; transition: color .4s; }
+.btn::before { content: ""; position: absolute; inset: 0; background: var(--brass); transform: translateY(101%); transition: transform .5s var(--ease); z-index: -1; border-radius: inherit; }
+.btn:hover { color: var(--bg); }
+.btn:hover::before { transform: translateY(0); }
+.btn--solid { background: var(--brass); color: var(--bg); }
+.btn--solid::before { background: var(--fg); }
+.btn--sm { padding: 10px 18px; font-size: .84rem; }
+.btn--ghost { border-color: var(--line); color: var(--muted); }
+.btnrow { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn[aria-disabled="true"] { border-style: dashed; border-color: var(--line); color: var(--muted); cursor: not-allowed; }
+.btn[aria-disabled="true"]::before { display: none; }
+.btn[aria-disabled="true"]:hover { color: var(--muted); }
+.arrow { display: inline-block; transition: transform .4s var(--ease); }
+a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
+.link { color: var(--brass-2); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--brass) 50%, transparent); }
+.link:hover { border-color: var(--brass-2); }
+
+/* ---------- Views ---------- */
+.view { min-height: 70vh; }
+.js .view:not(.is-current) { display: none; }
+.page-top { padding-top: clamp(120px, 16vw, 190px); }
+.chapter { font-family: var(--font-display); font-style: italic; color: var(--brass); font-size: 1.1rem; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; min-height: min(100svh, 980px); display: flex; align-items: center; padding-block: 120px 80px; overflow: hidden; }
+.hero__rosette { position: absolute; right: -18vw; top: 50%; width: min(1000px, 90vw); aspect-ratio: 1; height: auto; transform: translateY(-50%); opacity: .38; pointer-events: none; -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 72%); mask-image: radial-gradient(circle, #000 35%, transparent 72%); }
+.hero__inner { position: relative; width: 100%; display: grid; gap: clamp(20px, 3vw, 34px); }
+.hero__eyebrow { color: var(--muted); letter-spacing: .14em; }
+.hero__eyebrow::before { display: none; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: ping 2.4s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 70%, transparent); } 70%,100% { box-shadow: 0 0 0 12px transparent; } }
+.hero__name { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--step-4); line-height: .95; letter-spacing: -.02em; }
+.hero__name .line { display: block; overflow: hidden; padding-bottom: .06em; }
+.hero__name .line--indent { padding-left: clamp(0px, 12vw, 220px); }
+.hero__name .it { font-style: italic; color: var(--brass-2); font-weight: 400; }
+.char { display: inline-block; transform: translateY(110%) rotate(6deg); transition: transform 1.2s var(--ease); transition-delay: calc(var(--i) * 35ms + .1s); }
+.is-ready .char, .no-anim .char { transform: none; }
+.hero__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(20px, 5vw, 80px); align-items: start; max-width: 1100px; }
+.hero__role { margin: 0; font-family: var(--font-display); font-size: var(--step-2); line-height: 1.1; min-height: 2.3em; }
+.hero__role .mono { display: block; color: var(--muted); font-size: .8rem; margin-bottom: 8px; font-family: var(--font-mono); }
+.role-swap { display: inline-block; font-style: italic; transition: opacity .35s, transform .35s var(--ease); }
+.role-swap.out { opacity: 0; transform: translateY(-40%); }
+.hero__intro { margin: 0; color: var(--muted); max-width: 52ch; font-weight: 400; font-size: var(--step-1); line-height: 1.5; }
+.hero__cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero__ledger { margin: 6px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 230px)); border-top: 1px solid var(--line); }
+.hero__ledger div { padding: 14px 18px 0 0; }
+.hero__ledger div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.hero__ledger dt { color: var(--brass); margin-bottom: 4px; text-transform: uppercase; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .12em; }
+.hero__ledger dd { margin: 0; font-size: .95rem; }
+@media (max-width: 760px) {
+  .hero__row { grid-template-columns: 1fr; }
+  .hero__ledger { grid-template-columns: 1fr; }
+  .hero__ledger div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+  .hero__rosette { right: -55vw; top: 22%; width: 120vw; opacity: .18; }
+}
+
+.marquee { border-block: 1px solid var(--line); overflow: hidden; padding-block: 16px; background: var(--bg-2); }
+.marquee__track { display: flex; width: max-content; gap: 44px; font-family: var(--font-display); font-size: clamp(1.3rem, 2.8vw, 2.2rem); font-style: italic; white-space: nowrap; animation: marquee 90s linear infinite; }
+.marquee__track span { display: inline-flex; align-items: center; gap: 44px; }
+.marquee__track span::after { content: "✦"; color: var(--brass); font-style: normal; font-size: .55em; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.stat { padding: clamp(20px, 3vw, 36px); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
+.stat__n { font-family: var(--font-display); font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: 1; font-variant-numeric: tabular-nums lining-nums; color: var(--brass-2); }
+.stat__l { color: var(--muted); font-size: .95rem; max-width: 24ch; }
+@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Contents (home index) ---------- */
+.toc { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.toc a { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; gap: 20px; align-items: baseline; padding: clamp(18px, 2.6vw, 30px) 0; border-bottom: 1px solid var(--line); text-decoration: none; position: relative; overflow: hidden; }
+.toc a::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--brass) 10%, transparent), transparent); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease); }
+.toc a:hover::before { transform: scaleX(1); }
+.toc__no { font-family: var(--font-mono); color: var(--brass); font-size: .8rem; letter-spacing: .14em; position: relative; }
+.toc__title { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 4rem); line-height: 1; position: relative; transition: transform .6s var(--ease), color .4s; }
+.toc a:hover .toc__title { transform: translateX(14px); color: var(--brass-2); font-style: italic; }
+.toc__desc { color: var(--muted); font-size: .95rem; max-width: 34ch; text-align: right; position: relative; }
+@media (max-width: 700px) { .toc a { grid-template-columns: 44px minmax(0, 1fr); } .toc__desc { grid-column: 2; text-align: left; } }
+
+/* ---------- Cards (projects) ---------- */
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 30px; }
+.chip-btn { font: 500 .86rem/1 var(--font-body); padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; transition: all .3s; }
+.chip-btn:hover { border-color: var(--brass); color: var(--fg); }
+.chip-btn[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip-btn .mono { margin-left: 6px; opacity: .7; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 22px; }
+.pcard { position: relative; display: grid; grid-template-rows: auto 1fr; text-decoration: none; background: var(--bg-2); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; transition: border-color .4s, transform .6s var(--ease), box-shadow .6s; }
+.pcard::after { content: ""; position: absolute; inset: 9px; border: 1px solid color-mix(in srgb, var(--brass) 26%, transparent); pointer-events: none; border-radius: 2px; transition: inset .5s var(--ease); }
+.pcard:hover { border-color: var(--brass); transform: translateY(-6px); box-shadow: 0 30px 60px -30px var(--shadow); }
+.pcard:hover::after { inset: 5px; }
+.pcard__art { position: relative; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--line); background: radial-gradient(circle at 50% 50%, var(--bg-3), var(--bg-2) 70%); overflow: hidden; }
+.pcard__art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pcard__no { position: absolute; left: 20px; top: 14px; z-index: 1; background: var(--bg-2); padding: 0 6px 2px; border-radius: 2px; font-family: var(--font-display); font-style: italic; font-size: 2.2rem; color: transparent; -webkit-text-stroke: 1px var(--brass); line-height: 1; }
+.pcard__body { padding: 24px 26px 28px; display: flex; flex-direction: column; gap: 12px; }
+.pcard__kicker { color: var(--brass); text-transform: uppercase; }
+.pcard__title { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.8rem; line-height: 1.05; }
+.pcard__sum { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.65; }
+.pcard__foot { flex-wrap: wrap; margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); }
+.pcard__more { font-size: .88rem; color: var(--fg); white-space: nowrap; }
+.pcard__link { text-decoration: none; }
+.pcard__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.pcard__quick { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.qlink { position: relative; z-index: 2; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; text-decoration: none; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); transition: border-color .3s, color .3s; }
+.qlink:hover { border-color: var(--brass); color: var(--brass-2); }
+.preview { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .8s var(--ease); pointer-events: none; background: #fff; }
+.preview.is-loaded { opacity: 1; }
+.preview iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; pointer-events: none; }
+.pcard__art .preview::after, .detail__art .preview::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px var(--line); background: linear-gradient(180deg, transparent 60%, color-mix(in srgb, var(--bg-2) 55%, transparent)); }
+.pcard:hover .preview { transform: scale(1.02); transition: transform 1.2s var(--ease), opacity .8s; }
+.detail__art.has-preview { aspect-ratio: 16 / 10; max-width: 1000px; }
+.preview__open { position: absolute; right: 16px; bottom: 16px; z-index: 3; background: var(--bg); color: var(--fg); border: 1px solid var(--brass); border-radius: 999px; padding: 10px 16px; font-size: .85rem; text-decoration: none; }
+.preview__open:hover { background: var(--brass); color: var(--bg); }
+.status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: .74rem; letter-spacing: .06em; color: var(--muted); }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex: none; }
+.status.is-wip::before { background: var(--brass); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-family: var(--font-mono); font-size: .74rem; letter-spacing: .02em; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.empty-slot { display: grid; place-items: center; text-align: center; gap: 10px; padding: 40px 24px; border: 1px dashed var(--line); border-radius: 4px; color: var(--muted); min-height: 260px; }
+.empty-slot strong { font-family: var(--font-display); font-weight: 500; font-size: 1.4rem; color: var(--fg); }
+
+/* ---------- Detail page ---------- */
+.crumbs { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; color: var(--muted); margin-bottom: 30px; }
+.crumbs a { text-decoration: none; color: var(--muted); }
+.crumbs a:hover { color: var(--brass-2); }
+.detail__head { display: grid; gap: 18px; max-width: 980px; }
+.detail__title { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.6rem, 1.6rem + 5vw, 6rem); line-height: 1; letter-spacing: -.015em; text-wrap: balance; }
+.detail__sum { margin: 0; font-size: var(--step-1); font-weight: 400; color: var(--muted); max-width: 62ch; }
+.detail__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.detail__art { width: 100%; max-width: 100%; margin-block: clamp(36px, 5vw, 60px); position: relative; aspect-ratio: 21 / 8; min-height: 240px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: radial-gradient(circle at 50% 50%, var(--bg-3), var(--bg-2) 75%); }
+.detail__art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.detail__grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(30px, 5vw, 80px); align-items: start; }
+.detail__main { display: grid; gap: clamp(36px, 5vw, 56px); min-width: 0; }
+.block { display: grid; gap: 14px; }
+.block h2 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 2.6vw, 2.2rem); display: flex; gap: 14px; align-items: baseline; }
+.block h2 .mono { color: var(--brass); font-size: .72rem; letter-spacing: .14em; }
+.block p { margin: 0; max-width: 66ch; font-weight: 400; font-size: 1.06rem; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; border-top: 1px solid var(--line); }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--font-display); font-style: italic; font-size: 1.5rem; color: var(--brass-2); line-height: 1.1; }
+.steps b { display: block; font-weight: 600; margin-bottom: 2px; }
+.steps span { color: var(--muted); }
+.bullets { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.bullets li { position: relative; padding-left: 24px; max-width: 66ch; }
+.bullets li::before { content: ""; position: absolute; left: 0; top: .78em; width: 12px; height: 1px; background: var(--brass); }
+.team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.team div { padding: 14px 14px 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+.team div:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--line); }
+.team b { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; }
+.team span { color: var(--muted); font-size: .9rem; }
+.aside { position: sticky; top: 100px; display: grid; gap: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--bg-2); }
+.aside div { padding: 16px 20px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+.aside div:last-child { border-bottom: 0; }
+.aside dt { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--brass); }
+.aside dd { margin: 0; }
+.aside .actions { display: grid; gap: 8px; }
+.aside .btn { width: 100%; }
+.pager { margin-top: clamp(50px, 7vw, 90px); display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.pager a { padding: 24px 0; text-decoration: none; display: grid; gap: 6px; }
+.pager a + a { text-align: right; border-left: 1px solid var(--line); padding-left: 20px; }
+.pager .mono { color: var(--brass); text-transform: uppercase; }
+.pager b { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.3rem, 2.4vw, 2rem); }
+.pager a:hover b { color: var(--brass-2); font-style: italic; }
+@media (max-width: 900px) {
+  .detail__grid { grid-template-columns: 1fr; }
+  .aside { position: relative; top: 0; order: -1; }
+  .detail__art { aspect-ratio: 16 / 10; }
+  .team { grid-template-columns: 1fr; }
+  .team div:nth-child(even) { padding-left: 0; border-left: 0; }
+}
+
+/* ---------- Lab (thesis detail) ---------- */
+.lab { border: 1px solid var(--line); border-radius: 4px; background: var(--bg-2); padding: clamp(16px, 2.4vw, 26px); display: grid; gap: 16px; }
+.lab__controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.seg { font: 500 .86rem/1 var(--font-body); padding: 11px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; transition: all .3s; }
+.seg.is-active { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+#runAttack { margin-left: auto; }
+.lab__stage { border: 1px solid var(--line); border-radius: 4px; background: var(--bg); overflow-x: auto; }
+.lab__stage svg { display: block; width: 100%; min-width: 600px; height: auto; }
+.lab__readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.lab__readout div { padding: 12px 10px 0 0; display: grid; gap: 2px; }
+.lab__readout .mono { color: var(--brass); text-transform: uppercase; font-size: .66rem; }
+.lab__readout strong { font-family: var(--font-display); font-size: 1.9rem; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.lab__readout strong.is-bad { color: var(--alert); } .lab__readout strong.is-good { color: var(--ok); }
+.lab__note { margin: 0; color: var(--muted); font-size: .95rem; }
+.lab svg .edge { stroke: var(--line); stroke-width: 1.5; fill: none; }
+.lab svg .edge.is-hot { stroke: var(--alert); stroke-width: 2.2; }
+.lab svg .edge.is-blocked { stroke: var(--muted); stroke-dasharray: 4 6; opacity: .6; }
+.lab svg .edge.is-allowed { stroke: var(--ok); stroke-width: 2.2; }
+.lab svg .node circle { fill: var(--bg-2); stroke: var(--brass); stroke-width: 1.5; transition: fill .4s, stroke .4s; }
+.lab svg .node text { fill: var(--fg); font-family: var(--font-body); font-size: 13px; text-anchor: middle; }
+.lab svg .node .sub { fill: var(--muted); font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; }
+.lab svg .node.is-hit circle { fill: color-mix(in srgb, var(--alert) 35%, var(--bg-2)); stroke: var(--alert); }
+.lab svg .node.is-safe circle { stroke: var(--ok); }
+.lab svg .node.is-entry circle { stroke: var(--alert); stroke-width: 2.5; }
+.lab svg .zone { fill: none; stroke: var(--brass); stroke-dasharray: 2 6; opacity: .6; }
+.lab svg .zone-label { fill: var(--brass); font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; }
+.lab svg .pep circle { fill: var(--bg); stroke: var(--ok); stroke-width: 2; }
+.lab svg .pep text { fill: var(--ok); font-family: var(--font-mono); font-size: 10px; text-anchor: middle; letter-spacing: .1em; }
+.lab svg .packet { fill: var(--alert); }
+.lab svg .blockmark { stroke: var(--alert); stroke-width: 2.5; }
+
+/* ---------- About ---------- */
+.about__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.about__portrait { position: sticky; top: 110px; }
+.portrait { position: relative; aspect-ratio: 1; max-width: 440px; width: 100%; border-radius: 50%; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(circle, var(--bg-2), var(--bg) 70%); }
+.portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.portrait__mono { position: relative; font-family: var(--font-display); font-size: clamp(4rem, 10vw, 8rem); font-style: italic; color: var(--brass-2); }
+.portrait__img { position: absolute; top: 12%; left: 12%; width: 76%; height: 76%; object-fit: cover; object-position: 50% 30%; border-radius: 50%; z-index: 1; box-shadow: 0 0 0 1px var(--brass), 0 0 0 7px var(--bg), 0 0 0 8px color-mix(in srgb, var(--brass) 45%, transparent), 0 24px 60px var(--shadow); }
+.portrait__ring { position: absolute; inset: 0; z-index: 2; }
+.portrait__ring svg { width: 100%; height: 100%; animation: spin 40s linear infinite; }
+.portrait__ring text { font-family: var(--font-mono); font-size: 13px; letter-spacing: 4px; fill: var(--brass); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.about__text { display: grid; gap: 22px; }
+.about__text p { margin: 0; font-size: var(--step-1); line-height: 1.55; font-weight: 400; max-width: 62ch; }
+.about__text p:first-child::first-letter { font-family: var(--font-display); float: left; font-size: 4.4em; line-height: .8; padding: .06em .1em 0 0; color: var(--brass-2); }
+.facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.facts div { padding: 16px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
+.facts div:nth-child(odd) { padding-right: 16px; }
+.facts div:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
+.facts dt { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+.facts dd { margin: 0; }
+@media (max-width: 860px) { .about__grid { grid-template-columns: 1fr; } .about__portrait { position: relative; top: 0; max-width: 320px; } }
+@media (max-width: 480px) { .facts { grid-template-columns: 1fr; } .facts div:nth-child(odd), .facts div:nth-child(even) { padding-inline: 0; border-left: 0; } }
+
+.skills__layout { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(24px, 5vw, 70px); }
+.skills__tabs { display: grid; align-content: start; border-top: 1px solid var(--line); }
+.skills__tab { background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--muted); text-align: left; padding: 15px 0; font: 400 1.3rem/1.2 var(--font-display); display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: color .3s, padding .4s var(--ease); }
+.skills__tab .mono { font-size: .7rem; color: var(--brass); }
+.skills__tab:hover { color: var(--fg); }
+.skills__tab[aria-selected="true"] { color: var(--fg); font-style: italic; padding-left: 14px; }
+.skills__panel { display: flex; flex-wrap: wrap; gap: 12px; align-content: start; min-height: 200px; }
+.chip { font-size: clamp(1rem, 1.5vw, 1.2rem); padding: 13px 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); transition: border-color .3s, transform .3s var(--ease); animation: chipIn .6s var(--ease) both; animation-delay: calc(var(--i) * 35ms); }
+.chip:hover { border-color: var(--brass); transform: translateY(-3px); }
+@keyframes chipIn { from { opacity: 0; transform: translateY(18px) rotate(var(--r, 0deg)); } }
+.langs { margin-top: clamp(40px, 6vw, 70px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.lang { padding: 18px 16px 0 0; display: grid; gap: 8px; }
+.lang + .lang { padding-left: 16px; border-left: 1px solid var(--line); }
+.lang__name { font-family: var(--font-display); font-size: 1.45rem; }
+.lang__lvl { color: var(--brass); }
+.lang__bar { display: flex; gap: 4px; }
+.lang__bar i { flex: 1; height: 3px; background: var(--line); }
+.lang__bar i.on { background: var(--brass); }
+@media (max-width: 760px) {
+  .skills__layout { grid-template-columns: 1fr; }
+  .skills__tabs { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; border: 0; gap: 8px; padding-bottom: 6px; }
+  .skills__tab { border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; font-size: 1rem; gap: 10px; }
+  .skills__tab[aria-selected="true"] { padding-left: 16px; background: var(--fg); color: var(--bg); }
+  .langs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lang:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+
+.timeline { position: relative; }
+.timeline::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.timeline__fill { position: absolute; left: 50%; top: 0; width: 2px; margin-left: -.5px; height: 0; background: var(--brass); }
+.timeline ol { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(24px, 4vw, 44px); }
+.tl { display: grid; grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr); align-items: start; }
+.tl__date { font-family: var(--font-display); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 2rem); color: var(--brass-2); text-align: right; line-height: 1.1; padding-top: 4px; }
+.tl__pin { justify-self: center; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--brass); margin-top: 12px; position: relative; z-index: 1; transition: background .4s, transform .4s; }
+.tl.in .tl__pin { background: var(--brass); transform: scale(1.2); }
+.tl__card { display: grid; gap: 4px; }
+.tl__type { color: var(--brass); text-transform: uppercase; }
+.tl__title { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.4rem; line-height: 1.15; }
+.tl__place { font-size: .95rem; }
+.tl__text { margin: 0; color: var(--muted); font-size: .95rem; max-width: 46ch; }
+.tl:nth-child(even) .tl__date { order: 3; text-align: left; }
+.tl:nth-child(even) .tl__card { order: 1; text-align: right; justify-items: end; }
+.tl:nth-child(even) .tl__pin { order: 2; }
+@media (max-width: 760px) {
+  .timeline::before, .timeline__fill { left: 7px; }
+  .tl, .tl:nth-child(even) { grid-template-columns: 16px minmax(0, 1fr); column-gap: 20px; }
+  .tl__pin, .tl:nth-child(even) .tl__pin { order: 0; grid-row: span 2; margin-top: 8px; }
+  .tl__date, .tl:nth-child(even) .tl__date { order: 1; text-align: left; font-size: 1.25rem; }
+  .tl__card, .tl:nth-child(even) .tl__card { order: 2; text-align: left; justify-items: start; grid-column: 2; }
+}
+
+/* ---------- Certificates ---------- */
+.cert { position: relative; padding: 36px 28px 30px; border: 1px solid var(--line); background: var(--bg-2); border-radius: 3px; overflow: hidden; display: grid; gap: 10px; justify-items: center; text-align: center; text-decoration: none; transition: border-color .4s, transform .6s var(--ease); }
+.cert::before { content: ""; position: absolute; inset: 8px; border: 1px solid color-mix(in srgb, var(--brass) 40%, transparent); pointer-events: none; }
+.cert::after { content: ""; position: absolute; inset: 12px; border: 1px dashed color-mix(in srgb, var(--brass) 20%, transparent); pointer-events: none; }
+.cert:hover { border-color: var(--brass); transform: translateY(-6px); }
+.cert { justify-items: stretch; text-align: left; }
+.cert__frame { position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 14px; border: 1px solid color-mix(in srgb, var(--brass) 45%, transparent); background: var(--bg); margin-bottom: 8px; overflow: hidden; }
+.cert__frame::after { content: ""; position: absolute; inset: 6px; border: 1px solid color-mix(in srgb, var(--brass) 25%, transparent); pointer-events: none; }
+.cert__frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; box-shadow: 0 16px 40px -18px rgba(0,0,0,.6); transition: transform .9s var(--ease); }
+.cert:hover .cert__frame img { transform: scale(1.04) rotate(-.6deg); }
+.cert { display: flex; flex-direction: column; gap: 10px; }
+.cert-doc img { max-height: 560px; width: auto; margin-inline: auto; box-shadow: 0 24px 60px -24px rgba(0,0,0,.6); }
+.cert__seal { width: 92px; height: 92px; position: relative; display: grid; place-items: center; }
+.cert__seal canvas { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 30s linear infinite; }
+.cert__seal span { font-family: var(--font-display); font-style: italic; font-size: 1.4rem; color: var(--brass-2); position: relative; }
+.cert__date { color: var(--brass); text-transform: uppercase; }
+.cert__title { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; line-height: 1.1; text-wrap: balance; }
+.cert__org { font-size: .92rem; }
+.cert__text { margin: 0; color: var(--muted); font-size: .92rem; max-width: 32ch; }
+.cert__shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--brass-2) 18%, transparent) 50%, transparent 70%); transform: translateX(-100%); pointer-events: none; }
+.cert:hover .cert__shine { transform: translateX(100%); transition: transform 1.1s var(--ease); }
+.cert-doc { border: 1px solid var(--line); border-radius: 4px; background: var(--bg-2); padding: clamp(28px, 5vw, 60px); text-align: center; display: grid; gap: 14px; justify-items: center; position: relative; }
+.cert-doc::before { content: ""; position: absolute; inset: 10px; border: 1px solid color-mix(in srgb, var(--brass) 40%, transparent); pointer-events: none; }
+.cert-doc img { max-height: 520px; width: auto; border: 1px solid var(--line); }
+
+/* ---------- Contact ---------- */
+.contact__title { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(4rem, 13vw, 11rem); line-height: .92; letter-spacing: -.02em; }
+.contact__title em { color: var(--brass-2); font-weight: 400; }
+.contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(30px, 5vw, 80px); margin-top: clamp(40px, 6vw, 70px); align-items: start; }
+.ccards { display: grid; border-top: 1px solid var(--line); }
+.ccard { padding: 18px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; border-bottom: 1px solid var(--line); align-items: center; }
+.ccard .mono { color: var(--brass); text-transform: uppercase; grid-column: 1 / -1; }
+.ccard__val { font-family: var(--font-display); font-size: clamp(1.15rem, 2vw, 1.6rem); text-decoration: none; overflow-wrap: anywhere; }
+a.ccard__val:hover { color: var(--brass-2); }
+.copy { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 5px 12px; font: .7rem var(--font-mono); cursor: pointer; }
+.copy:hover { border-color: var(--brass); color: var(--fg); }
+.form { display: grid; gap: 16px; padding: clamp(22px, 3vw, 36px); border: 1px solid var(--line); border-radius: 4px; background: var(--bg-2); position: relative; }
+.form::before { content: ""; position: absolute; inset: 8px; border: 1px solid color-mix(in srgb, var(--brass) 22%, transparent); pointer-events: none; }
+.form h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.6rem; }
+.field { display: grid; gap: 6px; position: relative; }
+.field label { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+.field input, .field textarea { font: inherit; font-size: 1rem; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 3px; padding: 12px 14px; transition: border-color .3s; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--brass); }
+.field textarea { min-height: 130px; resize: vertical; }
+.form__note { margin: 0; color: var(--muted); font-size: .85rem; }
+@media (max-width: 860px) { .contact__grid { grid-template-columns: 1fr; } }
+
+.footer { border-top: 1px solid var(--line); padding-block: 26px calc(26px + env(safe-area-inset-bottom, 0px)); color: var(--muted); }
+.footer__inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
+.footer a { text-decoration: none; }
+.footer a:hover { color: var(--brass-2); }
+
+/* ---------- Terminal ---------- */
+.term { position: fixed; inset: 0; z-index: 120; background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.term__win { width: min(760px, 100%); height: min(520px, 80vh); background: #07100d; color: #cfe3d4; border: 1px solid var(--brass); border-radius: 8px; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; box-shadow: 0 30px 80px var(--shadow); }
+.term__bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid #1c2c25; color: #8fa498; }
+.term__close { background: none; border: 1px solid #2b4036; color: #8fa498; border-radius: 4px; padding: 2px 8px; cursor: pointer; }
+.term__out { padding: 14px; overflow-y: auto; white-space: pre-wrap; font-size: .82rem; line-height: 1.6; }
+.term__out .t-brass { color: #e3c88d; } .term__out .t-ok { color: #8fd0a2; } .term__out .t-dim { color: #6f8579; }
+.term__form { display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-top: 1px solid #1c2c25; }
+.term__form label { color: #e3c88d; }
+.term__form input { flex: 1; min-width: 0; background: transparent; border: 0; color: #cfe3d4; font: .9rem var(--font-mono); outline: none; caret-color: #e3c88d; }
+
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 140%); background: var(--fg); color: var(--bg); padding: 10px 18px; border-radius: 999px; z-index: 130; transition: transform .5s var(--ease), opacity .3s; font-size: .8rem; opacity: 0; pointer-events: none; }
+.toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .js .rv { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="curtain" id="curtain" aria-hidden="true">
+  <canvas id="curtainRosette" width="240" height="240"></canvas>
+  <div class="curtain__label" id="curtainLabel">Aaron Sebastian</div>
+</div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#home" class="nav__mark" aria-label="Home">
+      <span class="seal-sm"><img src="aaron.jpg.jpeg" alt="" width="96" height="96" onerror="this.remove()">AS</span>
+      <span class="nav__name">Aaron Sebastian<small>Cybersecurity · AI agents</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Pages">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#certificates" data-nav="certificates">Certificates</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nav__tools">
+      <button class="icon-btn" id="termBtn" type="button" aria-label="Open terminal" title="Terminal (press ~)"><span class="mono">&gt;_</span></button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme" title="Switch theme"><span class="theme-ico"></span></button>
+      <button class="icon-btn nav__burger" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Pages (mobile)">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#projects" data-nav="projects">Projects</a>
+    <a href="#certificates" data-nav="certificates">Certificates</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+  </nav>
+</div>
+
+<main id="main">
+
+  <!-- ================= HOME ================= -->
+  <section class="view" data-view="home" aria-label="Home">
+    <div class="hero">
+      <canvas class="hero__rosette" id="heroRosette" aria-hidden="true"></canvas>
+      <div class="wrap hero__inner">
+        <p class="eyebrow hero__eyebrow"><span class="dot"></span>Riga, Latvia · open to junior security roles</p>
+        <h1 class="hero__name" aria-label="Aaron Sebastian">
+          <span class="line"><span data-split>Aaron</span></span>
+          <span class="line line--indent"><span class="it" data-split>Sebastian</span></span>
+        </h1>
+        <div class="hero__row">
+          <p class="hero__role"><span class="mono">currently</span><span class="role-swap" id="roleSwap">Cybersecurity graduate</span></p>
+          <p class="hero__intro" id="heroIntro"></p>
+        </div>
+        <div class="hero__cta">
+          <a class="btn btn--solid" href="#projects">View projects <span class="arrow">→</span></a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+        <dl class="hero__ledger">
+          <div><dt>Degree</dt><dd>BSc, defended Jun 2026</dd></div>
+          <div><dt>Now</dt><dd>MSc Computer Systems, RNU</dd></div>
+          <div><dt>Building</dt><dd>AI agents &amp; Telegram bots</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+    <div class="section">
+      <div class="wrap">
+        <div class="stats rv" id="stats"></div>
+      </div>
+    </div>
+
+    <div class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Featured work</p>
+          <h2 class="h2">Recent <em>case files</em>.</h2>
+        </div>
+        <div class="grid" id="featured"></div>
+        <p class="rv" style="margin-top:30px"><a class="btn" href="#projects">See all projects <span class="arrow">→</span></a></p>
+      </div>
+    </div>
+
+    <div class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Contents</p>
+          <h2 class="h2">Where to <em>next</em>.</h2>
+        </div>
+        <ol class="toc">
+          <li class="rv"><a href="#about"><span class="toc__no">I.</span><span class="toc__title">About</span><span class="toc__desc">Story, skills, languages and the road so far</span></a></li>
+          <li class="rv"><a href="#projects"><span class="toc__no">II.</span><span class="toc__title">Projects</span><span class="toc__desc">Research, AI agents, bots and security tools</span></a></li>
+          <li class="rv"><a href="#certificates"><span class="toc__no">III.</span><span class="toc__title">Certificates</span><span class="toc__desc">11 IBM SkillsBuild credentials in AI</span></a></li>
+          <li class="rv"><a href="#contact"><span class="toc__no">IV.</span><span class="toc__title">Contact</span><span class="toc__desc">Email, phone and a message form</span></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="view" data-view="about" aria-label="About">
+    <div class="section page-top">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Chapter I · About</p>
+          <h1 class="h2">A security mind with a <em>builder's</em> habit.</h1>
+        </div>
+        <div class="about__grid">
+          <div class="about__portrait rv">
+            <div class="portrait">
+              <canvas id="portraitRosette" aria-hidden="true"></canvas>
+              <span class="portrait__mono">AS</span>
+              <img class="portrait__img" src="aaron.jpg.jpeg" alt="Aaron Sebastian" width="800" height="800" onerror="this.remove()">
+              <span class="portrait__ring" id="ring" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div style="display:grid;gap:40px;min-width:0">
+            <div class="about__text rv" id="aboutText"></div>
+            <dl class="facts rv" id="facts"></dl>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Toolkit</p>
+          <h2 class="h2">What I work <em>with</em>.</h2>
+        </div>
+        <div class="skills__layout rv">
+          <div class="skills__tabs" role="tablist" aria-label="Skill groups" id="skillTabs"></div>
+          <div class="skills__panel" id="skillPanel" role="tabpanel"></div>
+        </div>
+        <div class="langs rv" id="langs"></div>
+      </div>
+    </div>
+
+    <div class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Journey</p>
+          <h2 class="h2">The road so <em>far</em>.</h2>
+        </div>
+        <div class="timeline" id="timeline"><span class="timeline__fill" id="timelineFill"></span><ol id="timelineList"></ol></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="view" data-view="projects" aria-label="Projects">
+    <div class="section page-top">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Chapter II · Projects</p>
+          <h1 class="h2">Things I've <em>built</em> and studied.</h1>
+          <p class="lede">Open any project for the full story: the problem, what I built, how it works and where to find the code.</p>
+        </div>
+        <div class="filters rv" id="filters" role="group" aria-label="Filter projects"></div>
+        <div class="grid" id="projectGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project detail -->
+  <section class="view" data-view="project" aria-label="Project details">
+    <div class="section page-top"><div class="wrap" id="projectDetail"></div></div>
+  </section>
+
+  <!-- ================= CERTIFICATES ================= -->
+  <section class="view" data-view="certificates" aria-label="Certificates">
+    <div class="section page-top">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Chapter III · Certificates</p>
+          <h1 class="h2">Earned, <em>on paper</em>.</h1>
+          <p class="lede">Credentials from IBM SkillsBuild in AI, generative AI and emerging technology. Open any one to see the badge, what I learned and the course slides.</p>
+          <p class="mono" id="certCount" style="color:var(--brass);margin:0"></p>
+        </div>
+        <div class="grid" id="certGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificate detail -->
+  <section class="view" data-view="cert" aria-label="Certificate details">
+    <div class="section page-top"><div class="wrap" id="certDetail"></div></div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="view" data-view="contact" aria-label="Contact">
+    <div class="section page-top">
+      <div class="wrap">
+        <p class="eyebrow rv">Chapter IV · Contact</p>
+        <h1 class="contact__title rv">Let's <em>talk.</em></h1>
+        <p class="lede rv" style="margin-top:24px">Open to junior roles in security, networking and automation, in Riga or remote. Email is the fastest way to reach me.</p>
+        <div class="contact__grid">
+          <div class="ccards rv" id="ccards"></div>
+          <form class="form rv" id="msgForm" novalidate>
+            <h3>Write a message</h3>
+            <div class="field"><label for="fName">Your name</label><input id="fName" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="fSubject">Subject</label><input id="fSubject" name="subject" type="text" placeholder="Job opportunity, project, question…" required></div>
+            <div class="field"><label for="fMsg">Message</label><textarea id="fMsg" name="message" required></textarea></div>
+            <button class="btn btn--solid" type="submit">Open in my email app <span class="arrow">→</span></button>
+            <p class="form__note" id="formNote">This opens your email app with the message ready to send to Aaron.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <span class="mono">© <span id="year"></span> Aaron Sebastian · Riga</span>
+    <nav aria-label="Footer">
+      <a class="mono" href="#home">Home</a><a class="mono" href="#about">About</a><a class="mono" href="#projects">Projects</a><a class="mono" href="#certificates">Certificates</a><a class="mono" href="#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="term" id="term" hidden role="dialog" aria-label="Terminal" aria-modal="true">
+  <div class="term__win">
+    <div class="term__bar"><span class="mono">aaron@riga: ~</span><button type="button" class="term__close mono" id="termClose">esc</button></div>
+    <div class="term__out mono" id="termOut"></div>
+    <form class="term__form" id="termForm" autocomplete="off"><label class="mono" for="termIn">$</label><input id="termIn" type="text" spellcheck="false"></form>
+  </div>
+</div>
+<div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   EDIT HERE: everything on the site comes from this DATA block.
+   - To add a project: copy one { ... } inside "projects" and change it.
+   - repo: put the GitHub link between the quotes, or leave "" to show
+     a "Click here" button that will be linked later.
+   - To add a certificate: copy one { ... } inside "certificates".
+     url: link to the certificate online. image: file name of a photo of
+     the certificate uploaded to this repository (for example "ceh.jpg").
+   ===================================================================== */
+const DATA = {
+  name: "Aaron Sebastian",
+  email: "aaronsebastian1010@gmail.com",
+  phone: "+371 25449941",
+  location: "Riga, Latvia",
+  github: "https://github.com/aaronsebast",
+  roles: ["Cybersecurity graduate", "Zero-Trust researcher", "Builder of AI agents", "Building an AI event production agency", "Telegram bot maker", "MSc Computer Systems student"],
+  intro: "I study how attackers move through networks and how to stop them. I also build AI tools people actually use, like SplitSmart, a Telegram bot that splits trip costs, and I'm now building an AI event production agency.",
+  about: [
+    "I live and study in Riga. I finished my Bachelor's in Information Systems and Software Engineering at Riga Nordic University in June 2026 and went straight into the Master's programme in Computer Systems.",
+    "My thesis compared two ways of protecting a small company: the classic perimeter, where everything inside the firewall is trusted, and Zero-Trust, where nothing is. I modelled a 30-person consultancy, walked attackers through both designs and scored the risk with NIST SP 800-30.",
+    "Lately I build AI agents. SplitSmart lives in Telegram group chats and settles shared bills, and my next project is an AI agency for event production, releasing soon.",
+    "Outside the lab I have spent more than four years teaching people on the job, first as an instructor at Apollo Fresh Food and now presenting live games at Lucky Streak. Explaining things clearly under pressure is a skill I use every day."
+  ],
+  facts: [
+    ["Based in", "Riga, Latvia"], ["Studying", "MSc Computer Systems, RNU"],
+    ["Focus", "Network security, AI agents"], ["Builds", "Telegram bots, AI agencies"],
+    ["Languages", "Malayalam, English, Hindi, Italian"], ["Off-screen", "Cycling, films, Rubik's Cube, travel"]
+  ],
+  stats: [
+    [103, "", "pages in my defended Bachelor's thesis"], [20, "", "CEH v13 modules completed"],
+    [15, "", "IT security experts validated my thesis findings"], [4.5, " yrs", "training and teaching people at work"]
+  ],
+  skills: [
+    ["Programming", ["Python", "JavaScript", "C++", "Bash", "PowerShell", "SQL", "Git", "GitHub"]],
+    ["Security", ["Nmap", "Wireshark", "Metasploit", "Burp Suite", "Hydra", "Hashcat", "John the Ripper", "SQLmap", "OpenVAS", "Nikto", "Maltego", "Shodan"]],
+    ["Frameworks", ["NIST SP 800-207", "NIST SP 800-30", "MITRE ATT&CK", "OWASP Top 10", "ISO/IEC 27001", "GDPR", "PCI DSS", "CVSS"]],
+    ["Systems & Cloud", ["Linux", "Windows Server", "VirtualBox", "Docker", "Kubernetes", "Microsoft Azure", "AWS"]],
+    ["Networking", ["TCP/IP", "DNS", "DHCP", "VLANs", "VPN", "IPSec", "TLS/SSL", "Firewalls", "IDS/IPS"]],
+    ["AI & Automation", ["Gemini API", "Telegram bots", "Streamlit", "Google Apps Script", "GitHub Actions", "pytest", "LaTeX", "TikZ"]]
+  ],
+  languages: [["Malayalam", "Native", 5], ["English", "B2", 4], ["Hindi", "B1", 3], ["Italian", "A2", 2]],
+  timeline: [
+    ["2019 – 2021", "Higher Secondary Education", "Santa Cruz Higher Secondary School", "Finished higher secondary school, then moved to Europe to study.", "Education"],
+    ["Apr 2022", "Instructor", "Apollo Fresh Food SIA, Riga", "Trained and onboarded new team members for four and a half years while studying.", "Work"],
+    ["Sep 2023", "BSc Information Systems & Software Engineering", "Riga Nordic University", "Started the Bachelor's programme and found my way into security.", "Education"],
+    ["15 May 2026", "State examination passed", "Riga Nordic University", "Cleared the final state exam of the Bachelor's degree.", "Milestone"],
+    ["4 Jun 2026", "Thesis defended", "Riga Nordic University", "Defended Perimeter vs Zero-Trust after it was reviewed and recommended for defence.", "Milestone"],
+    ["2026", "CEH v13 training", "Self-directed plan", "Worked through all 20 CEH v13 modules with practice in my own lab.", "Education"],
+    ["Sep 2026", "MSc Computer Systems", "Riga Nordic University", "Began the professional Master's programme.", "Education"],
+    ["Sep 2026", "Game Presenter", "Lucky Streak SIA, Riga", "Presenting live games to an international audience, following strict procedures every shift.", "Work"],
+    ["Oct 2026", "Shipped SplitSmart AI Bot", "Telegram · @Aaronsplitbot", "Built and launched my first public AI agent, an expense splitter that lives in group chats.", "Build"],
+    ["Nov 2026", "AI Event Production Agency", "In progress", "Started building an autonomous AI agency for event production. Releasing soon.", "Build"]
+  ],
+
+  /* ---------------- PROJECTS ---------------- */
+  projects: [
+    {
+      id: "zero-trust-thesis",
+      title: "Perimeter vs Zero-Trust",
+      category: "Research",
+      kicker: "Bachelor's thesis",
+      year: "2026",
+      role: "Author and researcher",
+      status: "Defended 4 June 2026",
+      featured: true,
+      motif: "network",
+      summary: "A comparative attack-path and risk analysis of perimeter-based and Zero-Trust architectures in a modelled small company. Same attacker, same stolen password, two very different outcomes.",
+      problem: "Many small companies still protect themselves with a firewall around the office network. Once an attacker gets hold of one employee password, everything inside that wall trusts them. Zero-Trust promises to fix this by checking every request, but small companies rarely see a clear, side-by-side comparison of what actually changes.",
+      built: "I modelled NordVia Consulting, a fictional 30-person financial consultancy in Riga, with 7 key assets and 5 user roles. I then designed two versions of its network: a classic perimeter design and a Zero-Trust design based on NIST SP 800-207. Every diagram in the thesis is drawn in TikZ and the whole thesis was written in LaTeX and versioned in Git.",
+      steps: [
+        ["Model the company", "Defined the assets, user roles and network layout of NordVia Consulting."],
+        ["Design both networks", "Built a perimeter architecture and a Zero-Trust architecture for the same company."],
+        ["Walk the attack", "Followed the same stolen-credential attack through both designs, step by step, using MITRE ATT&CK techniques."],
+        ["Score the risk", "Rated every critical asset with the NIST SP 800-30 Likelihood × Impact method."],
+        ["Check with experts", "Asked 15 IT security professionals whether the findings matched their real experience."]
+      ],
+      results: [
+        "H1 supported: the perimeter design lets an attacker reach more critical assets.",
+        "H2 supported: Zero-Trust removes implicit trust and cuts chances to escalate privileges.",
+        "H3 supported: critical assets carry lower residual risk under Zero-Trust.",
+        "103 pages, 30 tables, 11 figures and 22 references. Reviewed, recommended for defence and defended in June 2026."
+      ],
+      stack: ["NIST SP 800-30", "NIST SP 800-207", "MITRE ATT&CK", "LaTeX", "TikZ", "Git"],
+      lab: true,
+      kind: "research",
+      pdf: ""   /* add the link to the final thesis PDF here later */
+    },
+    {
+      id: "splitsmart",
+      title: "SplitSmart AI Bot",
+      category: "Telegram Bots",
+      kicker: "AI agent · Telegram bot",
+      year: "Oct 2026",
+      role: "Designer and developer",
+      status: "Telegram bot",
+      featured: true,
+      motif: "receipt",
+      summary: "Add it to a group chat and type \"I paid 90 for the hotel\". SplitSmart reads plain messages, keeps one ledger per chat and settles everyone up in the fewest payments.",
+      problem: "On trips and in shared flats, everyone pays for something and nobody remembers who owes whom. Splitting apps mean everyone has to install something and fill in forms. People already talk about money in their group chat, so the tool should live there.",
+      built: "A Telegram bot that understands normal messages like \"Anu paid 45.50 for dinner, Sam didn't come\". I built it three times: first as a Streamlit web app, then as a browser version with an animated paper receipt, and finally as the Telegram bot my professor asked for. All versions share the same tested core.",
+      steps: [
+        ["Read", "Turns a plain message into a structured expense, using built-in rules or, optionally, Google Gemini for harder messages."],
+        ["Decide", "Picks the right action: add an expense, set a currency rate, show balances, settle up or undo."],
+        ["Calculate", "Plain Python does all the maths in whole cents, so totals always add up. The AI never does arithmetic."],
+        ["Explain", "Shows how each expense was split, and asks a question when a message is unclear instead of guessing."]
+      ],
+      results: [
+        "Works in group chats: it knows who \"I\" is from the sender and stays quiet during normal conversation.",
+        "/settle gives the fewest payments plus a message ready to copy to the group.",
+        "Draws a receipt image for every settle-up, with Undo, Balances and Settle buttons under each expense.",
+        "27 automated tests, including real messages from testing that once confused it."
+      ],
+      stack: ["Python", "python-telegram-bot", "Gemini API", "Pillow", "Streamlit", "pytest"],
+      kind: "bot",
+      bot: ""   /* add the Telegram link here, for example "https://t.me/YourBotName" */
+    },
+    {
+      id: "ai-event-agency",
+      title: "AI Event Production Agency",
+      category: "AI Agents",
+      kicker: "Autonomous AI agency",
+      year: "2026",
+      role: "Founder and developer",
+      status: "Releasing soon…",
+      featured: true,
+      motif: "orbit",
+      summary: "An autonomous AI agency for event production: a team of AI employees that plan, promote and run events, coordinated by a Project Manager agent. Releasing soon.",
+      problem: "Putting on an event means juggling venues, schedules, promotion, suppliers and guests at the same time. Much of that work is repetitive planning and follow-up, which a well-organised team of AI employees can take on.",
+      built: "A team of AI employees, each with one clear job in event production, with a Project Manager agent that checks their work and reports progress every day. Full details, the demo and the code will be published here at release.",
+      steps: [
+        ["Plan", "AI employees draft the event plan, timeline and budget."],
+        ["Promote", "They prepare announcements and promotion for each channel."],
+        ["Coordinate", "A Project Manager agent reviews every task and tracks progress."],
+        ["Report", "A daily brief shows what was done and what needs a human decision."]
+      ],
+      results: ["Releasing soon. Check back for the demo and the repository."],
+      stack: ["Python", "AI agents", "ai-employees", "Google Sheets", "GitHub Actions"],
+      repo: "",
+      live: ""
+    },
+    /* ---------- Web projects (from GitHub) ---------- */
+    {
+      id: "auce-latvia",
+      title: "Auce, Latvia",
+      category: "Web Projects",
+      kicker: "Tourism website",
+      year: "2024",
+      role: "Designer and developer",
+      status: "Live on GitHub Pages",
+      motif: "town",
+      summary: "A complete visitor guide to Auce, a small town in western Latvia: what to see, how to get there, when to go, and what the town is known for.",
+      problem: "Small Latvian towns like Auce have a lot to offer but very little in one place online. A visitor has to piece together transport, seasons, history and local tips from many different sources.",
+      built: "A single, photo-rich website that brings it all together. It covers tourist attractions, how to reach Auce, travel times, weather by season, culture, the town's history, food and music, geography, places to stay, an events calendar, local businesses and visitor information.",
+      results: ["More than 15 sections in one scrolling guide", "19 photos of the town, its trains, manor, parks and all four seasons", "Clear navigation so visitors can jump straight to what they need"],
+      resultsTitle: "Highlights",
+      stack: ["HTML", "CSS", "JavaScript"],
+      repo: "https://github.com/aaronsebast/Auce",
+      live: "https://aaronsebast.github.io/Auce/"
+    },
+    {
+      id: "kerala",
+      title: "Kerala: Spices and Backwaters",
+      category: "Web Projects",
+      kicker: "Travel and culture website",
+      year: "2024",
+      role: "Designer and developer",
+      status: "Live on GitHub Pages",
+      motif: "backwater",
+      summary: "An introduction to Kerala, the state on India's south-west coast known for its backwaters, spices and traditions.",
+      built: "A content website with a banner and sections on Kerala's overview, history, people, population, tourism and food, illustrated with photos of the backwaters of Kuttanad, coconut groves and travel scenes.",
+      results: ["Six themed sections with a clear reading order", "Photo banner and image-led layout", "Built with plain HTML and CSS"],
+      resultsTitle: "Highlights",
+      stack: ["HTML", "CSS"],
+      repo: "https://github.com/aaronsebast/Webpage",
+      live: "https://aaronsebast.github.io/Webpage/"
+    },
+    {
+      id: "edunotify",
+      title: "EduNotify",
+      category: "Web Projects",
+      kicker: "University announcements board",
+      year: "2025",
+      role: "Designer and developer",
+      status: "Live on GitHub Pages",
+      motif: "notices",
+      summary: "A clean announcements board for Riga Nordic University students, so news like orientation dates, maintenance windows and library hours is easy to spot.",
+      problem: "University news is easy to miss when it is buried in emails and long pages. Students need one place where new announcements stand out until they have read them.",
+      built: "A dark, elegant board with the university banner on top. Each announcement is a card with its title, category (Event, Alert or General) and message. Unread cards are outlined in gold, and a button marks each one as read or unread.",
+      steps: [["Load", "Announcements are stored as data and drawn on the page with JavaScript."], ["Highlight", "Unread items get a gold border so they stand out."], ["Mark as read", "One click toggles each card between read and unread."]],
+      stack: ["HTML", "CSS", "JavaScript"],
+      repo: "https://github.com/aaronsebast/Edunotify",
+      live: "https://aaronsebast.github.io/Edunotify/"
+    },
+    {
+      id: "exercises-hub",
+      title: "Web Exercises Hub",
+      category: "Web Projects",
+      kicker: "Coursework index",
+      year: "2024",
+      role: "Student, group 4220",
+      status: "Live on GitHub Pages",
+      motif: "ledger",
+      summary: "The table of contents for my first web development course: every exercise listed in one table, each with a button that opens it live.",
+      built: "A simple table with the exercise number, title and a Click here button for each one: Form, CSS Animation, Calculator, RGB, Webpage, Operators, Iframes, Min vs Max Validation, Arithmetic Calculator and String Calculator.",
+      stack: ["HTML", "CSS"],
+      repo: "https://github.com/aaronsebast/Exercises",
+      live: "https://aaronsebast.github.io/Exercises/"
+    },
+
+    /* ---------- Coursework: small JavaScript and CSS apps ---------- */
+    { id: "calculator", title: "Calculator", category: "Coursework", kicker: "JavaScript app", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "keypad",
+      summary: "A working keypad calculator in the browser for addition, subtraction, multiplication and division.",
+      built: "A calculator with a display and a full keypad: digits, decimal point, the four operators, equals and clear.",
+      results: ["Clickable keypad laid out like a real calculator", "Handles decimals and chained operations", "Clear button resets the display"], resultsTitle: "Features",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/calculator", live: "https://aaronsebast.github.io/calculator/" },
+    { id: "arithmetic-calculator", title: "Arithmetic Calculator", category: "Coursework", kicker: "JavaScript app", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "ops4",
+      summary: "Four separate rows for addition, subtraction, multiplication and division, each with its own Calculate button.",
+      built: "Each operation has two number inputs and a Calculate button, so you can compare all four results side by side.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/Arithmetic-calculator", live: "https://aaronsebast.github.io/Arithmetic-calculator/" },
+    { id: "string-calculator", title: "String Operation App", category: "Coursework", kicker: "JavaScript app", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "strings",
+      summary: "Type three strings and press Calculate. Each click runs a different string operation on them.",
+      built: "Three text inputs, a Calculate button that steps through string operations one by one, and a Reset button to start again.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/string-calculator", live: "https://aaronsebast.github.io/string-calculator/" },
+    { id: "rgb-mixer", title: "RGB Color Mixer", category: "Coursework", kicker: "JavaScript app", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "rgb",
+      summary: "Move three sliders for red, green and blue and watch the colour and its rgb() value update live.",
+      built: "Three range sliders, a colour preview box and the current rgb() value, all updated instantly as you drag.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/RGB", live: "https://aaronsebast.github.io/RGB/" },
+    { id: "html-form", title: "Registration Form", category: "Coursework", kicker: "HTML form with JavaScript", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "form",
+      summary: "A registration form that collects name, email, date, city, gender, address and country, then confirms the details on submit.",
+      built: "Text, email and date fields, a dropdown of Latvian cities, gender options, an address box and a country list. Submitting shows a JavaScript summary of what was entered, and Reset clears the form.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/Form", live: "https://aaronsebast.github.io/Form/" },
+    { id: "min-max-validation", title: "Min vs Max Validation", category: "Coursework", kicker: "JavaScript app", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "minmax",
+      summary: "Enter a minimum and a maximum and the page checks that the minimum really is smaller.",
+      built: "Two number inputs and a Validate button that shows whether the values are in the right order.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/Min-and-Max-Validation", live: "https://aaronsebast.github.io/Min-and-Max-Validation/" },
+    { id: "ten-digits", title: "10 Digits Only", category: "Coursework", kicker: "Input validation", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "digits",
+      summary: "An input that accepts up to 10 digits and warns you with a popup if you try to enter more.",
+      built: "A number field with JavaScript validation that stops at ten digits, useful for things like phone numbers.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/10-digits-only", live: "https://aaronsebast.github.io/10-digits-only/" },
+    { id: "longest-word", title: "Find the Longest Word", category: "Coursework", kicker: "JavaScript app", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "words",
+      summary: "Type a sentence and the page finds its longest word.",
+      built: "A text input and a button that splits the sentence into words and returns the longest one.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/Find-longest-word", live: "https://aaronsebast.github.io/Find-longest-word/" },
+    { id: "last-element", title: "Find the Last Element", category: "Coursework", kicker: "JavaScript app", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "array",
+      summary: "Enter a list of values and get back the last element of the array.",
+      built: "An input for array values, a button that returns the last element and a Reset button.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/Last-element", live: "https://aaronsebast.github.io/Last-element/" },
+    { id: "toggle-case", title: "Toggle Case", category: "Coursework", kicker: "JavaScript app", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "case",
+      summary: "Flips every letter in your text: uppercase becomes lowercase and lowercase becomes uppercase.",
+      built: "A text input with a Toggle Case button that swaps the case of each letter, plus a Reset button.",
+      stack: ["HTML", "CSS", "JavaScript"], repo: "https://github.com/aaronsebast/Up-to-Low-words", live: "https://aaronsebast.github.io/Up-to-Low-words/" },
+    { id: "operators", title: "JavaScript Operators", category: "Coursework", kicker: "JavaScript basics", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "symbols",
+      summary: "A small page that uses JavaScript to write results to the page and practise basic operators and DOM changes.",
+      built: "An HTML file with embedded JavaScript that demonstrates simple scripting and changing the page from code.",
+      stack: ["HTML", "JavaScript"], repo: "https://github.com/aaronsebast/Operators", live: "https://aaronsebast.github.io/Operators/" },
+    { id: "iframes", title: "Latvian Universities in Iframes", category: "Coursework", kicker: "HTML iframes", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "frames",
+      summary: "Three Latvian university websites shown side by side on one page using iframes.",
+      built: "One page that embeds the Transport and Telecommunication Institute, ISMA University and the Baltic International Academy.",
+      stack: ["HTML"], repo: "https://github.com/aaronsebast/Iframe", live: "https://aaronsebast.github.io/Iframe/" },
+    { id: "css-animation", title: "CSS Animation", category: "Coursework", kicker: "Pure CSS animation", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "animword",
+      summary: "An animated heading that moves across the screen while changing colour, rotating and scaling, made with CSS only.",
+      built: "A heading animated with CSS keyframes. No JavaScript is used.",
+      stack: ["HTML", "CSS"], repo: "https://github.com/aaronsebast/CSS-Animation", live: "https://aaronsebast.github.io/CSS-Animation/" },
+    { id: "blinking-colors", title: "Blinking Colors", category: "Coursework", kicker: "HTML and CSS", year: "2024", role: "Developer", status: "Live on GitHub Pages", motif: "blink",
+      summary: "A full-screen page whose background blinks through a set of colours, changing every second.",
+      built: "A full-screen page with a looping colour animation that switches the background every second.",
+      stack: ["HTML", "CSS"], repo: "https://github.com/aaronsebast/-HTML-Blinker", live: "https://aaronsebast.github.io/-HTML-Blinker/" }
+  ],
+
+  /* ---------------- CERTIFICATES ---------------- */
+  certificates: [
+    /* Each certificate: url = the course / credential link, image = badge image in the "certificates" folder,
+       slides = link to your "what I learned" slides (a PDF in this repository or a Google Slides link). */
+    {
+      id: "ai-fundamentals-foundations",
+      title: "AI Fundamentals: Foundations for Understanding AI",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Intermediate",
+      description: "The core ideas behind artificial intelligence: how machines learn compared with people, the main types of machine learning, and how neural networks and deep learning work.",
+      learned: ["Explaining what AI is and what it can and cannot do", "How human learning differs from machine learning", "The types of machine learning", "How neural networks and deep learning work", "The different forms of AI and the ethics of using them", "Using AI tools responsibly to create and refine solutions"],
+      skills: ["Artificial Intelligence", "Machine Learning", "Neural Networks", "Deep Learning", "Computer Vision", "Generative AI", "AI Ethics", "Bias Detection"],
+      url: "https://ibm.biz/BdbBS4", image: "certificates/ibm-ai-fundamentals-foundations.jpg", slides: "certificates/slides/ai-fundamentals-foundations.pdf"
+    },
+    {
+      id: "ai-fundamentals-language-vision",
+      title: "AI Fundamentals: Language and Vision in AI",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Intermediate",
+      description: "How AI understands language and images in the real world, the difference between simple automation and intelligent agents, and where AI is used across industries.",
+      learned: ["How AI processes language and images", "The difference between automation and intelligent agents", "Where AI is used across different industries", "Judging the ethical side of AI, including bias and privacy", "Using AI tools well and planning my own AI learning path"],
+      skills: ["Natural Language Processing", "Computer Vision", "Large Language Models", "Agentic AI", "Conversational AI", "Image Classification", "AI Ethics"],
+      url: "https://ibm.biz/Bdb8w6", image: "certificates/ibm-ai-fundamentals-language-vision.jpg", slides: "certificates/slides/ai-fundamentals-language-vision.pdf"
+    },
+    {
+      id: "ai-literacy",
+      title: "AI Literacy",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Foundational",
+      description: "A solid base in how AI works, its benefits and risks, the principles of responsible AI, and how AI already shows up in daily life, work and industry.",
+      learned: ["How AI works and the technologies behind it", "The benefits, risks and limits of AI", "Principles of AI ethics and responsible AI", "Spotting AI in everyday life and at work", "Using AI to help solve data problems", "Working with AI assistants to build simple business solutions"],
+      skills: ["AI Literacy", "Responsible AI", "AI Ethics", "Prompt Writing", "Data Literacy", "Critical Thinking", "Problem Solving"],
+      url: "https://ibm.biz/BdeReN", image: "certificates/ibm-ai-literacy.jpg", slides: "certificates/slides/ai-literacy.pdf"
+    },
+    {
+      id: "ai-customer-service",
+      title: "AI-Enabled Applications for Customer Service",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Advanced", duration: "8 hours",
+      description: "How AI is changing customer service, and how to design AI-driven support: chatbots, smart ticket routing, sentiment analysis and better knowledge management.",
+      learned: ["Designing conversation flows for an IBM watsonx Assistant chatbot", "Routing support tickets with IBM Watson Natural Language Understanding", "Analysing customer sentiment with IBM watsonx Prompt Lab", "Improving knowledge management with generative AI", "Finding insights in customer conversations to improve the experience"],
+      skills: ["Chatbot Design", "IBM watsonx Assistant", "Watson NLU", "Sentiment Analysis", "watsonx Prompt Lab", "Customer Experience"],
+      url: "http://ibm.biz/Bde3Xp", image: "certificates/ibm-ai-customer-service.jpg", slides: "certificates/slides/ai-customer-service.pdf"
+    },
+    {
+      id: "artificial-intelligence-fundamentals",
+      title: "Artificial Intelligence Fundamentals",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Intermediate",
+      description: "The basics of AI from concepts to careers: natural language processing, computer vision, machine learning, chatbots and neural networks, plus how an AI model runs in IBM Watson Studio.",
+      learned: ["Key AI concepts: NLP, computer vision, machine learning, deep learning, chatbots and neural networks", "AI ethics and real-world applications", "How to run an AI model in IBM Watson Studio", "The AI job market and the skills different roles need"],
+      skills: ["Machine Learning", "Deep Learning", "Natural Language Processing", "Computer Vision", "Chatbots", "Neural Networks", "Watson Studio", "AI Ethics"],
+      url: "https://skills.yourlearning.ibm.com/activity/PLAN-7913EE1DB030", image: "certificates/ibm-artificial-intelligence-fundamentals.jpg", slides: "certificates/slides/artificial-intelligence-fundamentals.pdf"
+    },
+    {
+      id: "craft-precise-prompts",
+      title: "Craft Precise Prompts for AI Models",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Intermediate",
+      description: "Writing prompts that get useful results from generative AI and large language models, and building reusable prompt templates with variables.",
+      learned: ["Writing prompts that produce useful output", "Choosing the right prompting technique for a goal", "Prompt engineering best practices", "Building prompt templates with variables", "Where prompt engineering is useful in real work"],
+      skills: ["Prompt Engineering", "Prompt Templates", "Prompt Variables", "Generative AI", "Analytical Thinking"],
+      url: "https://ibm.biz/BdbkLm", image: "certificates/ibm-craft-precise-prompts.jpg", slides: "certificates/slides/craft-precise-prompts.pdf"
+    },
+    {
+      id: "explore-emerging-tech",
+      title: "Explore Emerging Tech",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Foundational",
+      description: "Six technologies shaping today's jobs: AI, blockchain, cloud computing, cybersecurity, data and analytics, and the Internet of Things, and how businesses use each one.",
+      learned: ["The basics and key terms of AI, blockchain, cloud, cybersecurity, data analytics and IoT", "How organisations use these technologies to solve problems", "How to explore careers in technology"],
+      skills: ["Artificial Intelligence", "Blockchain", "Cloud Computing", "Cybersecurity", "Data Analytics", "Internet of Things"],
+      url: "https://ibm.biz/BdGkad", image: "certificates/ibm-explore-emerging-tech.jpg", slides: "certificates/slides/explore-emerging-tech.pdf"
+    },
+    {
+      id: "genai-essentials-llms-data",
+      title: "Generative AI Essentials: Using LLMs to Work with Data",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Foundational",
+      description: "Using large language models on real data tasks with IBM tools, such as classifying customer reviews and summarising meetings.",
+      learned: ["The basics of data classification with IBM tools", "Using LLMs to classify customer reviews by sentiment", "Using LLMs to summarise meetings", "Prompting IBM Granite models in IBM watsonx"],
+      skills: ["Large Language Models", "Data Classification", "Sentiment Analysis", "IBM watsonx", "IBM Granite", "Prompting"],
+      url: "https://ibm.biz/BdbsTG", image: "certificates/ibm-genai-essentials-llms-data.jpg", slides: "certificates/slides/genai-essentials-llms-data.pdf"
+    },
+    {
+      id: "getting-started-genai",
+      title: "Getting Started with Generative AI",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Foundational",
+      description: "A first look at generative AI: how it works, its ethical risks and how to manage them with the IBM AI Risk Atlas, and using large language models for customer service and content.",
+      learned: ["The foundations of generative AI", "AI ethics as it applies to generative AI", "Finding risks and remedies in the IBM AI Risk Atlas", "Using LLMs for customer service and content creation", "Guiding IBM Granite models with good prompts"],
+      skills: ["Generative AI", "Large Language Models", "IBM Granite", "IBM AI Risk Atlas", "AI Ethics", "Prompting"],
+      url: "https://ibm.biz/Bde7Me", image: "certificates/ibm-getting-started-genai.jpg", slides: "certificates/slides/getting-started-genai.pdf"
+    },
+    {
+      id: "agentic-ai",
+      title: "Make Agentic AI Work for You",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Foundational",
+      description: "The core ideas of agentic AI, including AI agents, retrieval-augmented generation and multi-agent systems, applied to business cases like an HR assistant and procurement automation.",
+      learned: ["What AI agents are and how they act on goals", "How retrieval-augmented generation (RAG) improves answers", "How multi-agent systems work together", "Improving an HR virtual assistant with RAG", "Automating a procurement process with agents"],
+      skills: ["AI Agents", "Multi-Agent Systems", "RAG", "IBM watsonx", "IBM Granite", "Generative AI"],
+      url: "https://ibm.biz/BdbsTC", image: "certificates/ibm-agentic-ai.jpg", slides: "certificates/slides/agentic-ai.pdf"
+    },
+    {
+      id: "rag",
+      title: "Retrieval-Augmented Generation for Enhanced AI Outputs",
+      issuer: "IBM SkillsBuild", type: "Digital credential", level: "Intermediate", duration: "4 hours",
+      description: "How retrieval-augmented generation (RAG) makes AI answers more accurate by pulling in real documents, with hands-on practice in Google Colab.",
+      learned: ["When RAG is useful and where to apply it", "How a RAG system retrieves information and generates answers", "Naive, advanced and modular RAG approaches", "Best practices for better RAG output", "Solving common RAG problems, hands-on in Google Colab"],
+      skills: ["Retrieval-Augmented Generation", "Large Language Models", "Knowledge Sources", "Google Colab", "Generative AI"],
+      url: "https://ibm.biz/Bdb8TG", image: "certificates/ibm-rag.jpg", slides: "certificates/slides/rag.pdf"
+    }
+  ]
+};
+</script>
+
+<script>
+(function () {
+  "use strict";
+  document.documentElement.classList.add("js");
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const D = DATA;
+  if (reduce) document.documentElement.classList.add("no-anim");
+  /* ---------- Reveal on scroll ---------- */
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }) : null;
+  function observeReveals(scope) { $$(".rv:not(.in), .tl:not(.in)", scope).forEach((el) => io ? io.observe(el) : el.classList.add("in")); }
+
+
+  /* ---------- Theme ---------- */
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("as-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  const css = (n) => getComputedStyle(root).getPropertyValue(n).trim();
+  let pal = {};
+  const readPal = () => { pal = { brass: css("--brass"), brass2: css("--brass-2"), fg: css("--fg"), muted: css("--muted"), bg: css("--bg"), bg2: css("--bg-2"), alert: css("--alert"), ok: css("--ok"), line: css("--line") }; };
+  readPal();
+  const lum = (hex) => { const n = parseInt((hex || "#000").replace("#", "").slice(0, 6), 16); return (n >> 16) * .299 + ((n >> 8) & 255) * .587 + (n & 255) * .114; };
+  const rgba = (hex, a) => { const n = parseInt((hex || "#c6a463").replace("#", "").slice(0, 6), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+  $("#themeBtn").addEventListener("click", () => {
+    root.dataset.theme = lum(pal.bg) < 128 ? "light" : "dark";
+    try { localStorage.setItem("as-theme", root.dataset.theme); } catch (e) {}
+    readPal(); rosettes.forEach((r) => r.draw(r.t)); arts.forEach((a) => a.draw());
+  });
+
+  /* ---------- Guilloché rosettes ---------- */
+  const rosettes = [];
+  class Rosette {
+    constructor(c, o) {
+      this.c = c; this.ctx = c.getContext("2d");
+      this.o = Object.assign({ rings: [[.92, .06, 18, 14], [.72, .09, 12, 16], [.5, .1, 9, 14], [.3, .08, 7, 10]], speed: .00012, alpha: .55, progress: 1 }, o || {});
+      this.t = 0; this.visible = false; this.running = false; rosettes.push(this); this.resize();
+      if ("IntersectionObserver" in window) new IntersectionObserver((e) => { this.visible = e[0].isIntersecting; if (this.visible) { this.resize(); this.loop(); } }).observe(c);
+    }
+    resize() { const r = this.c.getBoundingClientRect(); if (!r.width) return; const d = Math.min(devicePixelRatio || 1, 2); this.c.width = r.width * d; this.c.height = r.height * d; this.w = r.width; this.h = r.height; this.ctx.setTransform(d, 0, 0, d, 0, 0); this.draw(this.t); }
+    draw(t) {
+      const { ctx, w, h, o } = this; if (!w) return;
+      ctx.clearRect(0, 0, w, h);
+      const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2, steps = 360;
+      o.rings.forEach(([base, amp, k, lines], ri) => {
+        for (let j = 0; j < lines; j++) {
+          const ph = (j / lines) * (Math.PI * 2 / k) + t * (ri % 2 ? -1 : 1);
+          ctx.beginPath();
+          const end = Math.floor(steps * o.progress);
+          for (let s = 0; s <= end; s++) { const th = (s / steps) * Math.PI * 2; const rr = R * (base + amp * Math.sin(k * th + ph) * Math.cos((k / 2) * th - ph * .5)); const x = cx + rr * Math.cos(th), y = cy + rr * Math.sin(th); s ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+          ctx.strokeStyle = rgba(ri % 2 ? pal.brass : pal.brass2, o.alpha * (j % 3 === 0 ? 1 : .6)); ctx.lineWidth = .6; ctx.stroke();
+        }
+      });
+    }
+    loop() {
+      if (this.running || reduce || !this.o.speed) return; this.running = true; let last = performance.now();
+      const tick = (now) => { if (!this.visible || document.hidden) { this.running = false; return; } this.t += (now - last) * this.o.speed; last = now; this.draw(this.t); requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }
+  }
+  let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { rosettes.forEach((r) => r.resize()); arts.forEach((a) => a.size()); }, 150); });
+
+  /* ---------- Project artwork (small animated scenes) ---------- */
+  const arts = [];
+  function Art(canvas, motif) {
+    const ctx = canvas.getContext("2d"); let w = 0, h = 0, t = 6, visible = false, running = false;
+    let seed = 7; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+    const nodes = Array.from({ length: 16 }, () => ({ x: rnd(), y: rnd(), p: rnd() * 6 }));
+    const lines = ["$ nmap -sV 192.168.56.101", "21/tcp open ftp vsftpd 2.3.4", "$ msfconsole -q", "msf6 > use exploit/unix/ftp/vsftpd_234_backdoor", "msf6 > set RHOSTS 192.168.56.101", "msf6 > run", "[*] Command shell session 1 opened", "$ whoami", "root"];
+    const size = () => { const r = canvas.getBoundingClientRect(); if (!r.width) return; const d = Math.min(devicePixelRatio || 1, 2); w = r.width; h = r.height; canvas.width = w * d; canvas.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); draw(); };
+    function draw() {
+      if (!w) return; ctx.clearRect(0, 0, w, h);
+      const b = pal.brass, b2 = pal.brass2, m = pal.muted, S = Math.min(w, h);
+      ctx.textAlign = "center";
+      if (motif === "network") {
+        const pts = nodes.map((n) => ({ x: 20 + n.x * (w - 40) + Math.sin(t + n.p) * 6, y: 20 + n.y * (h - 40) + Math.cos(t * .8 + n.p) * 6 }));
+        const lim = Math.max(w, h) * .26;
+        for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y); if (d < lim) { ctx.strokeStyle = rgba(b, .5 * (1 - d / lim)); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke(); } }
+        const hot = Math.floor(t * .6) % pts.length;
+        pts.forEach((p, i) => { ctx.fillStyle = i === hot ? pal.alert : b2; ctx.beginPath(); ctx.arc(p.x, p.y, i === hot ? 5 : 3, 0, 7); ctx.fill(); });
+      } else if (motif === "receipt") {
+        const rw = Math.min(190, w * .6), rh = Math.min(h - 30, 250), x = (w - rw) / 2, top = (h - rh) / 2;
+        ctx.fillStyle = rgba(pal.fg, .92); ctx.beginPath(); ctx.moveTo(x, top);
+        for (let i = 0; i <= 10; i++) ctx.lineTo(x + (rw / 10) * i, top + (i % 2 ? 6 : 0));
+        ctx.lineTo(x + rw, top + rh); for (let i = 10; i >= 0; i--) ctx.lineTo(x + (rw / 10) * i, top + rh - (i % 2 ? 6 : 0)); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = pal.bg; ctx.font = "600 12px 'IBM Plex Mono', monospace"; ctx.fillText("SPLITSMART", w / 2, top + 28);
+        ctx.font = "11px 'IBM Plex Mono', monospace"; ctx.textAlign = "left";
+        const rows = [["Hotel", "90.00"], ["Dinner", "45.50"], ["Taxi", "18.00"], ["Museum", "24.00"]];
+        const shown = Math.min(rows.length, Math.floor((t * .8) % (rows.length + 3)));
+        rows.slice(0, shown).forEach((r, i) => { const yy = top + 52 + i * 18; ctx.fillText(r[0], x + 14, yy); ctx.textAlign = "right"; ctx.fillText(r[1], x + rw - 14, yy); ctx.textAlign = "left"; });
+        if (shown >= rows.length && rh > 170) { ctx.font = "600 10.5px 'IBM Plex Mono', monospace"; ctx.fillText("Anu pays Aaron 19.25", x + 14, top + rh - 36); ctx.fillText("Sam pays Aaron 15.00", x + 14, top + rh - 20); }
+      } else if (motif === "orbit") {
+        const cx = w / 2, cy = h / 2, R = S * .36;
+        ctx.strokeStyle = rgba(b, .35); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(cx, cy, R * .55, 0, 7); ctx.stroke();
+        ctx.fillStyle = b2; ctx.beginPath(); ctx.arc(cx, cy, 14, 0, 7); ctx.fill();
+        ctx.fillStyle = pal.bg; ctx.font = "600 9px 'IBM Plex Mono', monospace"; ctx.fillText("PM", cx, cy + 3);
+        ["Venue", "Schedule", "Promo", "Budget", "Guests", "Suppliers", "Report"].forEach((n, i, a) => {
+          const ang = t * .35 + (i / a.length) * Math.PI * 2, x = cx + Math.cos(ang) * R, y = cy + Math.sin(ang) * R, pulse = (Math.sin(t * 2 + i) + 1) / 2;
+          ctx.strokeStyle = rgba(b, .15 + pulse * .45); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+          ctx.fillStyle = pal.bg2; ctx.strokeStyle = b; ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = m; ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText(n, x, y + 20);
+        });
+      } else if (motif === "scan") {
+        const cw = Math.min(160, w * .5), ch = Math.min(h - 30, 230), x = (w - cw) / 2, y = (h - ch) / 2;
+        ctx.strokeStyle = b; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, cw, ch);
+        ctx.fillStyle = rgba(pal.fg, .85); ctx.font = "600 11px 'Hanken Grotesk', sans-serif"; ctx.fillText("Payment successful", w / 2, y + 32);
+        ctx.font = "600 24px 'Fraunces', Georgia, serif"; ctx.fillText("€250.00", w / 2, y + 68);
+        ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillStyle = m; ["TXN 8842 0193 7741", "12 Oct 2026 14:32"].forEach((s, i) => ctx.fillText(s, w / 2, y + 96 + i * 16));
+        const sy = y + ((t * 55) % ch); ctx.fillStyle = rgba(pal.alert, .25); ctx.fillRect(x, Math.max(y, sy - 26), cw, Math.min(26, sy - y)); ctx.fillStyle = pal.alert; ctx.fillRect(x - 6, sy, cw + 12, 1.5);
+        const v = Math.floor(t / 2.2) % 2 ? "SUSPICIOUS" : "CHECKING"; ctx.font = "600 11px 'IBM Plex Mono', monospace"; ctx.fillStyle = v === "SUSPICIOUS" ? pal.alert : b2; ctx.fillText(v, w / 2, y + ch - 16);
+      } else if (motif === "terminal") {
+        ctx.font = "11px 'IBM Plex Mono', monospace"; ctx.textAlign = "left";
+        const n = Math.floor((t * 1.6) % (lines.length + 4)), max = Math.floor((h - 70) / 18);
+        const shown = lines.slice(0, Math.min(n, lines.length)).slice(-max);
+        shown.forEach((l, i) => { ctx.fillStyle = l.startsWith("[*]") || l === "root" ? pal.ok : /^(\$|msf)/.test(l) ? b2 : m; ctx.fillText(l.length > w / 7.5 ? l.slice(0, Math.floor(w / 7.5) - 1) + "…" : l, 28, 64 + i * 18); });
+        if (Math.floor(t * 3) % 2) { ctx.fillStyle = b2; ctx.fillRect(28, 54 + shown.length * 18, 7, 13); }
+      } else if (motif === "browser") {
+        const bw = Math.min(w - 40, 520), bh = Math.min(h - 36, 300), x = (w - bw) / 2, y = (h - bh) / 2;
+        ctx.fillStyle = pal.bg; ctx.strokeStyle = b; ctx.lineWidth = 1; ctx.fillRect(x, y, bw, bh); ctx.strokeRect(x, y, bw, bh);
+        ctx.beginPath(); ctx.moveTo(x, y + 22); ctx.lineTo(x + bw, y + 22); ctx.stroke();
+        [0, 1, 2].forEach((k) => { ctx.fillStyle = rgba(b, .7); ctx.beginPath(); ctx.arc(x + 12 + k * 12, y + 11, 3.2, 0, 7); ctx.fill(); });
+        ctx.fillStyle = rgba(pal.fg, .9); ctx.font = `500 ${Math.max(14, Math.min(26, bw / 16))}px 'Fraunces', Georgia, serif`;
+        ctx.fillText(canvas.dataset.label || "", w / 2, y + 22 + bh * .3, bw - 30);
+        const rows = 4, sc = (t * 18) % 30;
+        for (let k = 0; k < rows; k++) { const ly = y + 22 + bh * .45 + k * 16 - sc * .2; if (ly < y + 30 || ly > y + bh - 10) continue; ctx.fillStyle = rgba(m, .35); ctx.fillRect(x + bw * .2, ly, bw * (.6 - (k % 2) * .18), 5); }
+        ctx.strokeStyle = rgba(b2, .6); const px = x + bw * .5 + Math.sin(t) * bw * .25, py = y + bh * .78; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + 8, py + 12); ctx.lineTo(px + 3, py + 11); ctx.lineTo(px, py + 16); ctx.closePath(); ctx.fillStyle = b2; ctx.fill();
+      } else if (motif === "town") {
+        // Auce: engraved skyline, rolling hills, a passing train and the four seasons
+        const base = h * .72, season = Math.floor(t / 4) % 4;
+        ctx.strokeStyle = rgba(b, .5); ctx.lineWidth = 1;
+        for (let k = 0; k < 2; k++) { ctx.beginPath(); for (let x = 0; x <= w; x += 6) { const y = base - 18 + k * 14 + Math.sin(x / (60 + k * 30) + k) * 10; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+        const sun = { x: w * .8, y: h * .26 }; ctx.strokeStyle = rgba(b2, .7); ctx.beginPath(); ctx.arc(sun.x, sun.y, S * .07, 0, 7); ctx.stroke();
+        for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283 + t * .2; ctx.beginPath(); ctx.moveTo(sun.x + Math.cos(a) * S * .09, sun.y + Math.sin(a) * S * .09); ctx.lineTo(sun.x + Math.cos(a) * S * .12, sun.y + Math.sin(a) * S * .12); ctx.stroke(); }
+        const cx = w / 2, u = S / 22; ctx.strokeStyle = b2; ctx.lineWidth = 1.2;
+        // manor with columns
+        ctx.strokeRect(cx - 4 * u, base - 5 * u, 8 * u, 5 * u); ctx.beginPath(); ctx.moveTo(cx - 4.6 * u, base - 5 * u); ctx.lineTo(cx, base - 7.5 * u); ctx.lineTo(cx + 4.6 * u, base - 5 * u); ctx.stroke();
+        for (let k = -3; k <= 3; k += 1.5) { ctx.beginPath(); ctx.moveTo(cx + k * u, base - 4.4 * u); ctx.lineTo(cx + k * u, base); ctx.stroke(); }
+        // church spire and houses
+        const sx = cx - 8 * u; ctx.strokeRect(sx - u, base - 6 * u, 2 * u, 6 * u); ctx.beginPath(); ctx.moveTo(sx - u, base - 6 * u); ctx.lineTo(sx, base - 10 * u); ctx.lineTo(sx + u, base - 6 * u); ctx.stroke();
+        [[cx + 6.5 * u, 3], [cx + 9.5 * u, 2.4], [cx - 11.5 * u, 2.6]].forEach(([x, s2]) => { ctx.strokeRect(x - s2 * u * .6, base - s2 * u, s2 * u * 1.2, s2 * u); ctx.beginPath(); ctx.moveTo(x - s2 * u * .75, base - s2 * u); ctx.lineTo(x, base - s2 * u * 1.7); ctx.lineTo(x + s2 * u * .75, base - s2 * u); ctx.stroke(); });
+        // railway and train
+        ctx.strokeStyle = rgba(b, .7); ctx.beginPath(); ctx.moveTo(0, base + 10); ctx.lineTo(w, base + 10); ctx.stroke();
+        for (let x = (t * 20) % 14; x < w; x += 14) { ctx.beginPath(); ctx.moveTo(x, base + 8); ctx.lineTo(x, base + 12); ctx.stroke(); }
+        const tx = ((t * 40) % (w + 160)) - 140; ctx.fillStyle = b2;
+        [0, 34, 68].forEach((o, k) => { ctx.fillRect(tx + o, base - 2, 30, 10); if (!k) { ctx.fillRect(tx + 20, base - 8, 6, 6); } });
+        // season particles
+        const cols = [rgba(pal.fg, .7), rgba(pal.ok, .7), b2, rgba(pal.alert, .7)];
+        for (let k = 0; k < 26; k++) { const px = (k * 97 + t * (season === 0 ? 8 : 14)) % w, py = (k * 53 + t * 26) % (base - 10); ctx.fillStyle = cols[season]; if (season === 0) { ctx.beginPath(); ctx.arc(px, py, 1.4, 0, 7); ctx.fill(); } else { ctx.save(); ctx.translate(px, py); ctx.rotate(t + k); ctx.fillRect(-2.5, -1, 5, 2); ctx.restore(); } }
+        ctx.fillStyle = rgba(b2, .9); ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText(["WINTER", "SPRING", "SUMMER", "AUTUMN"][season] + " · AUCE, LATVIA", w / 2, h - 22);
+      } else if (motif === "backwater") {
+        // Kerala: palms, a houseboat drifting, water ripples
+        const wl = h * .62;
+        ctx.strokeStyle = rgba(b2, .6); ctx.beginPath(); ctx.arc(w * .5, wl, S * .12, Math.PI, 0); ctx.stroke();
+        for (let k = 0; k < 7; k++) { ctx.strokeStyle = rgba(b, .5 - k * .05); ctx.beginPath(); for (let x = 0; x <= w; x += 6) { const y = wl + 8 + k * 9 + Math.sin(x / 26 + t * 1.4 + k) * 2; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
+        const palm = (x, sc, lean) => { ctx.strokeStyle = b2; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(x, wl); ctx.quadraticCurveTo(x + lean * .5, wl - 50 * sc, x + lean, wl - 95 * sc); ctx.stroke(); const tx2 = x + lean, ty = wl - 95 * sc;
+          for (let k = 0; k < 7; k++) { const a = -2.9 + k * .48 + Math.sin(t + k) * .05; ctx.beginPath(); ctx.moveTo(tx2, ty); ctx.quadraticCurveTo(tx2 + Math.cos(a) * 26 * sc, ty + Math.sin(a) * 26 * sc - 8, tx2 + Math.cos(a) * 44 * sc, ty + Math.sin(a) * 44 * sc + 12 * sc); ctx.stroke(); } };
+        const k2 = S / 220; palm(w * .12, k2, 14); palm(w * .2, k2 * .8, -10); palm(w * .86, k2 * .95, -16);
+        const bx = w * .35 + Math.sin(t * .25) * w * .12, by = wl + 4, L = S * .42;
+        ctx.strokeStyle = b2; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(bx - L / 2, by - 6); ctx.quadraticCurveTo(bx, by + 10, bx + L / 2, by - 8); ctx.lineTo(bx + L / 2 - 6, by - 4); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(bx - L * .32, by - 4); ctx.quadraticCurveTo(bx, by - L * .32, bx + L * .32, by - 5); ctx.stroke();
+        for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.moveTo(bx + k * L * .12, by - 2); ctx.lineTo(bx + k * L * .12, by - L * .18 + Math.abs(k) * 4); ctx.stroke(); }
+        ctx.fillStyle = rgba(b2, .9); ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText("KERALA · LAND OF BACKWATERS", w / 2, h - 22);
+      } else if (motif === "notices") {
+        // EduNotify: stacked announcement cards, unread one glowing gold, bell ringing
+        const cw = Math.min(w * .62, 300), ch = Math.min(46, (h - 90) / 3.4), x0 = (w - cw) / 2, y0 = (h - 46) / 2 - ch * 1.5 - 4;
+        const labels = ["EVENT · Welcome Week", "ALERT · Maintenance", "GENERAL · Library hours"];
+        labels.forEach((l, k) => { const y = y0 + k * (ch + 10), unread = k === Math.floor(t / 1.6) % 3;
+          ctx.fillStyle = pal.bg2; ctx.fillRect(x0, y, cw, ch); ctx.strokeStyle = unread ? b2 : rgba(b, .35); ctx.lineWidth = unread ? 1.6 : 1; ctx.strokeRect(x0, y, cw, ch);
+          ctx.textAlign = "left"; ctx.fillStyle = unread ? b2 : m; ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText(l, x0 + 14, y + ch * .42);
+          ctx.fillStyle = rgba(m, .35); ctx.fillRect(x0 + 14, y + ch * .64, cw * .55, 4);
+          if (unread) { ctx.fillStyle = b2; ctx.beginPath(); ctx.arc(x0 + cw - 16, y + 16, 4, 0, 7); ctx.fill(); } });
+        ctx.textAlign = "center";
+        const bx = x0 + cw + 30 > w - 20 ? w - 40 : x0 + cw + 30, byy = y0 + 10; ctx.save(); ctx.translate(bx, byy); ctx.rotate(Math.sin(t * 6) * .25 * Math.max(0, Math.sin(t * 1.2)));
+        ctx.strokeStyle = b2; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(-10, 12); ctx.quadraticCurveTo(-10, -10, 0, -10); ctx.quadraticCurveTo(10, -10, 10, 12); ctx.closePath(); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 15, 3, 0, 7); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = rgba(b2, .9); ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText("EDUNOTIFY · RIGA NORDIC UNIVERSITY", w / 2, h - 22);
+      } else if (motif === "ledger") {
+        // Exercises hub: a ruled ledger, rows lighting up one by one
+        const rows = ["Form", "CSS Animation", "Calculator", "RGB", "Webpage", "Operators", "Iframes", "Min vs Max"], rh = Math.min(17, (h - 70) / rows.length), tw = Math.min(w * .7, 340), x0 = (w - tw) / 2, y0 = (h - rh * rows.length) / 2 - 6, on = Math.floor(t * 1.5) % rows.length;
+        ctx.font = "10px 'IBM Plex Mono', monospace";
+        rows.forEach((r, k) => { const y = y0 + k * rh; if (k === on) { ctx.fillStyle = rgba(b, .18); ctx.fillRect(x0, y, tw, rh); }
+          ctx.strokeStyle = rgba(b, .35); ctx.beginPath(); ctx.moveTo(x0, y + rh); ctx.lineTo(x0 + tw, y + rh); ctx.stroke();
+          ctx.textAlign = "left"; ctx.fillStyle = k === on ? b2 : m; ctx.fillText(String(k + 1).padStart(2, "0") + "   " + r, x0 + 8, y + rh * .7);
+          ctx.textAlign = "right"; ctx.fillText(k === on ? "CLICK HERE ↗" : "click here", x0 + tw - 8, y + rh * .7); });
+        ctx.strokeStyle = rgba(b, .6); ctx.strokeRect(x0, y0, tw, rh * rows.length); ctx.textAlign = "center";
+        ctx.fillStyle = rgba(b2, .9); ctx.fillText("EXERCISE TABLE · GROUP 4220", w / 2, h - 22);
+      } else if (motif === "keypad") {
+        // Calculator: brass keypad, keys pressing, display updating
+        const cw = Math.min(S * .62, 190), chh = cw * 1.25, x0 = (w - cw) / 2, y0 = (h - chh) / 2;
+        ctx.strokeStyle = b2; ctx.lineWidth = 1.3; ctx.strokeRect(x0, y0, cw, chh);
+        const sums = [["12 + 7", "19"], ["48 ÷ 6", "8"], ["9 × 9", "81"], ["100 − 58", "42"]], q = sums[Math.floor(t / 2) % 4], showRes = (t % 2) > 1;
+        ctx.fillStyle = pal.bg2; ctx.fillRect(x0 + 10, y0 + 10, cw - 20, cw * .26); ctx.textAlign = "right"; ctx.fillStyle = pal.fg; ctx.font = `500 ${cw * .13}px 'Fraunces', Georgia, serif`; ctx.fillText(showRes ? q[1] : q[0], x0 + cw - 18, y0 + 10 + cw * .19); ctx.textAlign = "center";
+        const keys = ["7", "8", "9", "÷", "4", "5", "6", "×", "1", "2", "3", "−", "0", ".", "=", "+"], kw = (cw - 20 - 12) / 4, ky0 = y0 + cw * .4, hot = Math.floor(t * 3) % 16;
+        ctx.font = `${kw * .4}px 'IBM Plex Mono', monospace`;
+        keys.forEach((k, i) => { const x = x0 + 10 + (i % 4) * (kw + 4), y = ky0 + Math.floor(i / 4) * (kw * .8 + 4); ctx.fillStyle = i === hot ? b2 : "transparent"; ctx.fillRect(x, y, kw, kw * .8); ctx.strokeStyle = rgba(b, .6); ctx.strokeRect(x, y, kw, kw * .8); ctx.fillStyle = i === hot ? pal.bg : (i % 4 === 3 ? b2 : pal.fg); ctx.fillText(k, x + kw / 2, y + kw * .53); });
+      } else if (motif === "ops4") {
+        // Arithmetic calculator: four engraved rows, results appearing in turn
+        const ops = [["24", "+", "18", "42"], ["90", "−", "35", "55"], ["7", "×", "8", "56"], ["81", "÷", "9", "9"]], rw = Math.min(w * .6, 300), x0 = (w - rw) / 2, rh = Math.min(34, (h - 70) / 4), y0 = (h - rh * 4) / 2 - 8, act = Math.floor(t) % 4;
+        ops.forEach(([a, o, c, r], k) => { const y = y0 + k * rh; ctx.strokeStyle = rgba(b, k === act ? .9 : .35); ctx.strokeRect(x0, y + 3, rw, rh - 6);
+          ctx.font = `500 ${rh * .45}px 'Fraunces', Georgia, serif`; ctx.fillStyle = pal.fg; ctx.fillText(`${a}  ${o}  ${c}  =`, x0 + rw * .4, y + rh * .62); ctx.fillStyle = k <= act ? b2 : rgba(m, .4); ctx.fillText(k <= act ? r : "?", x0 + rw * .82, y + rh * .62); });
+      } else if (motif === "strings") {
+        // String calculator: three ribbons merging into one result
+        const words = ["Riga", "Nordic", "Uni"], ops = [["concat", "RigaNordicUni"], ["upper", "RIGA NORDIC UNI"], ["length", "4 · 6 · 3"], ["reverse", "inU cidroN agiR"]], op = ops[Math.floor(t / 2) % ops.length];
+        const y0 = h * .3; words.forEach((wd, k) => { const x = w * (.25 + k * .25); ctx.strokeStyle = rgba(b, .7); ctx.strokeRect(x - 38, y0 - 14, 76, 26); ctx.fillStyle = pal.fg; ctx.font = "13px 'Hanken Grotesk', sans-serif"; ctx.fillText(wd, x, y0 + 4);
+          ctx.strokeStyle = rgba(b2, .4); ctx.beginPath(); ctx.moveTo(x, y0 + 12); ctx.quadraticCurveTo(x, h * .5, w / 2, h * .58); ctx.stroke(); });
+        const pr = (t % 2) / 2; ctx.fillStyle = b2; words.forEach((_, k) => { const x = w * (.25 + k * .25); const qx = x + (w / 2 - x) * pr, qy = y0 + 12 + (h * .58 - y0 - 12) * pr; ctx.beginPath(); ctx.arc(qx, qy, 2.5, 0, 7); ctx.fill(); });
+        ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillStyle = m; ctx.fillText(op[0].toUpperCase(), w / 2, h * .66);
+        ctx.font = `500 ${Math.min(24, w / 16)}px 'Fraunces', Georgia, serif`; ctx.fillStyle = b2; ctx.fillText(op[1], w / 2, h * .78);
+      } else if (motif === "rgb") {
+        // RGB mixer: three overlapping light circles and sliders
+        const cx = w * .4, cy = h / 2, r = S * .2, vals = [.5 + .5 * Math.sin(t * .9), .5 + .5 * Math.sin(t * .7 + 2), .5 + .5 * Math.sin(t * .8 + 4)];
+        ctx.save(); ctx.globalCompositeOperation = "lighter";
+        [[255, 70, 60], [70, 200, 110], [70, 120, 255]].forEach((c, k) => { const a = k / 3 * 6.283 - 1.57; ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${.25 + vals[k] * .45})`; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r * .55, cy + Math.sin(a) * r * .55, r, 0, 7); ctx.fill(); });
+        ctx.restore();
+        const sx = w * .66, sw = w * .24; ["R", "G", "B"].forEach((l, k) => { const y = cy - 30 + k * 30; ctx.strokeStyle = rgba(b, .6); ctx.beginPath(); ctx.moveTo(sx, y); ctx.lineTo(sx + sw, y); ctx.stroke(); ctx.fillStyle = b2; ctx.beginPath(); ctx.arc(sx + sw * vals[k], y, 5, 0, 7); ctx.fill(); ctx.fillStyle = m; ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.textAlign = "left"; ctx.fillText(l + " " + Math.round(vals[k] * 255), sx, y - 8); });
+        ctx.textAlign = "center"; ctx.fillStyle = rgba(b2, .9); ctx.fillText(`rgb(${vals.map((v) => Math.round(v * 255)).join(", ")})`, w / 2, h - 22);
+      } else if (motif === "form") {
+        // Registration form being filled in
+        const fw = Math.min(w * .5, 260), x0 = (w - fw) / 2, fields = [["First name", "Aaron"], ["Email", "aaron@mail.lv"], ["City", "Riga"], ["Country", "Latvia"]].slice(0, h < 300 ? 3 : 4), fh = Math.max(34, Math.min(44, (h - 100) / (fields.length + 1))), y0 = (h - fh * (fields.length + 1)) / 2 + 4;
+        const prog = (t * 6) % 60; let used = 0;
+        ctx.textAlign = "left";
+        fields.forEach(([l, v], k) => { const y = y0 + k * fh; ctx.fillStyle = b; ctx.font = "9px 'IBM Plex Mono', monospace"; ctx.fillText(l.toUpperCase(), x0, y + 8); ctx.strokeStyle = rgba(b, .5); ctx.strokeRect(x0, y + 12, fw, fh - 16);
+          const n = Math.max(0, Math.min(v.length, Math.floor(prog - used))); used += v.length + 2; ctx.fillStyle = pal.fg; ctx.font = "12px 'Hanken Grotesk', sans-serif"; ctx.fillText(v.slice(0, n), x0 + 8, y + 12 + (fh - 16) * .7); });
+        const done = prog > used; const by = y0 + fh * fields.length + 6; ctx.fillStyle = done ? b2 : "transparent"; ctx.strokeStyle = b2; ctx.fillRect(x0, by, 90, 22); ctx.strokeRect(x0, by, 90, 22); ctx.fillStyle = done ? pal.bg : b2; ctx.textAlign = "center"; ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText(done ? "SUBMITTED ✓" : "SUBMIT", x0 + 45, by + 15);
+      } else if (motif === "minmax") {
+        // Min vs max: two values, a scale, a verdict
+        const ok = Math.floor(t / 2.4) % 2 === 0, a = ok ? 12 : 64, c = ok ? 48 : 20, cx = w / 2, cy = h * .46, tilt = (ok ? 1 : -1) * .12 * Math.min(1, (t % 2.4) * 2);
+        ctx.strokeStyle = b2; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(cx, cy - 40); ctx.lineTo(cx, cy + 40); ctx.moveTo(cx - 30, cy + 40); ctx.lineTo(cx + 30, cy + 40); ctx.stroke();
+        ctx.save(); ctx.translate(cx, cy - 34); ctx.rotate(tilt); ctx.beginPath(); ctx.moveTo(-S * .3, 0); ctx.lineTo(S * .3, 0); ctx.stroke();
+        [[-S * .3, "MIN", a], [S * .3, "MAX", c]].forEach(([x, l, v]) => { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - 18, 30); ctx.moveTo(x, 0); ctx.lineTo(x + 18, 30); ctx.moveTo(x - 22, 30); ctx.lineTo(x + 22, 30); ctx.stroke(); ctx.fillStyle = m; ctx.font = "9px 'IBM Plex Mono', monospace"; ctx.fillText(l, x, 46); ctx.fillStyle = pal.fg; ctx.font = "500 18px 'Fraunces', Georgia, serif"; ctx.fillText(v, x, 24); });
+        ctx.restore(); ctx.font = "11px 'IBM Plex Mono', monospace"; ctx.fillStyle = ok ? pal.ok : pal.alert; ctx.fillText(ok ? `${a} < ${c}  ✓ VALID` : `${a} > ${c}  ✗ CHECK AGAIN`, cx, h - 26);
+      } else if (motif === "digits") {
+        // 10 digits only: slots fill, the 11th is refused
+        const n = Math.floor((t * 3) % 15), bw = Math.min(26, (w - 60) / 11), x0 = (w - bw * 11 - 30) / 2, y = h / 2 - 16, ds = "2544994137";
+        for (let k = 0; k < 10; k++) { ctx.strokeStyle = rgba(b, k < n ? .9 : .35); ctx.strokeRect(x0 + k * (bw + 3), y, bw, 32); if (k < n) { ctx.fillStyle = pal.fg; ctx.font = `500 ${bw * .7}px 'Fraunces', Georgia, serif`; ctx.fillText(ds[k], x0 + k * (bw + 3) + bw / 2, y + 23); } }
+        if (n >= 11) { const sh = Math.sin(t * 40) * 3; ctx.strokeStyle = pal.alert; ctx.strokeRect(x0 + 10 * (bw + 3) + 8 + sh, y, bw, 32); ctx.fillStyle = pal.alert; ctx.fillText("7", x0 + 10 * (bw + 3) + 8 + bw / 2 + sh, y + 23); ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText("ENTER 10 DIGITS ONLY", w / 2, y + 60); }
+        else { ctx.fillStyle = m; ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText(`${Math.min(n, 10)} / 10`, w / 2, y + 60); }
+      } else if (motif === "words") {
+        // Longest word: a scanner sweeps the sentence and crowns the winner
+        const words = ["Riga", "is", "a", "beautiful", "historical", "city"], fs = Math.min(20, w / 22); ctx.font = `500 ${fs}px 'Fraunces', Georgia, serif`;
+        const widths = words.map((x) => ctx.measureText(x).width), gap = fs * .5, total = widths.reduce((a, c) => a + c, 0) + gap * (words.length - 1); let x = (w - total) / 2; const y = h / 2;
+        const scan = Math.floor(t * 1.5) % (words.length + 3);
+        words.forEach((wd, k) => { const best = k === 4 && scan >= words.length; ctx.fillStyle = best ? b2 : (k === scan ? pal.fg : m); ctx.textAlign = "left"; ctx.fillText(wd, x, y);
+          if (k === scan || best) { ctx.strokeStyle = best ? b2 : rgba(b, .6); ctx.lineWidth = best ? 2 : 1; ctx.beginPath(); ctx.moveTo(x, y + 8); ctx.lineTo(x + widths[k], y + 8); ctx.stroke(); }
+          if (best) { ctx.fillStyle = b2; ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.textAlign = "center"; ctx.fillText("♛ LONGEST · " + wd.length + " LETTERS", x + widths[k] / 2, y - fs - 6); ctx.font = `500 ${fs}px 'Fraunces', Georgia, serif`; }
+          x += widths[k] + gap; });
+        ctx.textAlign = "center"; ctx.lineWidth = 1;
+      } else if (motif === "array") {
+        // Last element: a pointer walks the array and lands on the end
+        const arr = ["3", "8", "15", "4", "42"], bw = Math.min(54, (w - 80) / 5), x0 = (w - bw * 5) / 2, y = h / 2 - bw / 2, pos = Math.min(4, Math.floor(t * 1.4) % 7);
+        arr.forEach((v, k) => { const last = k === 4 && pos === 4; ctx.strokeStyle = last ? b2 : rgba(b, .6); ctx.lineWidth = last ? 2 : 1; ctx.strokeRect(x0 + k * bw, y, bw, bw); ctx.fillStyle = last ? b2 : pal.fg; ctx.font = `500 ${bw * .38}px 'Fraunces', Georgia, serif`; ctx.fillText(v, x0 + k * bw + bw / 2, y + bw * .62); ctx.fillStyle = m; ctx.font = "9px 'IBM Plex Mono', monospace"; ctx.fillText(String(k), x0 + k * bw + bw / 2, y + bw + 14); });
+        const px = x0 + pos * bw + bw / 2; ctx.fillStyle = b2; ctx.beginPath(); ctx.moveTo(px, y - 8); ctx.lineTo(px - 7, y - 20); ctx.lineTo(px + 7, y - 20); ctx.closePath(); ctx.fill(); ctx.lineWidth = 1;
+        ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillStyle = pos === 4 ? b2 : m; ctx.fillText(pos === 4 ? "array[array.length − 1] = 42" : "searching…", w / 2, y + bw + 40);
+      } else if (motif === "case") {
+        // Toggle case: letters flip like tiles
+        const word = "Aaron Sebastian", fs = Math.min(34, w / 13); ctx.font = `500 ${fs}px 'Fraunces', Georgia, serif`;
+        const cw2 = fs * .62, x0 = w / 2 - (word.length * cw2) / 2, y = h / 2 + fs * .3;
+        [...word].forEach((ch, k) => { const ph = (t * 1.2 - k * .12) % 4, flipped = ph > 2, sc = Math.abs(Math.cos(Math.min(1, Math.max(0, (ph % 2) - .7)) * Math.PI)); const c = flipped ? (ch === ch.toUpperCase() ? ch.toLowerCase() : ch.toUpperCase()) : ch;
+          ctx.save(); ctx.translate(x0 + k * cw2 + cw2 / 2, y - fs * .35); ctx.scale(1, Math.max(.08, sc)); ctx.fillStyle = flipped ? b2 : pal.fg; ctx.fillText(c, 0, fs * .35); ctx.restore(); });
+        ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillStyle = m; ctx.fillText("UPPER ⇄ lower", w / 2, h - 26);
+      } else if (motif === "symbols") {
+        // JavaScript operators orbiting
+        const cx = w / 2, cy = h / 2, ops = ["+", "−", "*", "/", "%", "===", "&&", "||", "!", "++"];
+        ctx.strokeStyle = rgba(b, .35); ctx.beginPath(); ctx.ellipse(cx, cy, S * .4, S * .22, 0, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.ellipse(cx, cy, S * .26, S * .14, 0, 0, 7); ctx.stroke();
+        ops.forEach((o, k) => { const r = k % 2 ? .26 : .4, a = t * (k % 2 ? -.5 : .35) + k / ops.length * 6.283, x = cx + Math.cos(a) * S * r, y = cy + Math.sin(a) * S * r * .55; ctx.fillStyle = Math.sin(a) > 0 ? b2 : m; ctx.font = `500 ${Math.sin(a) > 0 ? 16 : 12}px 'IBM Plex Mono', monospace`; ctx.fillText(o, x, y + 5); });
+        ctx.font = `italic 500 ${S * .16}px 'Fraunces', Georgia, serif`; ctx.fillStyle = pal.fg; ctx.fillText("JS", cx, cy + S * .055);
+      } else if (motif === "frames") {
+        // Three universities in framed windows
+        const names = ["TSI", "ISMA", "BSA"], fw = Math.min((w - 70) / 3, 150), fh = fw * 1.2, x0 = (w - fw * 3 - 24) / 2, y0 = (h - fh) / 2 - 6;
+        names.forEach((n, k) => { const x = x0 + k * (fw + 12), lift = Math.sin(t * 1.3 + k) * 3; ctx.fillStyle = pal.bg2; ctx.fillRect(x, y0 + lift, fw, fh); ctx.strokeStyle = b2; ctx.strokeRect(x, y0 + lift, fw, fh); ctx.strokeStyle = rgba(b, .4); ctx.strokeRect(x + 5, y0 + lift + 5, fw - 10, fh - 10);
+          ctx.beginPath(); ctx.moveTo(x, y0 + lift + 16); ctx.lineTo(x + fw, y0 + lift + 16); ctx.stroke();
+          ctx.strokeStyle = b2; ctx.beginPath(); ctx.arc(x + fw / 2, y0 + lift + fh * .45, fw * .2, 0, 7); ctx.stroke(); ctx.fillStyle = pal.fg; ctx.font = `500 ${fw * .14}px 'Fraunces', Georgia, serif`; ctx.fillText(n, x + fw / 2, y0 + lift + fh * .45 + fw * .05);
+          ctx.fillStyle = rgba(m, .35); ctx.fillRect(x + fw * .2, y0 + lift + fh * .72, fw * .6, 3); ctx.fillRect(x + fw * .28, y0 + lift + fh * .8, fw * .44, 3); });
+        ctx.fillStyle = m; ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillText("<iframe> × 3", w / 2, h - 22);
+      } else if (motif === "animword") {
+        // CSS animation: the word glides, spins and changes colour
+        const word = "ANIMATION", fs = Math.min(28, w / 14), cols = [b2, pal.ok, pal.alert, pal.fg]; ctx.font = `600 ${fs}px 'Fraunces', Georgia, serif`;
+        [...word].forEach((ch, k) => { const x = w * .5 + (k - 4) * fs * .82 + Math.sin(t + k * .3) * w * .08, y = h / 2 + Math.sin(t * 2 + k * .6) * h * .14; ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 1.5 + k) * .5); ctx.scale(1 + .2 * Math.sin(t * 2 + k), 1 + .2 * Math.sin(t * 2 + k)); ctx.fillStyle = cols[(k + Math.floor(t * 1.5)) % cols.length]; ctx.fillText(ch, 0, fs * .35); ctx.restore(); });
+        ctx.font = "10px 'IBM Plex Mono', monospace"; ctx.fillStyle = m; ctx.fillText("@keyframes · pure CSS", w / 2, h - 22);
+      } else if (motif === "blink") {
+        // Blinking colours: a framed panel cycling through rich tones every second
+        const tones = ["#7a2e2e", "#1f4d3a", "#2b3d6b", "#8a6a2a", "#5a2d5e", "#24585a"], k = Math.floor(t) % tones.length, nx = (k + 1) % tones.length, f = Math.min(1, (t % 1) * 4);
+        const px = w * .22, py = h * .2, pw = w * .56, ph2 = h * .6; ctx.fillStyle = tones[k]; ctx.fillRect(px, py, pw, ph2); ctx.globalAlpha = f > .9 ? 0 : 0; ctx.globalAlpha = 1;
+        ctx.strokeStyle = b2; ctx.lineWidth = 1.5; ctx.strokeRect(px, py, pw, ph2); ctx.strokeStyle = rgba(b2, .4); ctx.strokeRect(px + 6, py + 6, pw - 12, ph2 - 12);
+        tones.forEach((c, j) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(w / 2 + (j - 2.5) * 18, py + ph2 + 18, j === k ? 6 : 4, 0, 7); ctx.fill(); if (j === k) { ctx.strokeStyle = b2; ctx.stroke(); } });
+        ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = `italic 500 ${Math.min(26, pw / 9)}px 'Fraunces', Georgia, serif`; ctx.fillText("Blinking Colors", w / 2, py + ph2 / 2 + 8); ctx.lineWidth = 1;
+      } else if (motif === "seal") {
+        ctx.fillStyle = b2; ctx.font = "italic 28px 'Fraunces', Georgia, serif"; ctx.fillText("✦", w / 2, h / 2 + 10);
+      }
+      // engraved double frame with corner diamonds on every thumbnail
+      ctx.textAlign = "center"; ctx.lineWidth = 1;
+      ctx.strokeStyle = rgba(b, .4); ctx.strokeRect(10.5, 10.5, w - 21, h - 21);
+      ctx.strokeStyle = rgba(b, .18); ctx.strokeRect(15.5, 15.5, w - 31, h - 31);
+      ctx.fillStyle = b2; [[10.5, 10.5], [w - 10.5, 10.5], [10.5, h - 10.5], [w - 10.5, h - 10.5]].forEach(([x, y]) => { ctx.beginPath(); ctx.moveTo(x, y - 4); ctx.lineTo(x + 4, y); ctx.lineTo(x, y + 4); ctx.lineTo(x - 4, y); ctx.closePath(); ctx.fill(); });
+    }
+    function loop() { if (running || reduce) return; running = true; let last = performance.now(); const tick = (now) => { if (!visible || document.hidden) { running = false; return; } t += (now - last) / 1000; last = now; draw(); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+    if ("IntersectionObserver" in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; if (visible) { size(); loop(); } }).observe(canvas);
+    const api = { draw, size }; arts.push(api); return api;
+  }
+
+  /* ---------- Static content ---------- */
+  $("#heroIntro").textContent = D.intro;
+  $("#year").textContent = new Date().getFullYear();
+  const words = ["Zero-Trust", "Attack-path analysis", "NIST SP 800-30", "Telegram bots", "AI agents", "MITRE ATT&CK", "AI event production", "SplitSmart", "Python", "Riga"];
+  $("#marquee").innerHTML = (words.map((w) => `<span>${esc(w)}</span>`).join("")).repeat(2);
+  $$("[data-split]").forEach((el) => { el.innerHTML = el.textContent.split("").map((c, i) => `<span class="char" style="--i:${i + (el.classList.contains("it") ? 5 : 0)}">${esc(c)}</span>`).join(""); });
+  $("#stats").innerHTML = D.stats.map(([n, suf, l]) => `<div class="stat"><span class="stat__n" data-n="${n}" data-s="${esc(suf)}">${n}${esc(suf)}</span><span class="stat__l">${esc(l)}</span></div>`).join("");
+  $("#aboutText").innerHTML = D.about.map((p) => `<p>${esc(p)}</p>`).join("");
+  $("#facts").innerHTML = D.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+  $("#ring").innerHTML = `<svg viewBox="0 0 300 300"><defs><path id="rp" d="M150,150 m-132,0 a132,132 0 1,1 264,0 a132,132 0 1,1 -264,0"/></defs><text><textPath href="#rp" textLength="826" lengthAdjust="spacing">AARON SEBASTIAN · RIGA · ZERO TRUST · AI AGENTS · </textPath></text></svg>`;
+
+  // Skills
+  const tabs = $("#skillTabs"), panel = $("#skillPanel");
+  tabs.innerHTML = D.skills.map(([g, items], i) => `<button type="button" class="skills__tab" role="tab" id="tab${i}" aria-selected="${i === 0}"><span>${esc(g)}</span><span class="mono">${String(items.length).padStart(2, "0")}</span></button>`).join("");
+  const showSkills = (i) => { $$(".skills__tab", tabs).forEach((t, j) => t.setAttribute("aria-selected", String(i === j))); panel.setAttribute("aria-labelledby", "tab" + i); panel.innerHTML = D.skills[i][1].map((s, k) => `<span class="chip" style="--i:${k};--r:${(k % 5) - 2}deg">${esc(s)}</span>`).join(""); };
+  $$(".skills__tab", tabs).forEach((t, i) => t.addEventListener("click", () => showSkills(i)));
+  showSkills(0);
+  $("#langs").innerHTML = D.languages.map(([n, l, s]) => `<div class="lang"><span class="lang__name">${esc(n)}</span><span class="lang__lvl mono">${esc(l)}</span><span class="lang__bar">${[1, 2, 3, 4, 5].map((k) => `<i class="${k <= s ? "on" : ""}"></i>`).join("")}</span></div>`).join("");
+  $("#timelineList").innerHTML = D.timeline.map(([d, t, p, x, ty]) => `<li class="tl rv"><span class="tl__date">${esc(d)}</span><span class="tl__pin"></span><div class="tl__card"><span class="tl__type mono">${esc(ty)}</span><h3 class="tl__title">${esc(t)}</h3><span class="tl__place">${esc(p)}</span><p class="tl__text">${esc(x)}</p></div></li>`).join("");
+
+  // Contact
+  $("#ccards").innerHTML = `
+    <div class="ccard"><span class="mono">Email</span><a class="ccard__val" id="cEmail" href="mailto:${esc(D.email)}">${esc(D.email)}</a><button type="button" class="copy" data-copy="${esc(D.email)}">Copy</button></div>
+    <div class="ccard"><span class="mono">Phone</span><a class="ccard__val" id="cPhone" href="tel:${esc(D.phone.replace(/\s/g, ""))}">${esc(D.phone)}</a><button type="button" class="copy" data-copy="${esc(D.phone)}">Copy</button></div>
+    <div class="ccard"><span class="mono">Based in</span><span class="ccard__val">${esc(D.location)}</span></div>
+    <div class="ccard"><span class="mono">GitHub</span><a class="ccard__val" href="${esc(D.github)}" target="_blank" rel="noopener">${esc(D.github.replace("https://", ""))}</a><a class="copy" href="${esc(D.github)}" target="_blank" rel="noopener" style="text-decoration:none">Open ↗</a></div>`;
+  const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add("is-on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("is-on"), 1900); };
+  document.addEventListener("click", (e) => { const s = e.target.closest("a.soon"); if (s) { e.preventDefault(); toast(s.dataset.soon); } });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button.copy"); if (!b) return;
+    const v = b.dataset.copy;
+    try { navigator.clipboard.writeText(v).then(() => toast("Copied " + v), () => toast("Select the text and press Ctrl+C")); } catch (er) { toast("Select the text and press Ctrl+C"); }
+  });
+  $("#msgForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const n = $("#fName").value.trim(), s = $("#fSubject").value.trim(), m = $("#fMsg").value.trim();
+    if (!n || !s || !m) { $("#formNote").textContent = "Please fill in your name, a subject and a message."; return; }
+    const body = `${m}\n\n${n}`;
+    location.href = `mailto:${D.email}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(body)}`;
+    $("#formNote").textContent = "Your email app should open now. If it doesn't, email " + D.email + " directly.";
+  });
+
+  /* Live previews: each project's real GitHub Pages site, scaled down */
+  const pio = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { loadPreview(e.target); pio.unobserve(e.target); } }), { rootMargin: "300px" }) : null;
+  function loadPreview(box) {
+    if (box.firstChild) return;
+    const f = document.createElement("iframe"); f.src = box.dataset.src; f.loading = "lazy"; f.tabIndex = -1; f.title = ""; f.setAttribute("scrolling", "no");
+    f.addEventListener("load", () => box.classList.add("is-loaded"));
+    box.appendChild(f); fitPreview(box);
+  }
+  function fitPreview(box) { const f = box.firstChild; if (!f) return; const k = box.clientWidth / 1280; f.style.transform = `scale(${k})`; }
+  function mountPreviews(scope) { $$(".preview", scope).forEach((b) => pio ? pio.observe(b) : loadPreview(b)); }
+  addEventListener("resize", () => $$(".preview").forEach(fitPreview));
+
+  /* ---------- Project cards ---------- */
+  const P = D.projects;
+  const isWip = (s) => /progress|development|ongoing|soon/i.test(s);
+  const quick = (p) => p.kind === "bot" ? (p.bot ? `<a class="qlink" href="${esc(p.bot)}" target="_blank" rel="noopener">Bot ↗</a>` : "") : p.kind === "research" ? (p.pdf ? `<a class="qlink" href="${esc(p.pdf)}" target="_blank" rel="noopener">PDF ↗</a>` : "") : [p.live ? `<a class="qlink" href="${esc(p.live)}" target="_blank" rel="noopener">Live ↗</a>` : "", p.repo ? `<a class="qlink" href="${esc(p.repo)}" target="_blank" rel="noopener">Code ↗</a>` : ""].join("");
+  const card = (p, i) => `<article class="pcard rv" style="--d:${(i % 3) * .08}s">
+      <div class="pcard__art"><canvas data-motif="${esc(p.motif || "seal")}" data-label="${esc(p.title)}" aria-hidden="true"></canvas><span class="pcard__no">${String(i + 1).padStart(2, "0")}</span></div>
+      <div class="pcard__body">
+        <span class="pcard__kicker mono">${esc(p.kicker)} · ${esc(p.year)}</span>
+        <h3 class="pcard__title"><a class="pcard__link" href="#project-${esc(p.id)}">${esc(p.title)}</a></h3>
+        <p class="pcard__sum">${esc(p.summary)}</p>
+        <div class="tags">${p.stack.slice(0, 4).map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
+        <div class="pcard__foot"><span class="status${isWip(p.status) ? " is-wip" : ""}">${esc(p.status)}</span><span class="pcard__quick">${quick(p)}<span class="pcard__more">Details <span class="arrow">→</span></span></span></div>
+      </div></article>`;
+  $("#featured").innerHTML = P.filter((p) => p.featured).map((p) => card(p, P.indexOf(p))).join("");
+  mountPreviews($("#featured"));
+  const cats = ["All", ...new Set(P.map((p) => p.category))];
+  $("#filters").innerHTML = cats.map((c, i) => `<button type="button" class="chip-btn" aria-pressed="${i === 0}" data-cat="${esc(c)}">${esc(c)}<span class="mono">${c === "All" ? P.length : P.filter((p) => p.category === c).length}</span></button>`).join("");
+  function renderProjects(cat) {
+    const list = P.filter((p) => cat === "All" || p.category === cat);
+    $("#projectGrid").innerHTML = list.map((p) => card(p, P.indexOf(p))).join("");
+    mountCanvases($("#projectGrid")); observeReveals($("#projectGrid")); mountPreviews($("#projectGrid"));
+  }
+  $$("#filters .chip-btn").forEach((b) => b.addEventListener("click", () => { $$("#filters .chip-btn").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); renderProjects(b.dataset.cat); }));
+  renderProjects("All");
+
+
+  function mountCanvases(scope) { $$("canvas[data-motif]", scope).forEach((c) => { if (!c._art) c._art = Art(c, c.dataset.motif); }); }
+
+  /* ---------- Project detail ---------- */
+  function repoButtons(p, full) {
+    const out = [];
+    if (p.kind === "research") { if (p.pdf) out.push(`<a class="btn btn--solid" href="${esc(p.pdf)}" target="_blank" rel="noopener">Read the thesis (PDF) <span class="arrow">↗</span></a>`); return out.join(""); }
+    if (p.kind === "bot") { out.push(p.bot ? `<a class="btn btn--solid" href="${esc(p.bot)}" target="_blank" rel="noopener">Open the bot: click here <span class="arrow">↗</span></a>` : `<a class="btn btn--solid soon" href="#" data-soon="The Telegram bot link will be added soon.">Open the bot: click here <span class="arrow">↗</span></a>`); return out.join(""); }
+    if (p.repo) out.push(`<a class="btn btn--solid" href="${esc(p.repo)}" target="_blank" rel="noopener">Repository: click here <span class="arrow">↗</span></a>`);
+    else out.push(`<a class="btn btn--solid soon" href="#" data-soon="The repository link will be added soon.">Repository: click here <span class="arrow">↗</span></a>`);
+    if (p.live) out.push(`<a class="btn" href="${esc(p.live)}" target="_blank" rel="noopener">${esc(p.liveLabel || "Live site: click here")} <span class="arrow">↗</span></a>`);
+    else out.push(`<a class="btn soon" href="#" data-soon="The live demo link will be added soon.">Live demo: click here <span class="arrow">↗</span></a>`);
+    return out.join("");
+  }
+  function renderProject(id) {
+    const i = P.findIndex((p) => p.id === id); if (i < 0) return false;
+    const p = P[i], prev = P[(i - 1 + P.length) % P.length], next = P[(i + 1) % P.length];
+    let n = 0; const sec = (title, body) => `<section class="block rv"><h2><span class="mono">${String(++n).padStart(2, "0")}</span>${title}</h2>${body}</section>`;
+    $("#projectDetail").innerHTML = `
+      <nav class="crumbs mono rv" aria-label="Breadcrumb"><a href="#projects">← All projects</a><span>/</span><span>${esc(p.category)}</span></nav>
+      <header class="detail__head">
+        <span class="eyebrow rv">${esc(p.kicker)} · ${esc(p.year)}</span>
+        <h1 class="detail__title rv">${esc(p.title)}</h1>
+        <p class="detail__sum rv">${esc(p.summary)}</p>
+        <div class="detail__actions rv">${repoButtons(p)}</div>
+      </header>
+      <div class="detail__art rv"><canvas data-motif="${esc(p.motif || "seal")}" data-label="${esc(p.title)}" aria-hidden="true"></canvas>${p.live ? `<a class="preview__open" href="${esc(p.live)}" target="_blank" rel="noopener">Open the live site ↗</a>` : ""}</div>
+      <div class="detail__grid">
+        <div class="detail__main">
+          ${p.problem ? sec("The problem", `<p>${esc(p.problem)}</p>`) : ""}
+          ${p.built ? sec(p.problem ? "What I built" : "What it does", `<p>${esc(p.built)}</p>`) : ""}
+          ${p.team ? sec("The team", `<div class="team">${p.team.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>`) : ""}
+          ${p.steps ? sec("How it works", `<ol class="steps">${p.steps.map(([a, b]) => `<li><div><b>${esc(a)}</b><span>${esc(b)}</span></div></li>`).join("")}</ol>`) : ""}
+          ${p.lab ? sec("Try it: one stolen password, two networks", `<p>Pick an architecture and run the attack. This is a simplified version of the scenario from the thesis.</p>${labMarkup()}`) : ""}
+          ${p.results ? sec(p.resultsTitle || (p.lab ? "Findings" : "Results"), `<ul class="bullets">${p.results.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>`) : ""}
+          ${sec("Built with", `<div class="tags">${p.stack.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>`)}
+        </div>
+        <dl class="aside rv">
+          <div><dt>Type</dt><dd>${esc(p.kicker)}</dd></div>
+          <div><dt>Year</dt><dd>${esc(p.year)}</dd></div>
+          <div><dt>Role</dt><dd>${esc(p.role)}</dd></div>
+          <div><dt>Status</dt><dd><span class="status${isWip(p.status) ? " is-wip" : ""}">${esc(p.status)}</span></dd></div>
+          ${repoButtons(p) ? `<div class="actions">${repoButtons(p)}</div>` : ""}
+        </dl>
+      </div>
+      <nav class="pager" aria-label="More projects">
+        <a href="#project-${esc(prev.id)}"><span class="mono">← Previous</span><b>${esc(prev.title)}</b></a>
+        <a href="#project-${esc(next.id)}"><span class="mono">Next →</span><b>${esc(next.title)}</b></a>
+      </nav>`;
+    mountCanvases($("#projectDetail")); mountPreviews($("#projectDetail"));
+    if (p.lab) initLab();
+    return true;
+  }
+
+  /* ---------- Certificates ---------- */
+  const C = D.certificates;
+  const roman = (n) => ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"][n] || n + 1;
+  $("#certGrid").innerHTML = C.length ? C.map((c, i) => `<a class="cert rv" href="#cert-${esc(c.id)}" style="--d:${(i % 3) * .08}s">
+      <div class="cert__frame">${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.title)} badge" loading="lazy">` : `<div class="cert__seal"><canvas class="sealc" data-i="${i}" aria-hidden="true"></canvas><span>${roman(i)}</span></div>`}</div>
+      <span class="cert__date mono">${esc(c.issuer)} · ${esc(c.level || c.type)}</span>
+      <h3 class="cert__title">${esc(c.title)}</h3>
+      <p class="cert__text">${esc(c.description)}</p>
+      <span class="pcard__more" style="margin-top:auto">View certificate <span class="arrow">→</span></span><span class="cert__shine"></span></a>`).join("")
+    : `<div class="empty-slot rv" style="grid-column:1/-1;min-height:340px"><div class="cert__seal" style="width:110px;height:110px"><canvas class="sealc" data-i="0" aria-hidden="true"></canvas><span>I</span></div><strong>Certificates coming soon</strong><span>Certificates and credentials will be added here one by one.</span></div>`;
+  $("#certCount").textContent = C.length ? `${C.length} credentials` : "";
+  $$(".sealc").forEach((c) => new Rosette(c, { alpha: .8, speed: 0, rings: [[.9, .08, 14 + (+c.dataset.i) * 2, 10], [.62, .1, 8 + (+c.dataset.i), 8]] }));
+  function renderCert(id) {
+    const i = C.findIndex((c) => c.id === id); if (i < 0) return false;
+    const c = C[i], prev = C[(i - 1 + C.length) % C.length], next = C[(i + 1) % C.length];
+    const viewBtn = c.url ? `<a class="btn btn--solid" href="${esc(c.url)}" target="_blank" rel="noopener">View the course on IBM: click here <span class="arrow">↗</span></a>` : `<a class="btn btn--solid soon" href="#" data-soon="The course link will be added soon.">View the course on IBM: click here <span class="arrow">↗</span></a>`;
+    const slideBtn = c.slides ? `<a class="btn" href="${esc(c.slides)}" target="_blank" rel="noopener">What I learned (slides): click here <span class="arrow">↗</span></a>` : `<a class="btn soon" href="#" data-soon="The slides for this course will be added soon.">What I learned (slides): click here <span class="arrow">↗</span></a>`;
+    let n = 0; const sec = (title, body) => `<section class="block rv"><h2><span class="mono">${String(++n).padStart(2, "0")}</span>${title}</h2>${body}</section>`;
+    $("#certDetail").innerHTML = `
+      <nav class="crumbs mono rv"><a href="#certificates">← All certificates</a><span>/</span><span>${esc(c.issuer)}</span></nav>
+      <header class="detail__head"><span class="eyebrow rv">${esc(c.issuer)} · ${esc(c.type)}</span><h1 class="detail__title rv" style="font-size:clamp(2.2rem,1.4rem + 3.6vw,4.6rem)">${esc(c.title)}</h1><p class="detail__sum rv">${esc(c.description)}</p>
+        <div class="detail__actions rv">${viewBtn}${slideBtn}</div></header>
+      <div class="detail__grid" style="margin-top:clamp(36px,5vw,60px)">
+        <div class="detail__main">
+          <div class="cert-doc rv">${c.image ? `<a href="${esc(c.image)}" target="_blank" rel="noopener" title="Open full size"><img src="${esc(c.image)}" alt="${esc(c.title)} badge, issued by ${esc(c.issuer)} to ${esc(D.name)}"></a><span class="mono" style="color:var(--muted)">Awarded to ${esc(D.name)}</span>` : `<div class="cert__seal" style="width:120px;height:120px"><canvas id="certBig" aria-hidden="true"></canvas><span>${roman(i)}</span></div><b style="font-family:var(--font-display);font-size:clamp(1.8rem,4vw,3rem);font-weight:500">${esc(D.name)}</b>`}</div>
+          ${c.learned && c.learned.length ? sec("What I learned", `<ul class="bullets">${c.learned.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`) : ""}
+          ${c.skills && c.skills.length ? sec("Skills", `<div class="tags">${c.skills.map((x) => `<span class="tag">${esc(x)}</span>`).join("")}</div>`) : ""}
+          ${sec("Course slides", c.slides ? `<p>My summary of the course, in slides.</p><p class="btnrow"><a class="btn btn--solid" href="${esc(c.slides)}" target="_blank" rel="noopener">Open the slides <span class="arrow">↗</span></a> <a class="btn btn--ghost" href="${esc(c.slides.replace(/\.pdf$/, ".pptx"))}" download>Download PowerPoint <span class="arrow">↓</span></a></p>` : `<p>A short slide deck with my notes from this course is coming soon.</p>`)}
+        </div>
+        <dl class="aside rv">
+          <div><dt>Issued by</dt><dd>${esc(c.issuer)}</dd></div>
+          <div><dt>Type</dt><dd>${esc(c.type)}</dd></div>
+          ${c.level ? `<div><dt>Level</dt><dd>${esc(c.level)}</dd></div>` : ""}
+          ${c.duration ? `<div><dt>Length</dt><dd>${esc(c.duration)}</dd></div>` : ""}
+          ${c.date ? `<div><dt>Date</dt><dd>${esc(c.date)}</dd></div>` : ""}
+          ${c.credential ? `<div><dt>Credential ID</dt><dd class="mono">${esc(c.credential)}</dd></div>` : ""}
+          <div class="actions">${viewBtn}${slideBtn}</div>
+        </dl>
+      </div>
+      ${C.length > 1 ? `<nav class="pager" aria-label="More certificates"><a href="#cert-${esc(prev.id)}"><span class="mono">← Previous</span><b>${esc(prev.title)}</b></a><a href="#cert-${esc(next.id)}"><span class="mono">Next →</span><b>${esc(next.title)}</b></a></nav>` : ""}`;
+    const big = $("#certBig"); if (big) new Rosette(big, { alpha: .85, speed: .0001, rings: [[.92, .07, 18, 12], [.66, .1, 11, 10]] });
+    return true;
+  }
+
+  /* ---------- Zero-Trust lab ---------- */
+  function labMarkup() {
+    return `<div class="lab"><div class="lab__controls" role="group" aria-label="Choose architecture"><button type="button" class="seg is-active" id="modeP" aria-pressed="true">Perimeter</button><button type="button" class="seg" id="modeZ" aria-pressed="false">Zero-Trust</button><button type="button" class="btn btn--solid btn--sm" id="runAttack">Run the attack</button></div>
+      <div class="lab__stage"><svg id="labSvg" viewBox="0 0 800 474" role="img" aria-label="Network diagram showing how far an attacker reaches"></svg></div>
+      <div class="lab__readout"><div><span class="mono">Assets reached</span><strong id="labReached">0 / 6</strong></div><div><span class="mono">Implicit trust paths</span><strong id="labTrust">6</strong></div><div><span class="mono">Residual risk</span><strong id="labRisk">–</strong></div></div>
+      <p class="lab__note" id="labNote"></p></div>`;
+  }
+  function initLab() {
+    const svg = $("#labSvg"), NS = "http://www.w3.org/2000/svg";
+    const mk = (tag, at, par) => { const el = document.createElementNS(NS, tag); for (const k in at) el.setAttribute(k, at[k]); (par || svg).appendChild(el); return el; };
+    const Cc = { x: 610, y: 248 }, R = 148;
+    const assets = [["Email", "ROLE OK", 1], ["File server", "CONFIDENTIAL"], ["CRM", "ROLE OK", 1], ["Finance DB", "CRITICAL"], ["Domain ctrl.", "CRITICAL"], ["Backups", "CRITICAL"]].map(([name, sub, ok], i) => { const a = (-90 + i * 60) * Math.PI / 180; return { name, sub, allowed: !!ok, x: Cc.x + Math.cos(a) * R, y: Cc.y + Math.sin(a) * R }; });
+    const atk = { x: 70, y: 248 }, fw = { x: 190, y: 248 }, lap = { x: 315, y: 248 }, pep = { x: 440, y: 248 };
+    mk("rect", { class: "zone", x: 252, y: 14, width: 534, height: 446, rx: 6 });
+    mk("text", { class: "zone-label", x: 266, y: 34 }).textContent = "INTERNAL NETWORK · NORDVIA CONSULTING";
+    const eG = mk("g", {}), nG = mk("g", {}), fx = mk("g", {});
+    const line = (a, b) => mk("line", { class: "edge", x1: a.x, y1: a.y, x2: b.x, y2: b.y }, eG);
+    const node = (p, name, sub, cls, r = 22) => { const up = p.y < Cc.y - 20 && p.x > 260; const g = mk("g", { class: "node " + (cls || "") }, nG); mk("circle", { cx: p.x, cy: p.y, r }, g); const ny = up ? p.y - r - (sub ? 24 : 10) : p.y + r + 18; mk("text", { x: p.x, y: ny }, g).textContent = name; if (sub) mk("text", { class: "sub", x: p.x, y: ny + 13 }, g).textContent = sub; return g; };
+    line(atk, fw); line(fw, lap);
+    node(atk, "Attacker", "STOLEN PASSWORD", "is-entry", 20); node(fw, "Firewall / VPN", "", "", 18);
+    const lapN = node(lap, "Employee laptop", "CONSULTANT");
+    const pepG = mk("g", { class: "pep" }, nG); mk("circle", { cx: pep.x, cy: pep.y, r: 26 }, pepG); mk("text", { x: pep.x, y: pep.y + 4 }, pepG).textContent = "POLICY";
+    const aN = assets.map((a) => node(a, a.name, a.sub));
+    let edges = [], mode = "p", busy = false;
+    const set = (reached, trust, risk, note, cls) => { $("#labReached").textContent = reached + " / 6"; $("#labReached").className = reached > 3 ? "is-bad" : ""; $("#labTrust").textContent = trust; const r = $("#labRisk"); r.textContent = risk; r.className = cls || ""; $("#labNote").textContent = note; };
+    function layout() {
+      edges.forEach((e) => e.remove()); edges = []; fx.innerHTML = ""; aN.forEach((n) => n.classList.remove("is-hit", "is-safe")); lapN.classList.remove("is-hit");
+      pepG.style.display = mode === "z" ? "" : "none";
+      if (mode === "p") { assets.forEach((a) => edges.push(line(lap, a))); [[1, 4], [4, 3], [4, 5], [3, 5]].forEach(([i, j]) => edges.push(line(assets[i], assets[j]))); }
+      else { edges.push(line(lap, pep)); assets.forEach((a) => edges.push(line(pep, a))); }
+      set(0, mode === "p" ? 6 : 0, "–", mode === "p" ? "Inside the perimeter, the network trusts anyone who got past the firewall." : "Every request goes through a policy check: who you are, which device, and what your role allows.");
+    }
+    const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+    const packet = (a, b, ms, col) => new Promise((res) => { if (reduce) return res(); const c = mk("circle", { class: "packet", r: 5, cx: a.x, cy: a.y }, fx); if (col) c.style.fill = col; const t0 = performance.now(); const st = (now) => { const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3); c.setAttribute("cx", a.x + (b.x - a.x) * e); c.setAttribute("cy", a.y + (b.y - a.y) * e); k < 1 ? requestAnimationFrame(st) : (c.remove(), res()); }; requestAnimationFrame(st); });
+    const cross = (p) => { mk("line", { class: "blockmark", x1: p.x - 7, y1: p.y - 7, x2: p.x + 7, y2: p.y + 7 }, fx); mk("line", { class: "blockmark", x1: p.x - 7, y1: p.y + 7, x2: p.x + 7, y2: p.y - 7 }, fx); };
+    async function run() {
+      if (busy) return; busy = true; layout(); const btn = $("#runAttack"); btn.textContent = "Running…";
+      await packet(atk, fw, 450); await packet(fw, lap, 450); lapN.classList.add("is-hit"); let r = 0;
+      if (mode === "p") {
+        for (let i = 0; i < 6; i++) { edges[i].classList.add("is-hot"); await packet(lap, assets[i], 380); aN[i].classList.add("is-hit"); r++; set(r, 6, "High", `Reached ${assets[i].name}. No check stopped the move.`, "is-bad"); await wait(100); }
+        edges.slice(6).forEach((e) => e.classList.add("is-hot"));
+        set(6, 6, "High", "The attacker reached every critical asset, including the domain controller and backups, with one password.", "is-bad");
+      } else {
+        edges[0].classList.add("is-allowed"); await packet(lap, pep, 380, pal.ok);
+        for (let i = 0; i < 6; i++) { const a = assets[i], mid = { x: pep.x + (a.x - pep.x) * .55, y: pep.y + (a.y - pep.y) * .55 };
+          if (a.allowed) { edges[i + 1].classList.add("is-allowed"); await packet(pep, a, 340); aN[i].classList.add("is-hit"); r++; }
+          else { edges[i + 1].classList.add("is-blocked"); await packet(pep, mid, 240); cross(mid); aN[i].classList.add("is-safe"); }
+          set(r, 0, "Low", a.allowed ? `${a.name}: allowed, because a consultant needs it.` : `${a.name}: denied. Not part of this role.`, "is-good"); await wait(90); }
+        set(r, 0, "Low", "The attacker only got what this role is allowed to use. The finance database, domain controller and backups stayed out of reach.", "is-good");
+      }
+      btn.textContent = "Run again"; busy = false;
+    }
+    const setMode = (m) => { if (busy) return; mode = m; $("#modeP").classList.toggle("is-active", m === "p"); $("#modeP").setAttribute("aria-pressed", m === "p"); $("#modeZ").classList.toggle("is-active", m === "z"); $("#modeZ").setAttribute("aria-pressed", m === "z"); $("#runAttack").textContent = "Run the attack"; layout(); };
+    $("#modeP").addEventListener("click", () => setMode("p")); $("#modeZ").addEventListener("click", () => setMode("z")); $("#runAttack").addEventListener("click", run);
+    layout();
+  }
+
+  // Count-up for stats
+  let counted = false;
+  function countStats() {
+    if (counted) return; counted = true;
+    $$(".stat__n").forEach((el) => { const end = +el.dataset.n, suf = el.dataset.s, dec = String(end).includes(".") ? 1 : 0; if (reduce) return; const t0 = performance.now(); const st = (now) => { const k = Math.min(1, (now - t0) / 1800), e = 1 - Math.pow(1 - k, 3); el.textContent = (end * e).toFixed(dec) + suf; if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); });
+  }
+  if (io) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { countStats(); o.disconnect(); } }).observe($("#stats")); else countStats();
+
+  /* ---------- Router ---------- */
+  const views = $$(".view");
+  const titles = { home: "Home", about: "About", projects: "Projects", certificates: "Certificates", contact: "Contact" };
+  let current = null, first = true;
+  function resolve() {
+    const h = decodeURIComponent(location.hash.slice(1)) || "home";
+    if (h.startsWith("project-") && renderProject(h.slice(8))) return { view: "project", nav: "projects", label: P.find((p) => p.id === h.slice(8)).title };
+    if (h.startsWith("cert-") && renderCert(h.slice(5))) return { view: "cert", nav: "certificates", label: C.find((c) => c.id === h.slice(5)).title };
+    if (titles[h]) return { view: h, nav: h, label: titles[h] };
+    return { view: "home", nav: "home", label: "Home" };
+  }
+  const curtain = $("#curtain"), curtainRos = new Rosette($("#curtainRosette"), { alpha: .8, speed: 0, progress: 0, rings: [[.9, .07, 16, 10], [.64, .1, 11, 10], [.4, .09, 8, 8]] });
+  function show(r) {
+    views.forEach((v) => v.classList.toggle("is-current", v.dataset.view === r.view));
+    $$("[data-nav]").forEach((a) => a.classList.toggle("is-active", a.dataset.nav === r.nav));
+    document.title = r.view === "home" ? "Aaron Sebastian" : `${r.label} · Aaron Sebastian`;
+    $("#nav").classList.toggle("is-solid", r.view !== "home");
+    window.scrollTo(0, 0);
+    const v = $(`.view[data-view="${r.view}"]`);
+    rosettes.forEach((x) => x.resize()); mountCanvases(v); observeReveals(v);
+    if (r.view === "home") { const h = $(".hero"); h.classList.remove("is-ready"); requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add("is-ready"))); }
+    current = r.view;
+  }
+  function animateCurtainIn(label, done) {
+    if (reduce) return done();
+    $("#curtainLabel").textContent = label;
+    curtain.classList.remove("is-up", "is-down"); curtain.classList.add("is-reset");
+    void curtain.offsetWidth;
+    curtain.classList.remove("is-reset"); curtain.classList.add("is-down");
+    curtainRos.o.progress = 0; const t0 = performance.now();
+    const st = (now) => { const k = Math.min(1, (now - t0) / 520); curtainRos.o.progress = k; curtainRos.draw(k * 2); if (k < 1) requestAnimationFrame(st); else { done(); setTimeout(() => { curtain.classList.remove("is-down"); curtain.classList.add("is-up"); }, 60); } };
+    requestAnimationFrame(st);
+  }
+  function route() {
+    const r = resolve();
+    closeMenu();
+    if (first) {
+      first = false; show(r);
+      if (reduce) { curtain.classList.add("is-up"); return; }
+      curtainRos.resize(); const t0 = performance.now();
+      const st = (now) => { const k = Math.min(1, (now - t0) / 1300); curtainRos.o.progress = k; curtainRos.draw(k * 2); if (k < 1) requestAnimationFrame(st); else curtain.classList.add("is-up"); };
+      requestAnimationFrame(st);
+      return;
+    }
+    animateCurtainIn(r.label, () => show(r));
+  }
+  addEventListener("hashchange", route);
+
+  /* ---------- Nav, menu, progress ---------- */
+  const nav = $("#nav"), bar = $("#progress");
+  addEventListener("scroll", () => { const y = scrollY, max = document.documentElement.scrollHeight - innerHeight; nav.classList.toggle("is-scrolled", y > 30); bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    const tl = $("#timeline"); if (current === "about" && tl) { const r = tl.getBoundingClientRect(); const k = Math.max(0, Math.min(1, (innerHeight * .7 - r.top) / r.height)); $("#timelineFill").style.height = (k * r.height) + "px"; }
+  }, { passive: true });
+  const menu = $("#menu"), menuBtn = $("#menuBtn");
+  function closeMenu() { menu.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); document.body.style.overflow = ""; }
+  menuBtn.addEventListener("click", () => { const open = menu.hidden; menu.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); document.body.style.overflow = open ? "hidden" : ""; });
+
+  // Role swap
+  if (!reduce) { let ri = 0; const el = $("#roleSwap"); setInterval(() => { el.classList.add("out"); setTimeout(() => { ri = (ri + 1) % D.roles.length; el.textContent = D.roles[ri]; el.classList.remove("out"); }, 350); }, 2800); }
+
+  /* ---------- Terminal ---------- */
+  const term = $("#term"), out = $("#termOut"), input = $("#termIn");
+  const print = (h) => { out.insertAdjacentHTML("beforeend", h + "\n"); out.scrollTop = out.scrollHeight; };
+  const go = (h) => { closeTerm(); location.hash = h; return null; };
+  const cmds = {
+    help: () => `<span class="t-brass">Commands</span>\n  whoami        who I am\n  projects      list projects\n  open <n>      open project number n\n  certs         list certificates\n  skills        toolkit\n  contact       how to reach me\n  cd <page>     home, about, projects, certificates, contact\n  clear / exit`,
+    whoami: () => `<span class="t-ok">${esc(D.name)}</span> · ${esc(D.roles.join(" · "))}\n${esc(D.location)}`,
+    projects: () => P.map((p, i) => `<span class="t-brass">[${i + 1}]</span> ${esc(p.title)} <span class="t-dim">· ${esc(p.status)}</span>`).join("\n") + `\n<span class="t-dim">type "open 1" to read one</span>`,
+    open: (a) => { const p = P[(+a[0] || 0) - 1]; return p ? go("project-" + p.id) : `<span class="t-dim">No project ${esc(a[0] || "")}.</span>`; },
+    certs: () => C.map((c, i) => `<span class="t-brass">[${roman(i)}]</span> ${esc(c.title)} <span class="t-dim">· ${esc(c.issuer)}, ${esc(c.date)}</span>`).join("\n"),
+    skills: () => D.skills.map(([g, it]) => `<span class="t-brass">${esc(g.padEnd(16))}</span>${esc(it.join(", "))}`).join("\n"),
+    contact: () => `email   ${esc(D.email)}\nphone   ${esc(D.phone)}\ngithub  ${esc(D.github)}`,
+    cd: (a) => titles[(a[0] || "").toLowerCase()] ? go(a[0].toLowerCase()) : `<span class="t-dim">No page called "${esc(a[0] || "")}".</span>`,
+    ls: () => "about/  projects/  certificates/  contact/",
+    sudo: (a) => a.join(" ").includes("hire") ? `<span class="t-ok">[sudo] access granted.</span> Great choice. Email ${esc(D.email)}` : `<span class="t-dim">Nice try. Zero-Trust applies here too.</span>`,
+    clear: () => { out.innerHTML = ""; return null; },
+    exit: () => { closeTerm(); return null; }
+  };
+  function openTerm() { term.hidden = false; if (!out.innerHTML) print(`<span class="t-brass">aaron.os</span> <span class="t-dim">· type help</span>`); setTimeout(() => input.focus(), 30); }
+  function closeTerm() { term.hidden = true; }
+  $("#termForm").addEventListener("submit", (e) => { e.preventDefault(); const raw = input.value.trim(); input.value = ""; if (!raw) return; print(`<span class="t-brass">$</span> ${esc(raw)}`); const [c, ...a] = raw.split(/\s+/); const f = cmds[c.toLowerCase()]; const r = f ? f(a) : `<span class="t-dim">command not found: ${esc(c)}. Try help.</span>`; if (r) print(r); });
+  $("#termBtn").addEventListener("click", openTerm); $("#termClose").addEventListener("click", closeTerm);
+  term.addEventListener("click", (e) => { if (e.target === term) closeTerm(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeTerm(); closeMenu(); } const typing = /input|textarea/i.test(document.activeElement.tagName); if (!typing && (e.key === "`" || e.key === "~")) { e.preventDefault(); term.hidden ? openTerm() : closeTerm(); } });
+
+  /* ---------- Start ---------- */
+  new Rosette($("#heroRosette"), { alpha: .5, speed: .00005, rings: [[.92, .06, 16, 9], [.68, .08, 11, 9], [.44, .08, 8, 7]] });
+  new Rosette($("#portraitRosette"), { alpha: .45, rings: [[.9, .06, 16, 12], [.62, .08, 11, 12]] });
+  route();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => arts.forEach((a) => a.size()));
+})();
+</script>
+</body>
+</html>
