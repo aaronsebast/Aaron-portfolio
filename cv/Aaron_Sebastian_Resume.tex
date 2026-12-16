@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Page, fonts, ATS-safe text layer ----------
+\usepackage[a4paper,top=1.05cm,bottom=0.9cm,left=1.35cm,right=1.35cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}          % Computer Modern family (standard ATS-safe font)
+\usepackage[tracking=false]{microtype}
+\input{glyphtounicode}
+\pdfgentounicode=1            % clean copy-paste text for ATS parsers
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Aaron Sebastian Resume - Junior SOC Analyst},
+  pdfauthor={Aaron Sebastian},
+  pdfsubject={Resume},
+  pdfkeywords={SOC Analyst, Cybersecurity, Network Security, MITRE ATTACK, NIST, Zero Trust, Incident Response}
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{0.95}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+
+% ---------- Section headings: plain, standard names ----------
+\titleformat{\section}{\bfseries\uppercase}{}{0pt}{}[\vspace{-7pt}\rule{\textwidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{5pt}{3pt}
+
+\setlist[itemize]{leftmargin=1em,itemsep=0pt,topsep=1pt,parsep=0pt,partopsep=0pt,label=\textbullet}
+
+% One-line job or degree header: Title, Organisation, City  ......  Dates
+\newcommand{\entry}[2]{\textbf{#1} \hfill #2\par}
+
+\begin{document}
+
+% ---------- Contact Info ----------
+\begin{center}
+  {\Large\bfseries AARON SEBASTIAN}\\[2pt]
+  \textbf{Junior SOC Analyst} \,|\, Cybersecurity \,|\, Network Security\\[2pt]
+  Riga, Latvia \,|\, \textbf{+371 25449941} \,|\,
+  \href{mailto:aaronsebastian1010@gmail.com}{aaronsebastian1010@gmail.com} \,|\,
+  \href{https://github.com/aaronsebast}{github.com/aaronsebast}\\[1pt]
+  Portfolio: \href{https://aaronsebast.github.io/Aaron-portfolio/}{aaronsebast.github.io/Aaron-portfolio}
+\end{center}
+\vspace{-6pt}
+
+% ---------- Professional Summary ----------
+\section{Professional Summary}
+Junior SOC Analyst and Master's student in Computer Systems at Riga Nordic University. Defended a 103-page thesis on attack-path and risk analysis of perimeter versus Zero Trust networks using MITRE ATT\&CK and NIST SP 800-30/800-207. Completed all 20 CEH v13 modules with hands-on labs, and brings 4.5 years of training experience and strict procedure discipline.
+
+% ---------- Work Experience ----------
+\section{Work Experience}
+\entry{Game Presenter, Lucky Streak SIA, Riga, Latvia}{Sep 2026 -- Present}
+\begin{itemize}
+  \item Deliver customer-facing service to an international online audience in a fast-paced live studio, in English.
+  \item Follow strict operational and compliance procedures on every shift under live, time-critical conditions.
+\end{itemize}
+\entry{Instructor, Apollo Fresh Food SIA, Riga, Latvia}{Apr 2022 -- Sep 2026}
+\begin{itemize}
+  \item Trained and onboarded new team members for 4.5 years in operational procedures and quality standards.
+  \item Kept team performance consistent by reinforcing quality standards, giving clear feedback and coaching new staff step by step until they worked independently and confidently.
+\end{itemize}
+
+% ---------- Projects ----------
+\section{Projects}
+\entry{Bachelor's Thesis: Perimeter vs Zero Trust Attack-Path and Risk Analysis}{2026}
+\begin{itemize}
+  \item Modelled a 30-person financial consultancy in Riga (7 critical assets, 5 user roles) and designed both a perimeter network and a Zero Trust Architecture aligned with NIST SP 800-207.
+  \item Mapped the same stolen-credential attack path through both designs with MITRE ATT\&CK techniques and scored residual risk for every critical asset using NIST SP 800-30.
+  \item Validated findings with 15 IT security professionals; all 3 hypotheses supported, with lower residual risk and fewer privilege escalation paths under Zero Trust.
+\end{itemize}
+\entry{AARON: AI Event Production Agency \,|\, \href{https://github.com/aaronsebast/aaron-event-agency}{github.com/aaronsebast/aaron-event-agency}}{2026}
+\begin{itemize}
+  \item Built 8 AI agents on GitHub Actions and the Gemini API that automate ticketing, venue booking, sponsor outreach, promotion and daily reporting for events in Riga.
+  \item Secured it with salted PBKDF2 hashing, login throttling, a Content Security Policy and signed QR tickets.
+\end{itemize}
+\entry{SplitSmart AI Bot (Telegram) \,|\, Python, Gemini API, pytest}{2026}
+\begin{itemize}
+  \item Developed a bot that settles group expenses from plain chat messages, covered by 27 automated tests.
+\end{itemize}
+
+% ---------- Education ----------
+\section{Education}
+\textbf{Professional Master's Degree, Computer Systems}\par
+Riga Nordic University, Riga, Latvia \hfill Sep 2026 -- Present\par
+\textbf{Professional Bachelor's Degree, Information Systems and Software Engineering}\par
+Riga Nordic University, Riga, Latvia; thesis defended in June 2026 \hfill Sep 2023 -- Jun 2026\par
+
+% ---------- Technical Skills ----------
+\section{Technical Skills}
+\begin{itemize}
+  \item \textbf{Security Operations:} vulnerability assessment, risk assessment, threat modelling, attack-path analysis, incident response, packet analysis, network scanning, OSINT, security documentation
+  \item \textbf{Security Tools:} Nmap, Wireshark, Metasploit, Burp Suite, OpenVAS, Nikto, SQLmap, Hydra, Hashcat, John the Ripper, Maltego, theHarvester, Aircrack-ng, Shodan
+  \item \textbf{Networking:} TCP/IP, DNS, DHCP, ARP, ICMP, SSH, SNMP, VLANs, VPN, IPSec, TLS/SSL, firewalls, IDS/IPS, DMZ, network segmentation, Zero Trust
+  \item \textbf{Frameworks:} MITRE ATT\&CK, NIST SP 800-30, NIST SP 800-207, Cyber Kill Chain, OWASP Top 10, ISO/IEC 27001, GDPR, PCI DSS, CVSS
+  \item \textbf{Systems, Cloud and Code:} Kali Linux, Ubuntu, Windows Server, Azure, AWS (IAM, EC2, S3), Docker, Kubernetes, VirtualBox, Cisco Packet Tracer, Python, Bash, PowerShell, JavaScript, C++, SQL, Git
+  \item \textbf{Languages:} English (B2), Italian (A2), Hindi (B1), Malayalam (native); Driving Licence A2
+\end{itemize}
+
+% ---------- Certifications ----------
+\section{Certifications}
+\begin{itemize}
+  \item \textbf{CEH v13 (EC-Council curriculum):} all 20 modules completed with hands-on Kali Linux labs.
+  \item \textbf{IBM SkillsBuild:} 11 AI credentials, including Agentic AI and RAG (2026).
+  \item \textbf{TryHackMe and HackTheBox:} penetration testing and privilege escalation paths.
+\end{itemize}
+
+\end{document}

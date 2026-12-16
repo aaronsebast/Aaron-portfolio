@@ -711,6 +711,7 @@ body[data-view="contact"] .outro { display: none; }
         <div class="hero__cta">
           <a class="btn btn--solid" href="#projects">View projects <span class="arrow">→</span></a>
           <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn" href="Aaron_Sebastian_Resume.pdf" target="_blank" rel="noopener">Download CV <span class="arrow">↓</span></a>
         </div>
         <dl class="hero__ledger">
           <div><dt><span class="onair" aria-hidden="true"></span>Working as</dt><dd>Game Presenter, Lucky Streak</dd></div>
@@ -934,6 +935,7 @@ const DATA = {
   phone: "+371 25449941",
   location: "Riga, Latvia",
   github: "https://github.com/aaronsebast",
+  cv: "Aaron_Sebastian_Resume.pdf",
   roles: ["Game Presenter at Lucky Streak", "Master's student in Computer Systems, Riga Nordic University", "Cybersecurity graduate", "Zero-Trust researcher", "Builder of AI agents", "Building an AI event production agency", "Telegram bot maker"],
   intro: "I'm doing my Master's in Computer Systems at Riga Nordic University and working as a game presenter at Lucky Streak. On the side I build small AI tools, like SplitSmart, a Telegram bot that splits trip costs, and AARON, an AI agency that helps run events in Riga.",
   about: [
@@ -1622,6 +1624,7 @@ const DATA = {
     <div class="ccard"><span class="mono">Email</span><a class="ccard__val" id="cEmail" href="mailto:${esc(D.email)}">${esc(D.email)}</a><button type="button" class="copy" data-copy="${esc(D.email)}">Copy</button></div>
     <div class="ccard"><span class="mono">Phone</span><a class="ccard__val" id="cPhone" href="tel:${esc(D.phone.replace(/\s/g, ""))}">${esc(D.phone)}</a><button type="button" class="copy" data-copy="${esc(D.phone)}">Copy</button></div>
     <div class="ccard"><span class="mono">Based in</span><span class="ccard__val">${esc(D.location)}</span></div>
+    <div class="ccard"><span class="mono">CV</span><a class="ccard__val" href="${esc(D.cv)}" target="_blank" rel="noopener">Aaron_Sebastian_Resume.pdf</a><a class="copy" href="${esc(D.cv)}" target="_blank" rel="noopener" style="text-decoration:none">Open ↗</a></div>
     <div class="ccard"><span class="mono">GitHub</span><a class="ccard__val" href="${esc(D.github)}" target="_blank" rel="noopener">${esc(D.github.replace("https://", ""))}</a><a class="copy" href="${esc(D.github)}" target="_blank" rel="noopener" style="text-decoration:none">Open ↗</a></div>`;
   const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add("is-on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("is-on"), 1900); };
   document.addEventListener("click", (e) => { const s = e.target.closest("a.soon"); if (s) { e.preventDefault(); toast(s.dataset.soon); } });
